@@ -1,1 +1,3 @@
-deploy/site/
+tests/node_modules/
+tests/captures/
+__pycache__/

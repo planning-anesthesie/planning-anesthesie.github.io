@@ -1,0 +1,47 @@
+/*
+ * 04-pistes-nuit-pastel.css — Habillages « Nuit de garde » et « Pastel » (premières versions).
+ * Les fichiers sont assemblés dans l'ordre des numéros : une règle plus loin l'emporte
+ * sur une règle équivalente plus haut (cascade CSS). Garder cet ordre.
+ */
+/* piste 2 : Nuit de garde */
+:root[data-skin='nuit'] {
+  --tm: 45%;
+  color-scheme: dark;
+  --bg: #0b1220;
+  --card: #131c2e;
+  --soft: #1c273d;
+  --line: #22304a;
+  --ink: #e7eefc;
+  --mut: #8fa0bf;
+  --acc: #3dd6b0;
+  --blue: #3dd6b0;
+  --ok: #3dd6b0;
+  --shadow: 0 1px 0 #ffffff08 inset, 0 8px 24px #0006;
+}
+:root[data-skin='nuit'] .hero {
+  background: linear-gradient(135deg, #17233a, #0f1a2c);
+}
+/* piste 3 : Pastel */
+:root[data-skin='pastel'] {
+  color-scheme: light;
+  --bg: #f4f2ee;
+  --card: #ffffff;
+  --soft: #ebe7e1;
+  --line: #e3ded6;
+  --ink: #262a2c;
+  --mut: #7d7770;
+  --acc: #2f8f8a;
+  --blue: #2f8f8a;
+  --ok: #4f9d7a;
+  --shadow: 0 2px 0 #00000005, 0 10px 30px #4a5a5814;
+}
+:root[data-skin='pastel'] .hero,
+:root[data-skin='pastel'] .grp2,
+:root[data-skin='pastel'] .kpi,
+:root[data-skin='pastel'] details {
+  border-radius: 28px;
+}
+:root[data-skin='pastel'] h1 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}

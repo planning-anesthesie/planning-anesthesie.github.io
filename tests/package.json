@@ -1,0 +1,6 @@
+{
+  "name": "tests-planning",
+  "private": true,
+  "description": "Tests de non-régression de l appli (navigateur simulé)",
+  "devDependencies": { "acorn": "^8.14.0", "playwright": "^1.50.0" }
+}

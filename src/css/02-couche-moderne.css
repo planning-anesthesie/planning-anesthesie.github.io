@@ -1,0 +1,309 @@
+/*
+ * 02-couche-moderne.css — Couche « moderne » (style iOS / Material) : cartes, ombres, typographie. Surcharge 01-base.
+ * Les fichiers sont assemblés dans l'ordre des numéros : une règle plus loin l'emporte
+ * sur une règle équivalente plus haut (cascade CSS). Garder cet ordre.
+ */
+/* ---- couche moderne ---- */
+.warnc {
+  display: grid;
+  gap: 2px;
+  background: color-mix(in srgb, #e39b2d 16%, var(--card));
+  color: light-dark(#7a4a00, #f3c27a);
+  border-radius: 18px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+.warnc b {
+  font-size: 15px;
+}
+:root {
+  --bg: light-dark(#f2f3f7, #000000);
+  --card: light-dark(#ffffff, #1c1c1e);
+  --line: light-dark(#e4e6ec, #2c2c2e);
+  --soft: light-dark(#eceef3, #2a2a2d);
+  --blue: light-dark(#1d6fa5, #5ab0e6);
+  --mut: light-dark(#6b7280, #9ca3af);
+  --shadow: 0 1px 2px rgb(0 0 0/0.05), 0 4px 14px rgb(0 0 0/0.05);
+}
+body {
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+h1 {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+h2 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.ib,
+.tb {
+  background: var(--card);
+  border: 0;
+  box-shadow: var(--shadow);
+  border-radius: 14px;
+  font-weight: 600;
+}
+.ib {
+  border-radius: 50%;
+  width: 44px;
+  padding: 0;
+}
+.seg {
+  border: 0;
+  background: var(--soft);
+  padding: 3px;
+  border-radius: 12px;
+}
+.seg button {
+  border-radius: 9px;
+  height: 36px;
+  font-weight: 600;
+}
+.seg button[aria-pressed='true'] {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+.board {
+  background: var(--card);
+  border: 0;
+  box-shadow: var(--shadow);
+  border-radius: 18px;
+}
+.g th:first-child,
+.g td:first-child {
+  background: var(--card);
+}
+.chip {
+  background: var(--card);
+  box-shadow: var(--shadow);
+  font-weight: 600;
+}
+.alerts li {
+  background: var(--card);
+  box-shadow: var(--shadow);
+  border-radius: 14px;
+}
+.st {
+  background: var(--card);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  padding: 4px 10px;
+}
+details {
+  background: var(--card);
+  border: 0;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+details details.sub {
+  background: color-mix(in srgb, var(--ink) 4%, var(--card));
+  box-shadow: none;
+  border: 0 !important;
+  border-radius: 14px !important;
+  padding: 8px 12px;
+  margin: 8px 0;
+}
+details.sub > summary {
+  font-size: 15px;
+  font-weight: 600;
+  min-height: 36px;
+}
+details.sub[open] > summary {
+  margin-bottom: 6px;
+}
+summary {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+summary::after {
+  content: '›';
+  font-size: 22px;
+  color: var(--mut);
+  transition: transform 0.2s;
+}
+details[open] > summary::after {
+  transform: rotate(90deg);
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+.mehead {
+  grid-template-columns: 44px 1fr 44px;
+}
+.mt h1 {
+  font-size: 30px;
+}
+.who {
+  text-decoration: none;
+  font-weight: 600;
+  background: var(--soft);
+  border-radius: 999px;
+  padding: 4px 12px;
+  margin-top: 6px;
+  font-size: 14px;
+}
+.kpi {
+  background: var(--card);
+  box-shadow: var(--shadow);
+  border-radius: 18px;
+  padding: 12px 14px;
+}
+.kpi b {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.big {
+  border: 0;
+  background: color-mix(in srgb, var(--blue) 14%, var(--card));
+  color: var(--blue);
+  border-radius: 16px;
+  min-height: 54px;
+  font-size: 16px;
+}
+.agenda {
+  gap: 8px;
+}
+.agb {
+  border: 0;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  border-radius: 18px;
+  min-height: 64px;
+  padding: 8px 14px 8px 8px;
+}
+.we .agb {
+  background: color-mix(in srgb, var(--card) 70%, var(--soft));
+}
+.today .agb {
+  box-shadow:
+    0 0 0 2px var(--blue),
+    var(--shadow);
+}
+.agb.warn {
+  box-shadow:
+    0 0 0 2px var(--red),
+    var(--shadow);
+}
+.ad b {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.agenda .wkh {
+  font-weight: 600;
+  padding: 16px 6px 2px;
+  text-transform: none;
+}
+.pill {
+  border-radius: 10px;
+  min-height: 30px;
+  font-weight: 700;
+  padding: 0 10px;
+  gap: 6px;
+}
+.pill::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.tabs {
+  background: color-mix(in srgb, var(--card) 78%, transparent);
+  backdrop-filter: saturate(1.8) blur(20px);
+  -webkit-backdrop-filter: saturate(1.8) blur(20px);
+  border-top: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+}
+.tabs button {
+  font-weight: 600;
+  font-size: 11px;
+}
+.tabs svg {
+  width: 26px;
+  height: 26px;
+}
+dialog {
+  background: var(--card);
+  border-radius: 24px;
+}
+dialog.sheet {
+  border-radius: 26px 26px 0 0;
+  padding-top: 26px;
+}
+dialog.sheet::before {
+  content: '';
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  width: 38px;
+  height: 5px;
+  margin-left: -19px;
+  border-radius: 3px;
+  background: var(--line);
+}
+dialog::backdrop {
+  background: rgb(0 0 0/0.35);
+  backdrop-filter: blur(2px);
+}
+#dOpts .opt {
+  border-radius: 16px;
+  border: 0;
+  min-height: 58px;
+  transition: transform 0.12s;
+}
+#dOpts .opt:active {
+  transform: scale(0.97);
+}
+#dOpts .opt[aria-pressed='false'] {
+  opacity: 1;
+}
+#dOpts .opt[aria-pressed='true'] {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ink) inset;
+}
+.in,
+textarea {
+  background: var(--card);
+  border-color: var(--line);
+  border-radius: 12px;
+}
+.go {
+  border-radius: 14px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog.sheet[open] {
+    animation: up 0.28s cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+  @keyframes up {
+    from {
+      transform: translateY(40px);
+      opacity: 0.4;
+    }
+  }
+  .tab:not([hidden]) {
+    animation: fade 0.2s ease;
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+  .pill {
+    animation: pop 0.2s ease;
+  }
+  @keyframes pop {
+    from {
+      transform: scale(0.85);
+    }
+  }
+}

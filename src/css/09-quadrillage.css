@@ -1,0 +1,94 @@
+/*
+ * 09-quadrillage.css — Quadrillage et lignes de séparation de la grille Équipe.
+ * Les fichiers sont assemblés dans l'ordre des numéros : une règle plus loin l'emporte
+ * sur une règle équivalente plus haut (cascade CSS). Garder cet ordre.
+ */
+/* quadrillage de la grille Équipe */
+.g2 tbody td:not(.nm),
+.g2 thead th:not(.nm) {
+  border-left: 1px solid color-mix(in srgb, var(--line) 90%, var(--mut) 10%);
+}
+.g2 tbody tr td,
+.g2 tbody tr + tr td {
+  border-top: 1.5px solid color-mix(in srgb, var(--line) 55%, var(--mut) 45%);
+}
+.g2 td.nm,
+.g2 th.nm {
+  border-right: 1.5px solid var(--line);
+}
+.g2 tbody tr:last-child td {
+  border-bottom: 1.5px solid color-mix(in srgb, var(--line) 55%, var(--mut) 45%);
+}
+.g2 .c2 .iw {
+  display: block;
+  flex: none;
+  width: 100%;
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 11px;
+  color: #6b2f8a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.g2 .c2:has(.iw) {
+  height: auto;
+  min-height: 46px;
+}
+.g2 .c2:has(.iw) .cp {
+  flex: none;
+  min-height: 16px;
+}
+.g2 .c2:has(.iw):not(.duo) .cp {
+  min-height: 26px;
+}
+.cell.swp {
+  outline: 2px dashed #7c3aed;
+  outline-offset: -2px;
+  position: relative;
+}
+.cell.swp .swg {
+  position: absolute;
+  top: -3px;
+  left: -2px;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 12px;
+  color: #fff;
+  background: #7c3aed;
+  border-radius: 6px;
+  padding: 0 3px;
+}
+.cell.pend.swp {
+  outline-color: #d97706;
+}
+.wfc.pdb {
+  box-shadow:
+    inset 4px 0 0 #7c3aed,
+    var(--shadow);
+}
+.wfc.pdb li {
+  display: block;
+}
+.wfc.pdb li.sw {
+  border-left: 3px solid #7c3aed;
+}
+.wfc.pdb li.sec {
+  border-left: 3px solid #d97706;
+}
+.pdb .lg {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 0 6px;
+  border-radius: 6px;
+  border: 1.5px dashed;
+}
+.pdb .lg.pd {
+  border-color: #d97706;
+  color: #8a4b0a;
+}
+.pdb .lg.sw {
+  border-color: #7c3aed;
+  color: #5b21b6;
+}

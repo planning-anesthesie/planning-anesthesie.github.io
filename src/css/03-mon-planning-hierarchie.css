@@ -1,0 +1,190 @@
+/*
+ * 03-mon-planning-hierarchie.css — Hiérarchie visuelle de Mon planning.
+ * Les fichiers sont assemblés dans l'ordre des numéros : une règle plus loin l'emporte
+ * sur une règle équivalente plus haut (cascade CSS). Garder cet ordre.
+ */
+/* ---- hiérarchie Mon planning ---- */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  background: var(--card);
+  border-radius: 24px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+  margin-bottom: 10px;
+}
+.hero .lbl {
+  display: block;
+  font-size: 13px;
+  color: var(--mut);
+  font-weight: 600;
+  margin-bottom: 8px;
+  text-transform: capitalize;
+}
+.pill.big2 {
+  min-height: 38px;
+  font-size: 16px;
+  border-radius: 12px;
+  padding: 0 14px;
+}
+.ring {
+  --p: 0;
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  background: conic-gradient(var(--acc) calc(var(--p) * 1%), var(--soft) 0);
+  display: grid;
+  place-items: center;
+}
+.ring.ok {
+  --acc: var(--ok);
+}
+.ring > div {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--card);
+  display: grid;
+  place-content: center;
+  text-align: center;
+  line-height: 1.05;
+}
+.ring b {
+  font-size: 22px;
+  font-weight: 800;
+}
+.ring span {
+  font-size: 11px;
+  color: var(--mut);
+}
+.kpis {
+  grid-template-columns: 1fr 1fr;
+}
+.kpi span {
+  display: block;
+  font-size: 12px;
+  color: var(--mut);
+  font-weight: 600;
+}
+.kpi b {
+  font-size: 20px;
+  text-transform: capitalize;
+}
+.agenda {
+  gap: 0;
+}
+.wkh {
+  display: grid !important;
+  grid-template-columns: auto 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+.wb {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--soft);
+  overflow: hidden;
+}
+.wb i {
+  display: block;
+  height: 100%;
+  background: var(--acc);
+  border-radius: 3px;
+}
+.wkh.lo .wb i {
+  background: #e39b2d;
+}
+.grp2 {
+  background: var(--card);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.grp2 .agb {
+  box-shadow: none !important;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+}
+.grp2 .agb:last-child {
+  border-bottom: 0;
+}
+.grp2 .agb.we {
+  background: color-mix(in srgb, var(--soft) 45%, transparent);
+}
+.grp2 .agb.today {
+  background: color-mix(in srgb, var(--acc) 9%, transparent);
+}
+.grp2 .agb.today .ad b {
+  color: var(--acc);
+}
+.grp2 .agb.warn {
+  background: color-mix(in srgb, var(--red) 7%, transparent);
+}
+.ah {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.past {
+  width: 100%;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: var(--acc);
+  font-weight: 600;
+  cursor: pointer;
+}
+.skins {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.skins button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 4px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--soft);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+}
+.skins button[aria-pressed='true'] {
+  box-shadow: 0 0 0 2px var(--acc);
+}
+.skins i {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px #0002;
+}
+:root {
+  --acc: var(--blue);
+  --tm: 62%;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-skin='pastel']):not([data-skin='vif']):not([data-skin='lagon']):not(
+      [data-skin='soleil']
+    ):not([data-skin='jade']):not([data-theme='light']) {
+    --tm: 45%;
+  }
+}
+:root[data-theme='dark'] {
+  --tm: 45%;
+}
+.tabs button[aria-pressed='true'],
+.who,
+.big,
+.past {
+  color: var(--acc);
+}
+.big {
+  background: color-mix(in srgb, var(--acc) 14%, var(--card));
+}

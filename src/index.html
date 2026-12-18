@@ -1,0 +1,869 @@
+<!doctype html>
+<!-- Gabarit de la page : la structure HTML de l'appli. Les styles et scripts sont insérés par outils/build.py. -->
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Planning de service</title>
+    <meta name="theme-color" content="#f2f3f7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Planning" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- BUILD:CSS : outils/build.py insère ici src/css/*.css -->
+  </head>
+  <body>
+    <!-- ===== Écran de connexion et de changement de mot de passe (21-connexion.js) ===== -->
+    <div class="auth" id="auth" hidden>
+      <div class="card">
+        <h1>Planning de service</h1>
+        <form id="fLogin">
+          <input
+            class="in"
+            id="aMail"
+            type="email"
+            autocomplete="username"
+            placeholder="Identifiant (adresse e-mail)"
+            required
+          />
+          <input
+            class="in"
+            id="aPass"
+            type="password"
+            autocomplete="current-password"
+            placeholder="Mot de passe"
+            required
+          />
+          <button class="go" type="submit">Se connecter</button>
+          <p class="note">
+            Mot de passe oublié : demandez à l'administrateur du planning de le réinitialiser.
+          </p>
+        </form>
+        <form id="fPw" hidden>
+          <p>Choisissez votre mot de passe personnel (10 caractères minimum, lettres et chiffres).</p>
+          <input
+            class="in"
+            id="pw1"
+            type="password"
+            autocomplete="new-password"
+            placeholder="Nouveau mot de passe"
+            minlength="10"
+            required
+          />
+          <input
+            class="in"
+            id="pw2"
+            type="password"
+            autocomplete="new-password"
+            placeholder="Confirmer"
+            minlength="10"
+            required
+          />
+          <button class="go" type="submit">Enregistrer</button>
+        </form>
+        <p class="note" id="aMsg" role="status"></p>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="sync remote" id="sync" role="status"></p>
+      <!-- ===== Onglet « Mon planning » (11-mon-planning.js) ===== -->
+      <div class="tab" id="tabMe">
+        <div class="mehead">
+          <button class="ib" id="mPrev" aria-label="Mois précédent">‹</button>
+          <div class="mt">
+            <h1 id="mTitle">Mon planning</h1>
+            <span id="mSt"></span><button class="who" id="mWho"></button>
+          </div>
+          <button class="ib" id="mNext" aria-label="Mois suivant">›</button>
+        </div>
+        <div class="seg mseg" id="mView">
+          <button data-v="w" aria-pressed="true">Semaine</button
+          ><button data-v="m" aria-pressed="false">Mois</button>
+        </div>
+        <div id="mWarn"></div>
+        <button class="teamlink" id="mSw" hidden>
+          Échanges avec les collègues<span class="swr"
+            ><span class="swb" id="swBadge" hidden></span
+            ><svg class="ico" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></svg
+          ></span>
+        </button>
+        <button class="teamlink" id="mTeam">
+          Voir le planning de toute l'équipe<svg class="ico" viewBox="0 0 24 24">
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </button>
+        <div id="mPick" hidden>
+          <h2>Qui êtes-vous ?</h2>
+          <p class="note">Choisissez votre nom pour afficher votre planning.</p>
+          <div class="opts" id="mPickL"></div>
+        </div>
+        <div id="agenda"></div>
+        <div class="mbar" id="mBar" hidden>
+          <span id="mBarN"></span><button class="tb" id="mBarX">Annuler</button
+          ><button class="tb pri" id="mBarGo">Modifier</button>
+        </div>
+        <button class="fab2" id="mMulti" hidden aria-label="Sélectionner plusieurs jours">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M4 5h4v4H4zM10 7h10M4 15h4v4H4zM10 17h10" /></svg
+          >Plusieurs jours
+        </button>
+        <button class="fab" id="mPer" aria-label="Saisir une période (vacances, congés…)">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>Période
+        </button>
+      </div>
+      <!-- ===== Onglet « Équipe » : grille, encadrés, circuit, compteurs (05-equipe.js, 06-fermetures.js, 12-circuit.js) ===== -->
+      <div class="tab" id="tabTeam" hidden>
+        <header>
+          <h1 id="title">Planning</h1>
+          <div class="seg" id="mode">
+            <button data-m="w" aria-pressed="true">Semaine</button
+            ><button data-m="m" aria-pressed="false">Mois</button>
+          </div>
+          <button class="ib" id="prev" aria-label="Période précédente">‹</button>
+          <button class="tb" id="today">Auj.</button>
+          <button class="ib" id="next" aria-label="Période suivante">›</button>
+          <button class="tb" id="gMulti" title="Sélectionner plusieurs cases pour les corriger en une fois">
+            Sélection
+          </button>
+          <button class="tb" id="printBtn" title="Imprimer le planning de l'équipe (semaine ou mois affiché)">
+            Imprimer
+          </button>
+        </header>
+        <div class="pal" id="pal" role="toolbar" aria-label="Pinceaux"></div>
+        <p class="hint" id="hint"></p>
+        <div id="stBar"></div>
+        <div class="board" id="board"></div>
+        <div class="acts edit" style="margin-top: 10px">
+          <button
+            class="tb adm"
+            id="autoFill"
+            style="background: var(--blue); color: #fff; border-color: transparent; font-weight: 700"
+          >
+            Répartir bloc et consultation</button
+          ><button class="tb" id="perBtn">Saisir une période (vacances…)</button
+          ><button class="tb adm" id="undoFill" hidden>Annuler la répartition</button
+          ><span class="note" id="fillMsg"></span>
+        </div>
+        <p class="ex" id="exLine" hidden>Équipe et planning d'exemple, à remplacer dans Réglages, Équipe.</p>
+        <div id="pdBox" hidden></div>
+        <div id="clzBox" hidden></div>
+        <div id="alBox" hidden></div>
+        <div id="wf" style="margin-top: 12px"></div>
+
+        <section>
+          <h2>Alertes de la période</h2>
+          <ul class="alerts" id="alerts"></ul>
+        </section>
+
+        <section>
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              gap: 10px;
+              flex-wrap: wrap;
+              margin-bottom: 8px;
+            "
+          >
+            <h2 id="stTitle" style="margin: 0">Compteurs</h2>
+            <div class="seg" id="scope">
+              <button data-s="m" aria-pressed="true">Mois</button
+              ><button data-s="y" aria-pressed="false">Année</button>
+            </div>
+          </div>
+          <div class="st"><table class="s" id="stats"></table></div>
+          <p class="note">
+            Heures estimées à partir des durées fixées pour chaque poste (bloc et DIVLD 11 h, SSPI 10 h,
+            consultation 8 h, garde 24 h le week-end et les jours fériés, garde de nuit en semaine 14 h par
+            défaut, repos de garde 0 h). Le repère hebdomadaire est indicatif : on peut faire plus, rien n'est
+            bloqué. La semaine se compte du lundi au dimanche, week-end compris ; une plage OFF posée avant
+            d'atteindre le repère est signalée. Week-end compte samedi, dimanche et jours fériés.
+          </p>
+        </section>
+      </div>
+      <div class="ctoast" id="chatToast" hidden role="status">
+        <span style="font-size: 22px; flex: 0 0 auto">💬</span
+        ><span><b>Nouveau message dans le chat</b><span id="chatToastT"></span></span
+        ><button type="button" id="chatToastX" aria-label="Fermer">✕</button>
+      </div>
+      <!-- ===== Onglet « Chat » (20-chat.js) ===== -->
+      <div class="tab" id="tabChat" hidden>
+        <h1 style="margin: 6px 0 14px">Chat de l'équipe</h1>
+        <section style="margin-top: 8px; background: var(--soft); padding: 12px; border-radius: 20px">
+          <p class="note" style="margin: 0 0 6px">
+            Changements de planning et disponibilités. Lu par toute l'équipe et le secrétariat. Aucune donnée
+            patient, y compris dans les photos et PDF joints.
+          </p>
+          <div class="acts" id="chatNav" style="margin: 0 0 6px; align-items: center">
+            <button type="button" class="tb" id="chatPrev" aria-label="Jour précédent">‹</button
+            ><input
+              class="in"
+              type="date"
+              id="chatD"
+              aria-label="Jour affiché"
+              style="height: 44px; flex: 1; min-width: 0"
+            /><button type="button" class="tb" id="chatNext" aria-label="Jour suivant">›</button
+            ><button type="button" class="tb" id="chatToday">Aujourd'hui</button>
+          </div>
+          <div class="emo" id="chatDays" style="margin-bottom: 6px"></div>
+          <div class="chat" id="chatL"></div>
+        </section>
+        <form class="chatf" id="chatF">
+          <div class="emo" id="chatE"></div>
+          <div id="chatFile" class="note" hidden style="display: flex; gap: 8px; align-items: center"></div>
+          <div class="row2">
+            <input type="file" id="chatPick" accept="image/*,application/pdf" hidden /><button
+              type="button"
+              class="tb"
+              id="chatClip"
+              aria-label="Joindre une photo ou un PDF"
+              title="Joindre une photo ou un PDF"
+              style="height: 44px; width: 44px; padding: 0; font-size: 20px"
+            >
+              📎</button
+            ><textarea
+              id="chatT"
+              maxlength="1000"
+              rows="1"
+              placeholder="Votre message…"
+              aria-label="Votre message"
+            ></textarea
+            ><button
+              class="tb"
+              id="chatS"
+              style="
+                background: var(--blue);
+                color: #fff;
+                border-color: transparent;
+                font-weight: 700;
+                height: 44px;
+              "
+            >
+              Envoyer
+            </button>
+          </div>
+        </form>
+      </div>
+      <!-- ===== Onglet « Réglages » (08-salles-reglages.js, 10-reglages-actions.js, 13-notifications.js, 22-verrouillage.js) ===== -->
+      <div class="tab" id="tabSet" hidden>
+        <h1 style="margin: 6px 0 14px">Réglages</h1>
+        <section style="margin-top: 0">
+          <details>
+            <summary>Mes préférences</summary>
+            <details class="sub">
+              <summary>Ma ligne et vue à l'ouverture</summary>
+              <label class="chk"
+                >Ma ligne :<select id="meSel" class="in" style="height: 44px; width: auto"></select
+              ></label>
+              <label class="chk"
+                >Vue à l'ouverture :<select id="defMode" class="in" style="height: 44px; width: auto">
+                  <option value="w">Semaine</option>
+                  <option value="m">Mois</option>
+                </select></label
+              >
+              <p class="note">« Ma ligne » surligne votre planning et sert à l'export agenda.</p>
+            </details>
+            <details class="sub">
+              <summary>Présentation de la semaine</summary>
+              <div class="wvs" id="wvs">
+                <button data-wv="A"><b>Agenda</b><small>une ligne par jour</small></button
+                ><button data-wv="B"><b>Grille horaire</b><small>colonnes sur 24 h</small></button
+                ><button data-wv="C"><b>Mosaïque</b><small>une tuile par jour</small></button
+                ><button data-wv="D"><b>Frise 24 h</b><small>une barre par jour</small></button
+                ><button data-wv="E"><b>Cartes</b><small>détaillées</small></button>
+              </div>
+            </details>
+            <details class="sub">
+              <summary>Apparence</summary>
+              <div class="skins" id="skins">
+                <button data-s="vif">
+                  <i style="background: linear-gradient(135deg, #4f46e5, #c026d3 60%, #f97316)"></i
+                  >Couleur</button
+                ><button data-s="lagon">
+                  <i style="background: linear-gradient(135deg, #0284c7, #14b8a6 60%, #f59e0b)"></i
+                  >Lagon</button
+                ><button data-s="soleil">
+                  <i style="background: linear-gradient(135deg, #f43f5e, #fb923c 60%, #6366f1)"></i
+                  >Soleil</button
+                ><button data-s="jade">
+                  <i style="background: linear-gradient(135deg, #065f46, #0d9488 60%, #facc15)"></i
+                  >Jade</button
+                ><button data-s="clinique">
+                  <i style="background: linear-gradient(135deg, #f2f3f7 50%, #1d6fa5 50%)"></i
+                  >Clinique</button
+                ><button data-s="nuit">
+                  <i style="background: linear-gradient(135deg, #0b1220 50%, #3dd6b0 50%)"></i>Nuit de garde</button
+                ><button data-s="pastel">
+                  <i style="background: linear-gradient(135deg, #fbf6ef 50%, #e8735a 50%)"></i>Pastel
+                </button>
+              </div>
+            </details>
+            <details class="sub" id="moreBox">
+              <summary>Heures en plus</summary>
+              <label class="chk"
+                >Je souhaite faire en plus de mon temps minimum :<select
+                  id="moreSel"
+                  class="in"
+                  style="height: 44px; width: auto"
+                >
+                  <option value="0">non, mon minimum suffit</option>
+                  <option value="4">environ 4 h par semaine</option>
+                  <option value="8">environ 8 h par semaine</option>
+                  <option value="11">environ 11 h par semaine (1 journée)</option>
+                  <option value="22">environ 22 h par semaine (2 journées)</option>
+                </select></label
+              >
+              <p class="note" style="margin-top: 0">
+                Utilisé lors de la répartition du bloc et de la consultation, après le minimum de chacun et
+                avant l'intérim.
+              </p>
+            </details>
+            <details class="sub">
+              <summary>Couleurs des postes</summary>
+              <p class="note">Couleurs des postes sur cet affichage uniquement :</p>
+              <div class="prf" id="myCols"></div>
+              <div class="acts"><button class="tb" id="resetCols">Couleurs d'origine</button></div>
+            </details>
+          </details>
+          <details class="adm">
+            <summary>Équipe</summary>
+            <div class="ed" id="docs"></div>
+            <p class="note">
+              La quotité (100 %, 80 %, 50 %…) proratise le repère hebdomadaire de chacun et équilibre le
+              tirage du bloc et de la consultation en proportion.
+            </p>
+            <div class="acts">
+              <input
+                class="in"
+                id="newDoc"
+                placeholder="Nom du médecin"
+                maxlength="30"
+                style="flex: 1 1 180px; height: 44px"
+              /><button class="tb" id="addDoc">Ajouter</button>
+            </div>
+          </details>
+          <details class="adm">
+            <summary>Calendrier : fériés et vacances scolaires</summary>
+            <p class="note">
+              Les jours fériés sont calculés automatiquement ; une garde un jour férié compte 24 h, comme le
+              week-end, et le lendemain est un repos de garde.
+            </p>
+            <div class="acts">
+              <label class="nl" style="flex: 0 0 auto"
+                ><span style="display: block; font-size: 12px; color: var(--mut)"
+                  >Zone des vacances scolaires</span
+                ><select class="in" id="zoneSel" style="width: 170px; height: 44px">
+                  <option value="A">Zone A</option>
+                  <option value="B">Zone B</option>
+                  <option value="C">Zone C</option>
+                  <option value="-">Ne pas afficher</option>
+                </select></label
+              ><button class="tb" id="vacRef">Mettre à jour</button>
+            </div>
+            <p class="note" id="vacInfo"></p>
+          </details>
+          <details class="adm">
+            <summary>Bloc : salles et anesthésistes</summary>
+            <div class="acts">
+              <label class="nl" style="flex: 0 0 auto"
+                ><span style="display: block; font-size: 12px; color: var(--mut)"
+                  >Anesthésistes au bloc par jour (lun.–ven.)</span
+                ><input
+                  class="in"
+                  type="number"
+                  id="blocN"
+                  min="0"
+                  max="10"
+                  style="width: 110px; height: 44px"
+              /></label>
+            </div>
+            <p class="note" id="roomsInfo"></p>
+            <div id="rooms"></div>
+            <div class="acts">
+              <input
+                class="in"
+                id="newRoom"
+                placeholder="Nom de la salle"
+                maxlength="40"
+                style="flex: 1 1 180px; height: 44px"
+              /><button class="tb" id="addRoom">Ajouter</button>
+            </div>
+            <details class="sub">
+              <summary>Fermetures institutionnelles</summary>
+              <div class="clf">
+                <select class="in" id="clR" aria-label="Salle fermée"></select
+                ><label>Du <input class="in" type="date" id="clF" /></label
+                ><label>au <input class="in" type="date" id="clT" /></label
+                ><input class="in" id="clW" placeholder="Motif (facultatif)" maxlength="40" /><button
+                  class="tb"
+                  id="addCl"
+                >
+                  Ajouter la fermeture
+                </button>
+              </div>
+              <div id="cls"></div>
+            </details>
+            <p class="note">
+              Cochez les salles ouvertes : elles s'affichent sur les jours de bloc. La répartition place
+              chaque jour le nombre d'anesthésistes indiqué, quel que soit le nombre de salles ouvertes.
+            </p>
+          </details>
+          <details class="adm">
+            <summary>Postes et besoins</summary>
+            <div class="prow th ph">
+              <span>Coul.</span><span>Code</span><span>Libellé</span><span>Catégorie</span><span>Heures</span
+              ><span>Horaires</span><span>Bes. sem.</span><span>Bes. WE</span><span>Auto</span><span></span>
+            </div>
+            <div class="ed" id="posts"></div>
+            <div class="acts"><button class="tb" id="addP">+ Ajouter un poste</button></div>
+            <p class="note">
+              « Bes. sem. » : nombre de médecins à placer sur ce poste du lundi au vendredi ; « Bes. WE » :
+              samedi, dimanche et fériés. Un poste de catégorie « Garde » déclenche le repos de sécurité et
+              l'alerte du lendemain.
+            </p>
+            <div class="acts">
+              <label class="nl" style="flex: 0 0 auto"
+                ><span style="display: block; font-size: 12px; color: var(--mut)"
+                  >Repère hebdo indicatif (h)</span
+                ><input
+                  class="in"
+                  type="number"
+                  id="minH"
+                  min="0"
+                  max="80"
+                  style="width: 110px; height: 44px"
+              /></label>
+              <label class="nl" style="flex: 0 0 auto"
+                ><span style="display: block; font-size: 12px; color: var(--mut)"
+                  >Valeur d'une journée d'absence (h)</span
+                ><input
+                  class="in"
+                  type="number"
+                  id="dayH"
+                  min="0"
+                  max="24"
+                  style="width: 110px; height: 44px"
+              /></label>
+              <label class="nl" style="flex: 0 0 auto"
+                ><span style="display: block; font-size: 12px; color: var(--mut)"
+                  >Début de la répartition</span
+                ><input class="in" type="date" id="startD" style="width: 160px; height: 44px"
+              /></label>
+            </div>
+            <p class="note">
+              Avant cette date, le planning est fait hors de l'appli : pas de tirage, d'alertes, de postes à
+              pourvoir, de rappels ni de comptage pour l'équilibrage.
+            </p>
+            <p class="note">
+              Chaque jour d'absence (congés, formation) diminue le minimum de la semaine de cette valeur.
+            </p>
+            <label class="chk"
+              ><input type="checkbox" id="autoRS" /> Poser automatiquement le repos de sécurité le lendemain
+              d'une garde (si la case est vide)</label
+            >
+          </details>
+          <details>
+            <summary>Export et sauvegarde</summary>
+            <p class="note">
+              Les données restent sur cet appareil. Pour passer le planning à un collègue ou changer de
+              téléphone, utilisez la sauvegarde.
+            </p>
+            <div class="acts">
+              <button class="tb" id="ics">Mon mois en agenda (.ics)</button>
+              <button class="tb" id="txt">Planning de la semaine en texte</button>
+              <button class="tb" id="bak">Sauvegarder / restaurer</button>
+              <button class="tb adm" id="wipe">Tout effacer</button>
+            </div>
+          </details>
+          <details class="adm">
+            <summary>Saisie du planning : date limite et rappels</summary>
+            <p class="note">
+              Fixez pour chaque mois la date avant laquelle chacun doit avoir saisi gardes, SSPI, DIVLD,
+              indisponibilités et congés. Chaque médecin voit alors un rappel dans Mon planning, et une
+              pastille sur l'icône de l'appli, jusqu'à ce qu'il indique avoir terminé.
+            </p>
+            <div class="acts">
+              <label class="nl" style="flex: 0 0 auto"
+                ><span style="display: block; font-size: 12px; color: var(--mut)">Mois à saisir</span
+                ><input class="in" type="month" id="dlM" style="height: 44px; width: auto" /></label
+              ><label class="nl" style="flex: 0 0 auto"
+                ><span style="display: block; font-size: 12px; color: var(--mut)">À rendre avant le</span
+                ><input class="in" type="date" id="dlD" style="height: 44px; width: auto" /></label
+              ><button class="tb" id="dlAdd">Enregistrer</button>
+            </div>
+            <div class="acts remote">
+              <button class="tb" id="pushSend">Envoyer maintenant une notification aux retardataires</button>
+            </div>
+            <p class="note remote">
+              Les notifications automatiques partent chaque soir à J-7, J-3, J-1, le jour J, puis J+1 et J+3
+              vers ceux qui n'ont pas appuyé sur « J'ai terminé » et ont activé les notifications.
+            </p>
+            <div id="dlList"></div>
+          </details>
+          <details class="remote adm">
+            <summary>Comptes</summary>
+            <p class="note">
+              Créez les comptes dans Supabase (Authentication, Add user, avec mot de passe initial), puis
+              activez-les ici. Un compte non activé ne voit rien.
+            </p>
+            <div class="accts" id="accts"></div>
+          </details>
+          <details class="remote adm" id="ilBox">
+            <summary>Lien des internes</summary>
+            <p class="note">
+              Une page sans compte pour les internes : leurs jours programmés sur la ligne Interne, et qui est
+              présent ce jour-là (bloc, consultation, garde). Aucune heure, aucun décompte. Renouvelez le lien
+              à chaque changement d'internes : l'ancien cesse aussitôt de fonctionner.
+            </p>
+            <div id="ilUrl" class="note" style="word-break: break-all; font-weight: 600"></div>
+            <div class="acts">
+              <button class="tb" id="ilCopy" hidden>Copier le lien</button
+              ><button class="tb" id="ilNew">Créer le lien</button>
+            </div>
+          </details>
+          <details class="remote">
+            <summary>Mon compte</summary>
+            <p id="acct"></p>
+            <details class="sub">
+              <summary>Notifications de cet appareil</summary>
+              <p class="note" id="pushInfo">…</p>
+              <div class="acts">
+                <button class="tb" id="pushOn">Activer sur cet appareil</button
+                ><button class="tb" id="pushTest">Tester</button
+                ><button class="tb" id="pushTest2">Tester appli fermée</button>
+              </div>
+            </details>
+            <details class="sub">
+              <summary>Verrouillage de cet appareil</summary>
+              <p class="note" id="lkInfo">…</p>
+              <div class="acts">
+                <button class="tb" id="lkOn">Activer le code</button
+                ><button class="tb" id="lkOff" hidden>Désactiver</button>
+              </div>
+            </details>
+            <p class="note" id="appv"></p>
+            <div class="acts">
+              <button class="tb" id="chPw">Changer mon mot de passe</button
+              ><button class="tb" id="logout">Se déconnecter</button>
+            </div>
+          </details>
+        </section>
+      </div>
+    </div>
+    <!-- ===== Barre d'onglets en bas de l'écran ===== -->
+    <nav class="tabs" id="tabs">
+      <button data-t="Me" aria-pressed="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <rect x="3.5" y="5" width="17" height="15" rx="3" />
+          <path d="M3.5 9.5h17M8 3v4M16 3v4" />
+          <circle cx="12" cy="14.5" r="1.6" fill="currentColor" /></svg
+        >Mon planning</button
+      ><button data-t="Team" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="9" cy="8.5" r="3" />
+          <path d="M3.5 19c.7-3 2.9-4.5 5.5-4.5s4.8 1.5 5.5 4.5" />
+          <circle cx="17" cy="9.5" r="2.4" />
+          <path d="M15.5 14.8c2.4-.3 4.3.9 5 3.7" /></svg
+        >Équipe</button
+      ><button data-t="Set" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M4 7h10M18 7h2M4 17h4M12 17h8" />
+          <circle cx="16" cy="7" r="2.2" />
+          <circle cx="10" cy="17" r="2.2" /></svg
+        >Réglages</button
+      ><button data-t="Chat" aria-pressed="false" class="remote">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V17h0A1.5 1.5 0 0 1 4 15.5z"
+          />
+          <path d="M8.5 9.5h7M8.5 12.5h4.5" /></svg
+        >Chat<i class="dot" id="chatDot" hidden></i>
+      </button>
+    </nav>
+
+    <!-- ===== Fenêtres (dialog) : saisie d'une case, verrouillage, discussion, proposition, échanges, sélection, période, fiche du jour, texte ===== -->
+    <dialog id="dCell" class="sheet">
+      <h2 id="dCellT"></h2>
+      <div id="dOpts"></div>
+      <div id="dNote"></div>
+      <div class="acts">
+        <button class="tb" id="dSwap" hidden>⇄ Échange</button
+        ><button class="tb" id="dReqGo" hidden>＋ Demande d'intérim</button>
+      </div>
+      <p class="note" id="dSwN" style="color: var(--red); margin: 4px 0 0"></p>
+      <div class="acts">
+        <button class="tb" id="dClear">Tout retirer</button><span style="flex: 1"></span
+        ><button
+          class="tb"
+          id="dClose"
+          style="
+            background: var(--blue);
+            color: #fff;
+            border-color: transparent;
+            font-weight: 700;
+            min-width: 120px;
+          "
+        >
+          Terminé
+        </button>
+      </div>
+    </dialog>
+    <div id="lock" hidden role="dialog" aria-modal="true" aria-labelledby="lkT">
+      <div class="lkb">
+        <svg class="ico" viewBox="0 0 24 24" style="width: 40px; height: 40px">
+          <rect x="5" y="11" width="14" height="10" rx="2" />
+          <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+        </svg>
+        <h2 id="lkT">Planning verrouillé</h2>
+        <p id="lkM">Entrez votre code à 4 chiffres</p>
+        <div id="lkDots"><i></i><i></i><i></i><i></i></div>
+        <div id="lkPad">
+          <button type="button" data-n="1">1</button><button type="button" data-n="2">2</button
+          ><button type="button" data-n="3">3</button><button type="button" data-n="4">4</button
+          ><button type="button" data-n="5">5</button><button type="button" data-n="6">6</button
+          ><button type="button" data-n="7">7</button><button type="button" data-n="8">8</button
+          ><button type="button" data-n="9">9</button
+          ><button type="button" data-n="x" aria-label="Annuler">✕</button
+          ><button type="button" data-n="0">0</button
+          ><button type="button" data-n="b" aria-label="Effacer">⌫</button>
+        </div>
+        <button type="button" id="lkForgot">Code oublié ? Se reconnecter avec le mot de passe</button>
+      </div>
+    </div>
+    <dialog id="dChgM" class="sheet">
+      <h2 id="cmT">Discussion</h2>
+      <p class="note" id="cmW" style="margin: 0 0 8px"></p>
+      <div
+        id="cmL"
+        style="display: grid; gap: 6px; max-height: 40vh; overflow: auto; margin-bottom: 10px"
+      ></div>
+      <form id="fChgM" style="display: grid; gap: 8px">
+        <div style="display: flex; gap: 8px">
+          <input
+            class="in"
+            id="cmIn"
+            maxlength="140"
+            style="height: 44px; flex: 1"
+            placeholder="Votre message"
+            autocomplete="off"
+          /><button
+            class="tb"
+            type="submit"
+            id="cmS"
+            style="background: var(--blue); color: #fff; border-color: transparent; font-weight: 700"
+          >
+            Envoyer
+          </button>
+        </div>
+        <p class="note" style="margin: 0; display: flex; justify-content: space-between">
+          <span id="cmErr" style="color: var(--red)"></span><span id="cmN">0/140</span>
+        </p>
+        <div class="acts">
+          <button class="tb" type="button" onclick="this.closest('dialog').close()">Fermer</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="dProp" class="sheet">
+      <h2 id="prT">Proposer une modification</h2>
+      <form id="fProp" style="display: grid; gap: 10px">
+        <p class="note" id="prCur" style="margin: 0"></p>
+        <div class="swdocs" id="prMode">
+          <button type="button" class="tb" data-pm="rep" aria-pressed="true">Remplacer par</button
+          ><button type="button" class="tb" data-pm="add" aria-pressed="false">Ajouter</button
+          ><button type="button" class="tb" data-pm="clr" aria-pressed="false">Tout retirer</button>
+        </div>
+        <div class="swdocs" id="prPosts"></div>
+        <div id="prReu" hidden style="display: grid; gap: 8px; grid-template-columns: 1fr 1fr">
+          <input
+            class="in"
+            id="prRn"
+            maxlength="40"
+            style="height: 44px; grid-column: 1/-1"
+            placeholder="Nom de la réunion, ex. Staff, CLIN, conseil de bloc"
+          /><label class="note" style="margin: 0"
+            >Début <input class="in" type="time" id="prRa" style="height: 44px; width: 100%" /></label
+          ><label class="note" style="margin: 0"
+            >Fin <input class="in" type="time" id="prRb" style="height: 44px; width: 100%"
+          /></label>
+        </div>
+        <input
+          class="in"
+          id="prNote"
+          maxlength="200"
+          style="height: 44px"
+          placeholder="Motif (facultatif), ex. échange avec Dr X"
+        />
+        <p class="note" id="prNew" style="margin: 0; font-weight: 600"></p>
+        <p class="note" style="margin: 0">
+          Le médecin reçoit une alerte et valide ou refuse. Rien ne change tant qu'il n'a pas accepté.
+        </p>
+        <p class="note" id="prErr" style="margin: 0; color: var(--red)"></p>
+        <div class="acts">
+          <button class="tb" type="button" onclick="this.closest('dialog').close()">Fermer</button
+          ><span style="flex: 1"></span
+          ><button
+            class="tb"
+            type="submit"
+            id="prSend"
+            style="background: var(--blue); color: #fff; border-color: transparent; font-weight: 700"
+          >
+            Proposer
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="dSw" class="sheet">
+      <h2 id="swWhat">Échange</h2>
+      <form id="fSw" style="display: grid; gap: 12px">
+        <div id="swMine"></div>
+        <div>
+          <p class="grp" style="margin: 0 0 6px">Avec qui ?</p>
+          <div class="swdocs" id="swTo"></div>
+        </div>
+        <div>
+          <p class="grp" style="margin: 0 0 6px">Contre son jour du</p>
+          <input class="in" type="date" id="swDay" style="height: 44px; width: 100%" />
+        </div>
+        <div id="swHis"></div>
+        <p class="note" id="swInfo" style="margin: 0"></p>
+        <details>
+          <summary class="note">Ajouter un mot (facultatif)</summary>
+          <input
+            class="in"
+            id="swMsg"
+            maxlength="200"
+            style="height: 44px; margin-top: 6px"
+            placeholder="ex. empêchement familial"
+          />
+        </details>
+        <p class="note" id="swErr" style="margin: 0; color: var(--red)"></p>
+        <div class="acts">
+          <button class="tb" type="button" onclick="this.closest('dialog').close()">Fermer</button
+          ><span style="flex: 1"></span
+          ><button
+            class="tb"
+            type="submit"
+            id="swSend"
+            style="background: var(--blue); color: #fff; border-color: transparent; font-weight: 700"
+          >
+            Envoyer
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="dSwL" class="sheet">
+      <h2>Échanges</h2>
+      <p class="note" style="margin-top: 0">
+        Un échange s'applique au planning dès que le collègue accepte. Chaque étape est horodatée avec son
+        auteur ; l'administrateur peut annuler un échange et rétablir le planning.
+      </p>
+      <div class="seg" id="swScope" style="margin-bottom: 10px">
+        <button data-sc="me" aria-pressed="true">Les miens</button
+        ><button data-sc="all" aria-pressed="false">Tout le service</button>
+      </div>
+      <div id="swList"></div>
+      <div class="acts">
+        <span style="flex: 1"></span
+        ><button class="tb" type="button" onclick="this.closest('dialog').close()">Fermer</button>
+      </div>
+    </dialog>
+    <dialog id="dMulti" class="sheet">
+      <h2 id="dMultiT"></h2>
+      <div class="seg" id="mMode" style="margin-bottom: 8px">
+        <button data-mm="r" aria-pressed="true">Remplacer par</button
+        ><button data-mm="a" aria-pressed="false">Ajouter</button>
+      </div>
+      <p class="note" id="mModeN" style="margin-top: 0"></p>
+      <div id="mOpts"></div>
+      <div class="acts">
+        <button class="tb" id="mErase">Effacer ces jours</button><span style="flex: 1"></span
+        ><button class="tb" type="button" onclick="this.closest('dialog').close()">Fermer</button>
+      </div>
+    </dialog>
+    <dialog id="dPer" class="sheet">
+      <h2>Saisir une période</h2>
+      <form id="fPer" style="display: grid; gap: 10px">
+        <label>Médecin<select class="in" id="perDoc" style="height: 44px"></select></label>
+        <label>Type<select class="in" id="perPost" style="height: 44px"></select></label>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px">
+          <label>Du<input class="in" type="date" id="perFrom" required style="height: 44px" /></label
+          ><label>Au (inclus)<input class="in" type="date" id="perTo" required style="height: 44px" /></label>
+        </div>
+        <label class="chk" style="margin: 0"
+          ><input type="checkbox" id="perWE" checked /> Inclure les week-ends et jours fériés</label
+        >
+        <label class="chk" style="margin: 0"
+          ><input type="checkbox" id="perOver" /> Remplacer les cases déjà remplies (sinon elles sont
+          gardées)</label
+        >
+        <p class="note" id="perMsg"></p>
+        <div class="acts">
+          <button class="tb" type="button" onclick="this.closest('dialog').close()">Fermer</button
+          ><span style="flex: 1"></span
+          ><button
+            class="tb"
+            type="submit"
+            style="background: var(--blue); color: #fff; border-color: transparent; font-weight: 700"
+          >
+            Enregistrer
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="dDay">
+      <h2 id="dDayT"></h2>
+      <ul class="cv" id="dDayL"></ul>
+      <p class="note" id="dDayF"></p>
+      <div id="dClz"></div>
+      <div id="dReq" hidden>
+        <p class="note" style="margin-bottom: 4px">
+          <b>Demande d'intérim</b> (administrateur) : ajoute un poste à pourvoir ce jour-là, que le
+          secrétariat couvrira par un intérimaire.
+        </p>
+        <ul class="cv" id="dReqL"></ul>
+        <div class="acts" style="margin-top: 6px">
+          <select class="in" id="dReqP" style="flex: 1; height: 44px" aria-label="Poste demandé"></select
+          ><button class="tb" id="dReqAdd">Demander</button>
+        </div>
+      </div>
+      <p class="note remote" style="margin-bottom: 0"><b>Historique du jour</b></p>
+      <ul class="hist remote" id="dDayH"></ul>
+      <div class="acts">
+        <span style="flex: 1"></span
+        ><button class="tb" onclick="this.closest('dialog').close()">Fermer</button>
+      </div>
+    </dialog>
+    <dialog id="dTxt">
+      <h2 id="dTxtT"></h2>
+      <p class="note" id="dTxtN"></p>
+      <textarea id="dTxtA" spellcheck="false"></textarea>
+      <div class="acts">
+        <button class="tb" id="tCopy">Copier</button>
+        <button class="tb" id="tDl">Télécharger</button>
+        <label class="tb" id="tFileL" style="display: inline-flex; align-items: center; cursor: pointer"
+          >Ouvrir un fichier<input type="file" id="tFile" accept=".json,application/json" hidden
+        /></label>
+        <button class="tb" id="tImp">Restaurer ce texte</button>
+        <span style="flex: 1"></span><button class="tb" id="tClose">Fermer</button>
+      </div>
+      <p class="note" id="tMsg"></p>
+    </dialog>
+
+    <!-- BUILD:JS : outils/build.py insère ici src/js/*.js (dans l'ordre des numéros) -->
+    <div id="printArea" aria-hidden="true"></div>
+  </body>
+</html>

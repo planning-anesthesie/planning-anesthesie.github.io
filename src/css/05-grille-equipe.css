@@ -1,0 +1,280 @@
+/*
+ * 05-grille-equipe.css — Grille de l'onglet Équipe (version 2).
+ * Les fichiers sont assemblés dans l'ordre des numéros : une règle plus loin l'emporte
+ * sur une règle équivalente plus haut (cascade CSS). Garder cet ordre.
+ */
+/* ---- grille équipe v2 ---- */
+.board {
+  padding: 4px 0;
+}
+table.g2 {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.g2 th,
+.g2 td {
+  border: 0;
+  padding: 2px 1px;
+}
+.g2 th.nm,
+.g2 td.nm {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: var(--card);
+  padding: 2px 6px 2px 8px;
+  width: 112px;
+  min-width: 112px;
+  max-width: 112px;
+}
+.g2 .nmw {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 50px;
+  font-size: 14px;
+  font-weight: 600;
+  overflow: hidden;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.g2 .av {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+.g2 .nt {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+.g2 .nn {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+.g2 .nt .hp {
+  min-height: 18px;
+  font-size: 10px;
+  padding: 0 6px;
+}
+.g2 tr.me td.nm {
+  color: var(--acc);
+}
+.g2 tr.me td.nm .av {
+  box-shadow:
+    0 0 0 2px var(--card),
+    0 0 0 4px var(--acc);
+}
+.g2 tr.me td:not(.nm) {
+  background: color-mix(in srgb, var(--acc) 6%, transparent);
+}
+.g2 tbody tr + tr td {
+  border-top: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+}
+.g2 thead th {
+  height: auto;
+  padding: 6px 2px 8px;
+  border-bottom: 1px solid var(--line);
+  background: var(--card);
+}
+.g2 thead th button {
+  height: auto;
+  gap: 2px;
+  padding: 0;
+}
+.g2 .dw {
+  font-size: 11px;
+  color: var(--mut);
+  font-weight: 600;
+}
+.g2 .dn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.g2 th.today .dn {
+  background: var(--acc);
+  color: #fff;
+}
+.g2 th.fer .dn {
+  color: var(--red);
+}
+.g2 th.today.fer .dn {
+  color: #fff;
+}
+.g2 .fer b::after {
+  content: none;
+}
+.g2 .cv2 {
+  height: 6px;
+  width: 6px;
+  border-radius: 50%;
+  background: var(--ok);
+  font-size: 0;
+}
+.g2 .cv2.ko {
+  width: auto;
+  height: 16px;
+  min-width: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: var(--red);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 16px;
+}
+.g2 td.we,
+.g2 th.we {
+  background: color-mix(in srgb, var(--soft) 55%, var(--card));
+}
+.g2 td.today {
+  background: color-mix(in srgb, var(--acc) 7%, var(--card));
+}
+.g2 .today {
+  box-shadow: none;
+}
+.c2 {
+  height: 46px;
+  border-radius: 12px;
+  background: none;
+  flex-direction: column;
+  gap: 2px;
+  padding: 3px;
+}
+.c2 .cp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  flex: 1;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.c2.duo .cp {
+  font-size: 10px;
+  border-radius: 6px;
+}
+.c2.trio .cp {
+  font-size: 8.5px;
+  padding: 0 2px;
+}
+.c2 .dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--line);
+}
+.c2 .xd {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--card);
+}
+.c2.warn {
+  box-shadow: inset 0 0 0 2px var(--red);
+}
+.c2.warn::after {
+  top: -4px;
+  right: -3px;
+}
+.wk .c2 {
+  min-width: 40px;
+}
+.mo .c2 {
+  width: 38px;
+  height: 42px;
+}
+.mo .c2 .cp {
+  font-size: 10px;
+}
+.g2 th.hw,
+.g2 td.hw {
+  min-width: 58px;
+}
+.hp {
+  display: inline-flex;
+  min-height: 26px;
+  align-items: center;
+  padding: 0 8px;
+  border-radius: 13px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--soft);
+  color: var(--mut);
+  white-space: nowrap;
+}
+.hp.ok {
+  background: color-mix(in srgb, var(--ok) 16%, var(--card));
+  color: var(--ok);
+}
+.hp.lo {
+  background: color-mix(in srgb, #e39b2d 18%, var(--card));
+  color: light-dark(#9a5b00, #f0b45a);
+}
+#tabTeam header {
+  gap: 8px;
+}
+#tabTeam h1 {
+  font-size: 24px;
+}
+@media (max-width: 600px) {
+  .g2 th.nm,
+  .g2 td.nm {
+    width: 84px;
+    min-width: 84px;
+    max-width: 84px;
+    padding-left: 6px;
+  }
+  .g2 .nmw {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .g2 .av {
+    width: 24px;
+    height: 24px;
+    font-size: 10px;
+  }
+  .wk .c2 {
+    min-width: 34px;
+  }
+  .g2 .dn {
+    width: 26px;
+    height: 26px;
+    font-size: 14px;
+  }
+  .g2 th.hw,
+  .g2 td.hw {
+    min-width: 46px;
+  }
+  .hp {
+    padding: 0 5px;
+    font-size: 11px;
+  }
+}
+
