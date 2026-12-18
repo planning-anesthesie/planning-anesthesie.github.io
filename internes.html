@@ -1,107 +1,542 @@
 <!doctype html>
+<!-- FICHIER GÉNÉRÉ par outils/build.py à partir de src/ : ne pas modifier à la main. -->
 <html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; connect-src https://rtnnmrkjeogftfbzjvjz.supabase.co; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="no-referrer">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0e7490">
-<title>Planning des internes</title>
-<link rel="icon" href="icon.svg">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#eef4f6,#0b161c);--card:light-dark(#fff,#14232b);--ink:light-dark(#122630,#e4eef2);--mut:light-dark(#5b6f78,#93a8b1);--line:light-dark(#dbe5e9,#243a44);--band:#0e7490;--soft:light-dark(#eef5f7,#1a2d36);--sh:0 1px 2px rgb(0 0 0/.05),0 6px 18px rgb(0 0 0/.06)}
-*{box-sizing:border-box}body{margin:0;font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-header{background:var(--band);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 18px 54px}
-header h1{margin:0;font-size:22px;letter-spacing:-.01em}header p{margin:2px 0 0;opacity:.88;font-size:14px}
-main{max-width:640px;margin:-40px auto 0;padding:0 12px 40px}
-.who{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.who button{font:inherit;font-size:14px;font-weight:700;border:0;background:rgb(255 255 255/.22);color:#fff;border-radius:999px;padding:6px 14px;cursor:pointer}
-.who button[aria-pressed=true]{background:#fff;color:var(--band)}
-.card{background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:14px;margin:0 0 12px}
-.mh{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px}.mh h2{margin:0;font-size:18px}
-.mh button{font:inherit;font-size:20px;width:40px;height:40px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);cursor:pointer}.mh button:disabled{opacity:.3}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
-.cal .dw{font-size:11.5px;font-weight:700;color:var(--mut);padding:2px 0}
-.cal button{font:inherit;border:0;background:none;color:var(--ink);border-radius:14px;min-height:58px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
-.cal button .n{font-size:14px;font-weight:600;width:26px;height:26px;display:grid;place-items:center;border-radius:50%}
-.cal button.out{visibility:hidden}.cal button.we .n{color:var(--mut)}
-.cal button.today .n{background:var(--ink);color:var(--card)}
-.cal button.on{background:var(--soft)}.cal button.sel{box-shadow:inset 0 0 0 2.5px var(--band)}
-.cal .pp{display:flex;flex-direction:column;gap:2px;width:100%;padding:0 2px}
-.cal .pp i{font-style:normal;font-size:9.5px;font-weight:800;border-radius:6px;padding:1px 0;color:#fff}
-.det h3{margin:0 0 2px;font-size:19px}.det .sub{color:var(--mut);font-size:13.5px;margin:0 0 12px}
-.mine{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
-.mine .pc{flex:1 1 140px;border-radius:16px;padding:12px 14px;color:#fff}.mine .pc b{display:block;font-size:20px}.mine .pc span{font-size:13px;opacity:.92}
-.grp{margin:10px 0 0}.grp h4{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;display:flex;align-items:center;gap:6px}
-.grp h4 i{width:10px;height:10px;border-radius:50%;display:inline-block}
-.ppl{display:flex;flex-wrap:wrap;gap:6px}.ppl span{display:flex;align-items:center;gap:7px;background:var(--soft);border-radius:999px;padding:4px 12px 4px 4px;font-weight:600}
-.av{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:11.5px;font-weight:800}
-.clz{margin:12px 0 0;padding:8px 12px;border-radius:12px;background:#fdf0e3;color:#7a4a12;font-size:14px}
-.none{color:var(--mut);margin:6px 0 0}
-.next{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}.next button{font:inherit;flex:none;border:0;border-radius:14px;background:var(--soft);color:var(--ink);padding:8px 12px;text-align:left;cursor:pointer}
-.next button.sel{background:var(--band);color:#fff}.next small{display:block;font-size:11.5px;opacity:.8}.next b{font-size:14px}
-.empty,.err{background:var(--card);border-radius:20px;padding:18px;color:var(--mut);box-shadow:var(--sh)}.err{color:#b42318}
-small.foot{display:block;color:var(--mut);margin-top:6px;text-align:center}
-</style>
-</head>
-<body>
-<header><h1>Planning des internes</h1><p>Vos jours et l’équipe présente avec vous</p></header>
-<main><div id="who" class="who"></div><div id="app"><p class="empty">Chargement…</p></div><small class="foot">Lien réservé aux internes du service : ne le diffusez pas.</small></main>
-<script>
-{
-const CFG={url:"https://rtnnmrkjeogftfbzjvjz.supabase.co",key:"sb_publishable_R0K5nCstZX-KOe9o3OY2AQ_2xqUDfV6"};
-const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const tok=(new URLSearchParams(location.hash.slice(1))).get('t')||'';
-const TK=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Paris'});
-const fD=k=>{const t=new Date(k+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});return t[0].toUpperCase()+t.slice(1)};
-let DATA=null,me=localStorage.getItem('intern-me')||'';
-const COL={BLOC:'#2563eb',SSPI:'#0d9488',CS:'#7c3aed','CS½':'#a78bfa',GM:'#e11d48',GU:'#ea580c',RQ:'#64748b',FU:'#a855f7',DIV:'#db2777',DIVLD:'#db2777',TNC:'#0891b2'};
-const col=c=>COL[c]||(/^G/.test(c)?'#e11d48':/^CS/.test(c)?'#7c3aed':'#475569');
-const LAB={BLOC:'Bloc opératoire',SSPI:'SSPI',CS:'Consultation','CS½':'Consultation ½',GM:'Garde maternité',GU:'Garde bloc des urgences',RQ:'Repos de garde',FU:'Formation universitaire',FOR:'Formation'};
-const avc=n=>{let h=0;for(const ch of n)h=(h*31+ch.charCodeAt(0))%360;return `hsl(${h} 45% 48%)`};
-const ini=n=>n.split(/[\s-]+/).filter(Boolean).map(w=>w[0]).join('').slice(0,2).toUpperCase();
-const pad=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-const MO=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
-let ym=TK.slice(0,7),sel='';
-function view(){const L=(DATA.days||[]).map(d=>({...d,interns:d.interns.filter(i=>!me||i.who===me)})).filter(d=>d.interns.length);const M={};for(const d of L)M[d.day]=d;return {L,M}}
-function paint(){
-  const days=DATA.days||[],names=[...new Set(days.flatMap(d=>d.interns.map(i=>i.who)))].sort((a,b)=>a.localeCompare(b,'fr'));
-  if(me&&!names.includes(me))me='';
-  $('who').innerHTML=names.length>1?['',...names].map(n=>`<button data-n="${esc(n)}" aria-pressed="${n===me}">${n?esc(n):'Tous'}</button>`).join(''):'';
-  const {L,M}=view();
-  if(!L.length){$('app').innerHTML='<p class="empty">Aucun jour programmé pour le moment.</p>';return}
-  if(!M[sel])sel=(L.find(d=>d.day>=TK)||L[0]).day;
-  const yms=[...new Set(L.map(d=>d.day.slice(0,7)))].concat(TK.slice(0,7)).sort(),minY=yms[0],maxY=yms[yms.length-1];
-  if(ym<minY)ym=minY;if(ym>maxY)ym=maxY;
-  const [y,m]=ym.split('-').map(Number),f=new Date(y,m-1,1),start=new Date(y,m-1,1-((f.getDay()+6)%7));
-  let g='<div class="dw">L</div><div class="dw">M</div><div class="dw">M</div><div class="dw">J</div><div class="dw">V</div><div class="dw">S</div><div class="dw">D</div>';
-  for(let i=0;i<42;i++){const dt=new Date(start);dt.setDate(start.getDate()+i);const k=ymd(dt),inM=dt.getMonth()===m-1,d=M[k];
-    if(i>=35&&!inM&&dt.getDay()===1)break;
-    const ps=d?[...new Set(d.interns.flatMap(x=>x.posts))]:[];
-    g+=`<button class="${inM?'':'out'}${d?' on':''}${k===TK?' today':''}${k===sel?' sel':''}${dt.getDay()%6===0?' we':''}" ${d?`data-k="${k}"`:'disabled'} aria-label="${esc(fD(k))}${ps.length?', '+esc(ps.join(' + ')):''}"><span class="n">${dt.getDate()}</span>${ps.length?`<span class="pp">${ps.slice(0,2).map(p=>`<i style="background:${col(p)}">${esc(p)}</i>`).join('')}</span>`:''}</button>`}
-  const up=L.filter(d=>d.day>=TK).slice(0,8);
-  $('app').innerHTML=`<div class="card"><div class="mh"><button id="pv" ${ym<=minY?'disabled':''} aria-label="Mois précédent">‹</button><h2>${MO[m-1][0].toUpperCase()+MO[m-1].slice(1)} ${y}</h2><button id="nx" ${ym>=maxY?'disabled':''} aria-label="Mois suivant">›</button></div><div class="cal">${g}</div></div>`
-    +(up.length?`<div class="next">${up.map(d=>{const t=new Date(d.day+'T12:00:00');return `<button data-k="${d.day}" class="${d.day===sel?'sel':''}"><small>${d.day===TK?'Aujourd’hui':t.toLocaleDateString('fr-FR',{weekday:'short'})}</small><b>${t.toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}</b></button>`}).join('')}</div>`:'')
-    +det(M[sel]);
-}
-function det(d){if(!d)return '';
-  const g={};for(const t of d.team)(g[t.code]=g[t.code]||{lab:t.post,n:[]}).n.push(t.name);
-  const order=Object.entries(g).sort((a,b)=>(b[0]==='BLOC')-(a[0]==='BLOC')||a[1].lab.localeCompare(b[1].lab,'fr'));
-  const cl=(DATA.closures||[]).filter(c=>c.from<=d.day&&d.day<=c.to).map(c=>{const r=c.r==='bloc'?'Bloc':((DATA.rooms||[]).find(x=>x.id===c.r)||{}).name||'Salle';return `<p class="clz">🔒 <b>${esc(r)}</b> : ${esc(c.why||'fermé')}${c.note?'<br>📍 '+esc(c.note):''}</p>`}).join('');
-  return `<div class="card det"><h3>${esc(fD(d.day))}</h3><p class="sub">${d.day===TK?'Aujourd’hui · ':''}${d.interns.length>1?d.interns.length+' internes':'Votre journée'}</p>
-    <div class="mine">${d.interns.flatMap(i=>i.posts.map(p=>`<div class="pc" style="background:${col(p)}"><b>${esc(LAB[p]||p)}</b><span>${esc(i.who)}</span></div>`)).join('')}</div>
-    ${order.length?order.map(([c,o])=>`<div class="grp"><h4><i style="background:${col(c)}"></i>${esc(o.lab)}</h4><div class="ppl">${o.n.map(n=>`<span><i class="av" style="background:${avc(n)}">${esc(ini(n))}</i>${esc(n)}</span>`).join('')}</div></div>`).join(''):'<p class="none">Personne n’est encore affecté ce jour-là.</p>'}${cl}</div>`}
-$('app').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){sel=b.dataset.k;ym=sel.slice(0,7);paint();if(b.closest('.cal'))document.querySelector('.det')?.scrollIntoView({behavior:'smooth',block:'nearest'});return}
-  if(e.target.closest('#pv')||e.target.closest('#nx')){const [y,m]=ym.split('-').map(Number),d=new Date(y,m-1+(e.target.closest('#nx')?1:-1),1);ym=d.getFullYear()+'-'+pad(d.getMonth()+1);paint()}});
-$('who').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;me=b.dataset.n;localStorage.setItem('intern-me',me);sel='';paint()});
-(async()=>{
-  if(!tok){$('app').innerHTML='<p class="err">Lien incomplet : demandez le lien à jour au référent.</p>';return}
-  try{const r=await fetch(CFG.url+'/rest/v1/rpc/intern_view',{method:'POST',headers:{'Content-Type':'application/json',apikey:CFG.key,Authorization:'Bearer '+CFG.key},body:JSON.stringify({p_token:tok})});
-    const j=await r.json();if(!r.ok)throw new Error(/invalide|expir/i.test(j.message||'')?'Ce lien n’est plus valable : demandez le nouveau lien au référent.':(j.message||'Erreur '+r.status));
-    DATA=j;paint()}
-  catch(e){$('app').innerHTML=`<p class="err">${esc(e.message||e)}</p>`}
-})();
-}
-</script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; connect-src https://rtnnmrkjeogftfbzjvjz.supabase.co; base-uri 'none'; form-action 'none'" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content="#0e7490" />
+    <title>Planning des internes</title>
+    <link rel="icon" href="icon.svg" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#eef4f6, #0b161c);
+        --card: light-dark(#fff, #14232b);
+        --ink: light-dark(#122630, #e4eef2);
+        --mut: light-dark(#5b6f78, #93a8b1);
+        --line: light-dark(#dbe5e9, #243a44);
+        --band: #0e7490;
+        --soft: light-dark(#eef5f7, #1a2d36);
+        --sh: 0 1px 2px rgb(0 0 0/0.05), 0 6px 18px rgb(0 0 0/0.06);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          15px/1.45 Inter,
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          Roboto,
+          sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+      }
+      header {
+        background: var(--band);
+        color: #fff;
+        padding: calc(16px + env(safe-area-inset-top)) 18px 54px;
+      }
+      header h1 {
+        margin: 0;
+        font-size: 22px;
+        letter-spacing: -0.01em;
+      }
+      header p {
+        margin: 2px 0 0;
+        opacity: 0.88;
+        font-size: 14px;
+      }
+      main {
+        max-width: 640px;
+        margin: -40px auto 0;
+        padding: 0 12px 40px;
+      }
+      .who {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin: 0 0 10px;
+      }
+      .who button {
+        font: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        border: 0;
+        background: rgb(255 255 255/0.22);
+        color: #fff;
+        border-radius: 999px;
+        padding: 6px 14px;
+        cursor: pointer;
+      }
+      .who button[aria-pressed='true'] {
+        background: #fff;
+        color: var(--band);
+      }
+      .card {
+        background: var(--card);
+        border-radius: 20px;
+        box-shadow: var(--sh);
+        padding: 14px;
+        margin: 0 0 12px;
+      }
+      .mh {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 0 0 8px;
+      }
+      .mh h2 {
+        margin: 0;
+        font-size: 18px;
+      }
+      .mh button {
+        font: inherit;
+        font-size: 20px;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 0;
+        background: var(--soft);
+        color: var(--ink);
+        cursor: pointer;
+      }
+      .mh button:disabled {
+        opacity: 0.3;
+      }
+      .cal {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 4px;
+        text-align: center;
+      }
+      .cal .dw {
+        font-size: 11.5px;
+        font-weight: 700;
+        color: var(--mut);
+        padding: 2px 0;
+      }
+      .cal button {
+        font: inherit;
+        border: 0;
+        background: none;
+        color: var(--ink);
+        border-radius: 14px;
+        min-height: 58px;
+        padding: 4px 2px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        cursor: pointer;
+      }
+      .cal button .n {
+        font-size: 14px;
+        font-weight: 600;
+        width: 26px;
+        height: 26px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+      }
+      .cal button.out {
+        visibility: hidden;
+      }
+      .cal button.we .n {
+        color: var(--mut);
+      }
+      .cal button.today .n {
+        background: var(--ink);
+        color: var(--card);
+      }
+      .cal button.on {
+        background: var(--soft);
+      }
+      .cal button.sel {
+        box-shadow: inset 0 0 0 2.5px var(--band);
+      }
+      .cal .pp {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        width: 100%;
+        padding: 0 2px;
+      }
+      .cal .pp i {
+        font-style: normal;
+        font-size: 9.5px;
+        font-weight: 800;
+        border-radius: 6px;
+        padding: 1px 0;
+        color: #fff;
+      }
+      .det h3 {
+        margin: 0 0 2px;
+        font-size: 19px;
+      }
+      .det .sub {
+        color: var(--mut);
+        font-size: 13.5px;
+        margin: 0 0 12px;
+      }
+      .mine {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 0 0 12px;
+      }
+      .mine .pc {
+        flex: 1 1 140px;
+        border-radius: 16px;
+        padding: 12px 14px;
+        color: #fff;
+      }
+      .mine .pc b {
+        display: block;
+        font-size: 20px;
+      }
+      .mine .pc span {
+        font-size: 13px;
+        opacity: 0.92;
+      }
+      .grp {
+        margin: 10px 0 0;
+      }
+      .grp h4 {
+        margin: 0 0 6px;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .grp h4 i {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        display: inline-block;
+      }
+      .ppl {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .ppl span {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        background: var(--soft);
+        border-radius: 999px;
+        padding: 4px 12px 4px 4px;
+        font-weight: 600;
+      }
+      .av {
+        font-style: normal;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: #fff;
+        font-size: 11.5px;
+        font-weight: 800;
+      }
+      .clz {
+        margin: 12px 0 0;
+        padding: 8px 12px;
+        border-radius: 12px;
+        background: #fdf0e3;
+        color: #7a4a12;
+        font-size: 14px;
+      }
+      .none {
+        color: var(--mut);
+        margin: 6px 0 0;
+      }
+      .next {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding: 2px 0 4px;
+        scrollbar-width: none;
+      }
+      .next button {
+        font: inherit;
+        flex: none;
+        border: 0;
+        border-radius: 14px;
+        background: var(--soft);
+        color: var(--ink);
+        padding: 8px 12px;
+        text-align: left;
+        cursor: pointer;
+      }
+      .next button.sel {
+        background: var(--band);
+        color: #fff;
+      }
+      .next small {
+        display: block;
+        font-size: 11.5px;
+        opacity: 0.8;
+      }
+      .next b {
+        font-size: 14px;
+      }
+      .empty,
+      .err {
+        background: var(--card);
+        border-radius: 20px;
+        padding: 18px;
+        color: var(--mut);
+        box-shadow: var(--sh);
+      }
+      .err {
+        color: #b42318;
+      }
+      small.foot {
+        display: block;
+        color: var(--mut);
+        margin-top: 6px;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Planning des internes</h1>
+      <p>Vos jours et l’équipe présente avec vous</p>
+    </header>
+    <main>
+      <div id="who" class="who"></div>
+      <div id="app"><p class="empty">Chargement…</p></div>
+      <small class="foot">Lien réservé aux internes du service : ne le diffusez pas.</small>
+    </main>
+    <script>
+      {
+        const CFG = { url: "https://rtnnmrkjeogftfbzjvjz.supabase.co", key: "sb_publishable_R0K5nCstZX-KOe9o3OY2AQ_2xqUDfV6" };
+        const $ = id => document.getElementById(id),
+          esc = s =>
+            String(s ?? '').replace(
+              /[&<>"']/g,
+              c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]
+            );
+        const tok = new URLSearchParams(location.hash.slice(1)).get('t') || '';
+        const TK = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });
+        const fD = k => {
+          const t = new Date(k + 'T12:00:00').toLocaleDateString('fr-FR', {
+            weekday: 'long',
+            day: 'numeric',
+            month: 'long'
+          });
+          return t[0].toUpperCase() + t.slice(1);
+        };
+        let DATA = null,
+          me = localStorage.getItem('intern-me') || '';
+        const COL = {
+          BLOC: '#2563eb',
+          SSPI: '#0d9488',
+          CS: '#7c3aed',
+          'CS½': '#a78bfa',
+          GM: '#e11d48',
+          GU: '#ea580c',
+          RQ: '#64748b',
+          FU: '#a855f7',
+          DIV: '#db2777',
+          DIVLD: '#db2777',
+          TNC: '#0891b2'
+        };
+        const col = c => COL[c] || (/^G/.test(c) ? '#e11d48' : /^CS/.test(c) ? '#7c3aed' : '#475569');
+        const LAB = {
+          BLOC: 'Bloc opératoire',
+          SSPI: 'SSPI',
+          CS: 'Consultation',
+          'CS½': 'Consultation ½',
+          GM: 'Garde maternité',
+          GU: 'Garde bloc des urgences',
+          RQ: 'Repos de garde',
+          FU: 'Formation universitaire',
+          FOR: 'Formation'
+        };
+        const avc = n => {
+          let h = 0;
+          for (const ch of n) h = (h * 31 + ch.charCodeAt(0)) % 360;
+          return `hsl(${h} 45% 48%)`;
+        };
+        const ini = n =>
+          n
+            .split(/[\s-]+/)
+            .filter(Boolean)
+            .map(w => w[0])
+            .join('')
+            .slice(0, 2)
+            .toUpperCase();
+        const pad = n => String(n).padStart(2, '0'),
+          ymd = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+        const MO = [
+          'janvier',
+          'février',
+          'mars',
+          'avril',
+          'mai',
+          'juin',
+          'juillet',
+          'août',
+          'septembre',
+          'octobre',
+          'novembre',
+          'décembre'
+        ];
+        let ym = TK.slice(0, 7),
+          sel = '';
+        function view() {
+          const L = (DATA.days || [])
+            .map(d => ({ ...d, interns: d.interns.filter(i => !me || i.who === me) }))
+            .filter(d => d.interns.length);
+          const M = {};
+          for (const d of L) M[d.day] = d;
+          return { L, M };
+        }
+        function paint() {
+          const days = DATA.days || [],
+            names = [...new Set(days.flatMap(d => d.interns.map(i => i.who)))].sort((a, b) =>
+              a.localeCompare(b, 'fr')
+            );
+          if (me && !names.includes(me)) me = '';
+          $('who').innerHTML =
+            names.length > 1
+              ? ['', ...names]
+                  .map(
+                    n =>
+                      `<button data-n="${esc(n)}" aria-pressed="${n === me}">${n ? esc(n) : 'Tous'}</button>`
+                  )
+                  .join('')
+              : '';
+          const { L, M } = view();
+          if (!L.length) {
+            $('app').innerHTML = '<p class="empty">Aucun jour programmé pour le moment.</p>';
+            return;
+          }
+          if (!M[sel]) sel = (L.find(d => d.day >= TK) || L[0]).day;
+          const yms = [...new Set(L.map(d => d.day.slice(0, 7)))].concat(TK.slice(0, 7)).sort(),
+            minY = yms[0],
+            maxY = yms[yms.length - 1];
+          if (ym < minY) ym = minY;
+          if (ym > maxY) ym = maxY;
+          const [y, m] = ym.split('-').map(Number),
+            f = new Date(y, m - 1, 1),
+            start = new Date(y, m - 1, 1 - ((f.getDay() + 6) % 7));
+          let g =
+            '<div class="dw">L</div><div class="dw">M</div><div class="dw">M</div><div class="dw">J</div><div class="dw">V</div><div class="dw">S</div><div class="dw">D</div>';
+          for (let i = 0; i < 42; i++) {
+            const dt = new Date(start);
+            dt.setDate(start.getDate() + i);
+            const k = ymd(dt),
+              inM = dt.getMonth() === m - 1,
+              d = M[k];
+            if (i >= 35 && !inM && dt.getDay() === 1) break;
+            const ps = d ? [...new Set(d.interns.flatMap(x => x.posts))] : [];
+            g += `<button class="${inM ? '' : 'out'}${d ? ' on' : ''}${k === TK ? ' today' : ''}${k === sel ? ' sel' : ''}${dt.getDay() % 6 === 0 ? ' we' : ''}" ${d ? `data-k="${k}"` : 'disabled'} aria-label="${esc(fD(k))}${ps.length ? ', ' + esc(ps.join(' + ')) : ''}"><span class="n">${dt.getDate()}</span>${
+              ps.length
+                ? `<span class="pp">${ps
+                    .slice(0, 2)
+                    .map(p => `<i style="background:${col(p)}">${esc(p)}</i>`)
+                    .join('')}</span>`
+                : ''
+            }</button>`;
+          }
+          const up = L.filter(d => d.day >= TK).slice(0, 8);
+          $('app').innerHTML =
+            `<div class="card"><div class="mh"><button id="pv" ${ym <= minY ? 'disabled' : ''} aria-label="Mois précédent">‹</button><h2>${MO[m - 1][0].toUpperCase() + MO[m - 1].slice(1)} ${y}</h2><button id="nx" ${ym >= maxY ? 'disabled' : ''} aria-label="Mois suivant">›</button></div><div class="cal">${g}</div></div>` +
+            (up.length
+              ? `<div class="next">${up
+                  .map(d => {
+                    const t = new Date(d.day + 'T12:00:00');
+                    return `<button data-k="${d.day}" class="${d.day === sel ? 'sel' : ''}"><small>${d.day === TK ? 'Aujourd’hui' : t.toLocaleDateString('fr-FR', { weekday: 'short' })}</small><b>${t.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}</b></button>`;
+                  })
+                  .join('')}</div>`
+              : '') +
+            det(M[sel]);
+        }
+        function det(d) {
+          if (!d) return '';
+          const g = {};
+          for (const t of d.team) (g[t.code] = g[t.code] || { lab: t.post, n: [] }).n.push(t.name);
+          const order = Object.entries(g).sort(
+            (a, b) => (b[0] === 'BLOC') - (a[0] === 'BLOC') || a[1].lab.localeCompare(b[1].lab, 'fr')
+          );
+          const cl = (DATA.closures || [])
+            .filter(c => c.from <= d.day && d.day <= c.to)
+            .map(c => {
+              const r =
+                c.r === 'bloc' ? 'Bloc' : ((DATA.rooms || []).find(x => x.id === c.r) || {}).name || 'Salle';
+              return `<p class="clz">🔒 <b>${esc(r)}</b> : ${esc(c.why || 'fermé')}${c.note ? '<br>📍 ' + esc(c.note) : ''}</p>`;
+            })
+            .join('');
+          return `<div class="card det"><h3>${esc(fD(d.day))}</h3><p class="sub">${d.day === TK ? 'Aujourd’hui · ' : ''}${d.interns.length > 1 ? d.interns.length + ' internes' : 'Votre journée'}</p>
+    <div class="mine">${d.interns.flatMap(i => i.posts.map(p => `<div class="pc" style="background:${col(p)}"><b>${esc(LAB[p] || p)}</b><span>${esc(i.who)}</span></div>`)).join('')}</div>
+    ${order.length ? order.map(([c, o]) => `<div class="grp"><h4><i style="background:${col(c)}"></i>${esc(o.lab)}</h4><div class="ppl">${o.n.map(n => `<span><i class="av" style="background:${avc(n)}">${esc(ini(n))}</i>${esc(n)}</span>`).join('')}</div></div>`).join('') : '<p class="none">Personne n’est encore affecté ce jour-là.</p>'}${cl}</div>`;
+        }
+        $('app').addEventListener('click', e => {
+          const b = e.target.closest('[data-k]');
+          if (b) {
+            sel = b.dataset.k;
+            ym = sel.slice(0, 7);
+            paint();
+            if (b.closest('.cal'))
+              document.querySelector('.det')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            return;
+          }
+          if (e.target.closest('#pv') || e.target.closest('#nx')) {
+            const [y, m] = ym.split('-').map(Number),
+              d = new Date(y, m - 1 + (e.target.closest('#nx') ? 1 : -1), 1);
+            ym = d.getFullYear() + '-' + pad(d.getMonth() + 1);
+            paint();
+          }
+        });
+        $('who').addEventListener('click', e => {
+          const b = e.target.closest('[data-n]');
+          if (!b) return;
+          me = b.dataset.n;
+          localStorage.setItem('intern-me', me);
+          sel = '';
+          paint();
+        });
+        (async () => {
+          if (!tok) {
+            $('app').innerHTML = '<p class="err">Lien incomplet : demandez le lien à jour au référent.</p>';
+            return;
+          }
+          try {
+            const r = await fetch(CFG.url + '/rest/v1/rpc/intern_view', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                apikey: CFG.key,
+                Authorization: 'Bearer ' + CFG.key
+              },
+              body: JSON.stringify({ p_token: tok })
+            });
+            const j = await r.json();
+            if (!r.ok)
+              throw new Error(
+                /invalide|expir/i.test(j.message || '')
+                  ? 'Ce lien n’est plus valable : demandez le nouveau lien au référent.'
+                  : j.message || 'Erreur ' + r.status
+              );
+            DATA = j;
+            paint();
+          } catch (e) {
+            $('app').innerHTML = `<p class="err">${esc(e.message || e)}</p>`;
+          }
+        })();
+      }
+    </script>
+  </body>
 </html>
