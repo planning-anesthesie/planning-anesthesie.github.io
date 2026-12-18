@@ -39,6 +39,7 @@ Détails : [docs/deploiement.md](docs/deploiement.md).
 
 ## Documentation
 
+- [docs/principes-produit.md](docs/principes-produit.md) : **à lire en premier** — logiciel indépendant, paramétrable à la carte.
 - [docs/architecture.md](docs/architecture.md) : fonctionnement du code, état de l'appli, carte des fichiers, glossaire des noms courts.
 - [docs/base-de-donnees.md](docs/base-de-donnees.md) : tables, droits (RLS), fonctions, migrations, fonction « rappels ».
 - [docs/regles-metier.md](docs/regles-metier.md) : règles du planning (heures, gardes, répartition, rôles).
