@@ -325,6 +325,19 @@
                 avant l'intérim.
               </p>
             </details>
+            <details class="sub remote" id="myReuBox">
+              <summary>Rappels de mes réunions</summary>
+              <label class="chk" style="flex-direction: column; align-items: stretch; gap: 4px"
+                >La veille :<select id="myReuEve" class="in" style="height: 44px; width: 100%"></select
+              ></label>
+              <label class="chk" style="flex-direction: column; align-items: stretch; gap: 4px"
+                >Avant le début :<select id="myReuMn" class="in" style="height: 44px; width: 100%"></select
+              ></label>
+              <p class="note" style="margin-top: 0">
+                Les notifications doivent être activées sur cet appareil (Mon compte, Notifications de cet
+                appareil).
+              </p>
+            </details>
             <details class="sub">
               <summary>Couleurs des postes</summary>
               <p class="note">Couleurs des postes sur cet affichage uniquement :</p>
@@ -459,7 +472,7 @@
             </div>
             <p class="note">
               Avant cette date, le planning est fait hors de l'appli : pas de tirage, d'alertes, de postes à
-              pourvoir, de rappels ni de comptage pour l'équilibrage.
+              pourvoir, de rappels de saisie ni de comptage pour l'équilibrage.
             </p>
             <p class="note">
               Chaque jour d'absence (congés, formation) diminue le minimum de la semaine de cette valeur.
@@ -506,6 +519,38 @@
               vers ceux qui n'ont pas appuyé sur « J'ai terminé » et ont activé les notifications.
             </p>
             <div id="dlList"></div>
+          </details>
+          <details class="remote adm">
+            <summary>Réunions : alertes et rappels</summary>
+            <p class="note">
+              Valable pour toutes les réunions du planning. Chacun peut ensuite adapter ses propres rappels
+              dans Mes préférences.
+            </p>
+            <label class="chk"
+              ><input type="checkbox" id="reuAl" /> Prévenir la personne quand quelqu'un d'autre ajoute,
+              modifie ou annule une de ses réunions</label
+            >
+            <label class="chk"
+              ><input type="checkbox" id="reuEve" /> Rappel la veille à<select
+                id="reuH"
+                class="in"
+                style="height: 44px; width: auto; flex: none"
+              ></select
+            ></label>
+            <label class="chk"
+              >Rappel avant le début :<select
+                id="reuMn"
+                class="in"
+                style="height: 44px; width: auto; flex: none"
+              ></select
+            ></label>
+            <label class="chk"
+              >Réunion sans horaire, rappel le matin même à<select
+                id="reuHm"
+                class="in"
+                style="height: 44px; width: auto; flex: none"
+              ></select
+            ></label>
           </details>
           <details class="remote adm">
             <summary>Comptes</summary>

@@ -413,7 +413,7 @@ function renderNote() {
       .map(p => {
         const n = noteOf(k, d, p.id) || {},
           [a, b] = String(n.t || '').split('–');
-        return `<div class="nf" data-np="${esc(p.id)}"><p class="grp">${esc(p.label)} : nom et horaires</p><input class="in" data-nf="n" maxlength="40" placeholder="Nom (ex. CME, staff, RMM)" value="${esc(n.n || '')}"><div class="nt2"><label>De<input class="in" type="time" data-nf="a" value="${esc(h2t(a))}"></label><label>à<input class="in" type="time" data-nf="b" value="${esc(h2t(b))}"></label></div></div>`;
+        return `<div class="nf" data-np="${esc(p.id)}"><p class="grp">${esc(p.label)} : nom et horaires</p><input class="in" data-nf="n" maxlength="40" placeholder="Nom (ex. CME, staff, RMM)" value="${esc(n.n || '')}"><div class="nt2"><label>De<input class="in" type="time" data-nf="a" value="${esc(h2t(a))}"></label><label>à<input class="in" type="time" data-nf="b" value="${esc(h2t(b))}"></label></div>${p.id === 'reu' ? `<div data-reuh>${reuHint(k, d)}</div>` : ''}</div>`;
       })
       .join('') +
     (ps.length && REMOTE && !HASNOTE
@@ -430,6 +430,8 @@ $('dNote').addEventListener('change', e => {
     b = t2h(g('b')),
     t = a && b ? a + '–' + b : a ? a : '';
   setNote(k, d, w.dataset.np, { ...(n ? { n } : {}), ...(t ? { t } : {}) });
+  const rh = w.querySelector('[data-reuh]');
+  if (rh) rh.innerHTML = reuHint(k, d);
   save();
   render();
 });

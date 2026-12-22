@@ -110,7 +110,7 @@ def construire():
     shutil.copy(SRC / 'vendor' / 'supabase.js', RACINE / 'supabase.js')
     (RACINE / '.nojekyll').write_text('')
     print('Site fabriqué à la racine du dépôt. Pensez à changer VERSION dans src/sw.js et APPV '
-          'dans src/js/23-lancement.js à chaque mise en ligne.')
+          'dans src/js/24-lancement.js à chaque mise en ligne.')
 
 
 if __name__ == '__main__':

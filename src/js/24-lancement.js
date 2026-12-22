@@ -1,9 +1,9 @@
 /*
- * 23-lancement.js — Lancement : boot(), numéro de version affiché (APPV, à changer à chaque mise en ligne
+ * 24-lancement.js — Lancement : boot(), numéro de version affiché (APPV, à changer à chaque mise en ligne
  *  avec VERSION dans src/sw.js), enregistrement du service worker (hors ligne et notifications).
  */
 boot();
-const APPV = '2027.63 (18 déc.)';
+const APPV = '2027.64 (22 déc.)';
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   try {
     const had = !!navigator.serviceWorker.controller;

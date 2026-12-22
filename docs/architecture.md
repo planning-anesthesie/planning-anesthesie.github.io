@@ -22,10 +22,10 @@ gérés par délégation d'événements (`addEventListener('click', …)` sur un
 
 ## Assemblage
 
-`outils/build.py` concatène `src/js/01-…` à `23-…` **dans un seul bloc `{ … }`** d'une balise
+`outils/build.py` concatène `src/js/01-…` à `24-…` **dans un seul bloc `{ … }`** d'une balise
 `<script>`. Les fichiers partagent donc la même portée : une fonction déclarée dans un fichier est
 utilisable dans tous les autres. L'ordre des numéros est l'ordre d'exécution des instructions de
-premier niveau (déclarations, abonnements aux événements), et `23-lancement.js` démarre l'appli en dernier.
+premier niveau (déclarations, abonnements aux événements), et `24-lancement.js` démarre l'appli en dernier.
 
 Pour ajouter un fichier : lui donner un numéro à sa place logique (par exemple `16b-…` n'est pas
 reconnu ; renuméroter si besoin, le script prend `NN-*.js` dans l'ordre alphabétique).
@@ -56,7 +56,8 @@ reconnu ; renuméroter si besoin, le script prend `NN-*.js` dans l'ordre alphab�
 | 20-chat | Chat de l'équipe |
 | 21-connexion | Connexion, mot de passe, présence |
 | 22-verrouillage | Code de verrouillage de l'appareil |
-| 23-lancement | Lancement, numéro de version, service worker |
+| 23-reunions | Réunions : alertes, rappels, bandeau de Mon planning, réglages |
+| 24-lancement | Lancement, numéro de version, service worker |
 
 Chaque fichier commence par un commentaire qui décrit son contenu et ses fonctions principales.
 Les styles (`src/css/`) suivent le même principe ; les fichiers plus loin dans l'ordre surchargent
@@ -64,7 +65,7 @@ les précédents (cascade CSS).
 
 ## Démarrage
 
-1. `23-lancement.js` appelle `boot()` (21-connexion).
+1. `24-lancement.js` appelle `boot()` (21-connexion).
 2. Sans configuration Supabase (`CFG` vide) : mode local, données dans `localStorage`, `startApp()`.
 3. Sinon : session existante ? non → `showAuth()` (écran de connexion) ; oui → `afterLogin()` (18-serveur) :
    lecture du profil (rôle, ligne liée, préférences), réglage des droits (`canAdmin`, `isSec`,

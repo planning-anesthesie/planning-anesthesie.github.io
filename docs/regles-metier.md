@@ -53,3 +53,12 @@ sont hors tirage et hors équilibre. Le réglage « Début de la répartition »
 - Proposition du secrétariat : appliquée seulement quand le médecin l'accepte.
 - Fermeture de salle ou de bloc : institutionnelle (conseil de bloc) par le secrétariat ; faute de
   personnel, proposée par le référent et validée par le chef de service.
+
+## Réunions : alertes et rappels (`23-reunions.js`, migration 15)
+
+- Alerte à l'intéressé quand **quelqu'un d'autre** ajoute, modifie ou annule une de ses réunions,
+  envoyée 2 à 7 minutes après la dernière saisie (nom et horaires saisis à la suite = une seule alerte).
+- Rappels pour toutes les réunions, y compris celles saisies par l'intéressé : la veille à 18 h, puis 1 h
+  avant le début ; sans horaire saisi, le matin même à 7 h.
+- Tout est réglable par l'administrateur (`S.reu`) ; chacun peut changer ses propres rappels (`U.reu`).
+- Le réglage « Début de la répartition » ne s'applique pas aux réunions. Ligne « Interne » exclue.

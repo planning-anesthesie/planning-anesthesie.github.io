@@ -10,6 +10,7 @@
 // - action "alert": alerte du chef de service au référent, ou réponse.
 // - action "clz"  : fermeture faute de personnel proposée au chef de service, ou sa décision.
 // - action "swap" : prévient le collègue d'une proposition d'échange, ou l'auteur de la réponse.
+// - action "reu"  : (toutes les 5 minutes, pg_cron) alertes et rappels de réunion dus, donnés par meeting_due().
 // - sans action   : passage quotidien automatique (au plus une fois par jour) : J-7, J-3, J-1, J, J+1, J+3.
 import webpush from 'npm:web-push@3.6.7';
 import { createClient } from 'npm:@supabase/supabase-js@2';
@@ -47,6 +48,84 @@ const dayLab = (k: string) =>
     timeZone: 'Europe/Paris'
   });
 
+// ----- Réunions : textes des alertes et des rappels -----
+type Msg = { title: string; body: string; url?: string };
+type Meet = { n?: string; t?: string } | null;
+type Due = {
+  user: string;
+  kind: 'new' | 'changed' | 'cancelled' | 'soon' | 'today' | 'eve';
+  day: string;
+  before?: Meet;
+  after?: Meet;
+  by?: string;
+  today?: boolean;
+};
+const meetWhen = (k: string, m?: Meet) => dayLab(k) + (m?.t ? `, ${m.t}` : '');
+const meetName = (m?: Meet) => (m?.n ? `« ${m.n} »` : 'Réunion');
+function meetMsgs(due: Due[]): [string, Msg][] {
+  const out: [string, Msg][] = [],
+    used = new Set<Due>();
+  for (const x of due) {
+    if (used.has(x)) continue;
+    const url = `./#reunion-${x.day}`,
+      by = x.by ? ` (par ${x.by})` : '';
+    // annulée un jour et ajoutée un autre jour sous le même nom : réunion déplacée
+    const y =
+      (x.kind === 'new' || x.kind === 'cancelled') &&
+      due.find(
+        z =>
+          !used.has(z) &&
+          z.user === x.user &&
+          z.kind === (x.kind === 'new' ? 'cancelled' : 'new') &&
+          !!(x.after || x.before)?.n &&
+          (z.after || z.before)?.n === (x.after || x.before)?.n
+      );
+    if (y) {
+      used.add(y);
+      const from = x.kind === 'new' ? y : x,
+        to = x.kind === 'new' ? x : y;
+      out.push([
+        x.user,
+        {
+          title: 'Réunion déplacée',
+          body: `${meetName(to.after)} : ${meetWhen(from.day, from.before)} → ${meetWhen(to.day, to.after)}${by}.`,
+          url: `./#reunion-${to.day}`
+        }
+      ]);
+    } else if (x.kind === 'new')
+      out.push([
+        x.user,
+        { title: 'Nouvelle réunion', body: `${meetName(x.after)} : ${meetWhen(x.day, x.after)}${by}.`, url }
+      ]);
+    else if (x.kind === 'cancelled')
+      out.push([
+        x.user,
+        { title: 'Réunion annulée', body: `${meetName(x.before)} : ${meetWhen(x.day, x.before)}${by}.`, url }
+      ]);
+    else if (x.kind === 'changed')
+      out.push([
+        x.user,
+        {
+          title: 'Réunion modifiée',
+          body: `${meetName(x.after)} : ${meetWhen(x.day, x.after)}${by}. Avant : ${meetName(x.before)}, ${x.before?.t || 'sans horaire'}.`,
+          url
+        }
+      ]);
+    else {
+      const d = x.kind === 'eve' || !x.today ? 'demain' : "aujourd'hui";
+      out.push([
+        x.user,
+        {
+          title: `Rappel : réunion ${d}`,
+          body: `${meetName(x.after)} : ${meetWhen(x.day, x.after)}${x.after?.t ? '' : ' (horaire non précisé)'}.`,
+          url
+        }
+      ]);
+    }
+  }
+  return out;
+}
+
 Deno.serve(async req => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
   try {
@@ -69,6 +148,14 @@ Deno.serve(async req => {
     const body = await req.json().catch(() => ({}));
     const action = String(body?.action || '');
     if (action === 'key') return json({ publicKey: cfg.public_key });
+
+    let meet: [string, Msg][] | null = null;
+    if (action === 'reu') {
+      const { data, error } = await db.rpc('meeting_due');
+      if (error) return json({ error: 'Rappels de réunion indisponibles : ' + error.message }, 500);
+      meet = meetMsgs((data || []) as Due[]);
+      if (!meet.length) return json({ users: 0, sent: 0 });
+    }
 
     let force = false,
       onlyUser: string | null = null,
@@ -356,7 +443,7 @@ Deno.serve(async req => {
     }
 
     const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });
-    if (!force && !onlyUser && !swapMsg) {
+    if (!force && !onlyUser && !swapMsg && !meet) {
       if (cfg.last_run === today) return json({ skipped: "Rappels déjà envoyés aujourd'hui" });
       await db.from('push_cfg').update({ last_run: today }).eq('id', 1);
     }
@@ -374,8 +461,10 @@ Deno.serve(async req => {
       cfg.private_key
     );
 
-    const msgs = new Map<string, { title: string; body: string; url?: string }>();
-    if (swapMsg && (swapMsg as { ids?: string[] }).ids) {
+    const msgs = new Map<string, Msg>();
+    if (meet) {
+      // rien à calculer : les messages de réunion sont déjà prêts
+    } else if (swapMsg && (swapMsg as { ids?: string[] }).ids) {
       for (const id of (swapMsg as { ids?: string[] }).ids!)
         msgs.set(id, {
           title: swapMsg.title,
@@ -445,13 +534,15 @@ Deno.serve(async req => {
     let sent = 0,
       failed = 0,
       removed = 0;
-    if (msgs.size) {
+    // réunions : plusieurs messages possibles pour une même personne
+    const list: [string, Msg][] = meet || [...msgs];
+    if (list.length) {
       const { data: subs } = await db
         .from('push_subs')
         .select('*')
-        .in('user_id', [...msgs.keys()]);
-      for (const s of subs || []) {
-        const m = msgs.get(s.user_id)!;
+        .in('user_id', [...new Set(list.map(x => x[0]))]);
+      const jobs = (subs || []).flatMap(s => list.filter(x => x[0] === s.user_id).map(x => ({ s, m: x[1] })));
+      for (const { s, m } of jobs) {
         try {
           const d = webpush.generateRequestDetails(
             { endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } },
@@ -476,7 +567,13 @@ Deno.serve(async req => {
         }
       }
     }
-    return json({ users: msgs.size + skipped, sent, failed, removed, active: skipped });
+    return json({
+      users: new Set(list.map(x => x[0])).size + skipped,
+      sent,
+      failed,
+      removed,
+      active: skipped
+    });
   } catch (e) {
     return json({ error: String((e as Error)?.message || e) }, 500);
   }

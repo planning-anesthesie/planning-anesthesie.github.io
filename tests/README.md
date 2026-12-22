@@ -48,3 +48,9 @@ PGURL=postgres://postgres@localhost:5432 sh tests/base-vierge.sh
 
 Recrée une base de test, simule les éléments propres à Supabase (`supabase-simule.sql`) puis
 exécute le schéma initial et toutes les migrations dans l'ordre.
+
+Puis, pour les alertes et rappels de réunion :
+
+```
+psql "$PGURL/planning_test" -v ON_ERROR_STOP=1 -f tests/reunions.sql
+```
