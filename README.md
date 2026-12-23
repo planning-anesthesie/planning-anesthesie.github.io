@@ -29,7 +29,7 @@ bloc, consultation, SSPI, gardes, repos de garde, congés, échanges entre coll�
 ## Modifier l'appli en 4 étapes
 
 1. Modifier les fichiers de `src/` (et, si la base change, ajouter une migration numérotée dans `supabase/migrations/`).
-2. Changer le numéro de version : `APPV` dans `src/js/23-lancement.js` et `VERSION` dans `src/sw.js`
+2. Changer le numéro de version : `APPV` dans `src/js/24-lancement.js` et `VERSION` dans `src/sw.js`
    (sans cela, les téléphones gardent l'ancienne version en cache).
 3. Fabriquer le site : `python3 outils/build.py` (Python 3, sans dépendance).
 4. Vérifier (voir [tests/README.md](tests/README.md)), puis committer `src/` **et** les fichiers générés et pousser sur `main` :

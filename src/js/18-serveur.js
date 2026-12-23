@@ -96,7 +96,8 @@ async function pushRemote() {
         start: S.start,
         minH: S.minH,
         dayH: S.dayH,
-        autoRS: S.autoRS
+        autoRS: S.autoRS,
+        reu: S.reu
       };
     const r = await sb
       .from('service_state')
@@ -279,6 +280,9 @@ async function afterLogin() {
   chgLive();
   loadAl();
   alLive();
+  loadMeet();
+  meetLive();
+  if (meetHash(location.hash)) history.replaceState(null, '', location.pathname);
   if (location.hash === '#echanges') {
     history.replaceState(null, '', location.pathname);
     openSwL();

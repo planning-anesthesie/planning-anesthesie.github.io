@@ -284,6 +284,8 @@ const norm = x => {
   }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(x.start || '')) x.start = '2027-01-01';
   if (x.dl) for (const ym of Object.keys(x.dl)) if (ym < x.start.slice(0, 7)) delete x.dl[ym];
+  // réunions : réglages des alertes et des rappels (23-reunions.js)
+  x.reu = Object.assign({ al: true, eve: true, h: 18, mn: 60, hm: 7 }, x.reu);
   if (x.minH == null) x.minH = 42;
   if (x.dayH == null) x.dayH = 11;
   return x;
@@ -328,7 +330,8 @@ const cfgOf = x =>
     start: x.start,
     minH: x.minH,
     dayH: x.dayH,
-    autoRS: x.autoRS
+    autoRS: x.autoRS,
+    reu: x.reu
   });
 if (REMOTE) {
   const c = ls(KEY + '-cache');

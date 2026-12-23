@@ -29,6 +29,7 @@ Un compte n'a accès à rien tant que l'administrateur ne l'a pas activé (`prof
 | `chat` | Messages du chat d'équipe (pièces jointes dans le stockage privé `chat`). |
 | `presence` | Dernière activité de chaque compte (pour ne pas notifier un appareil en cours d'utilisation). |
 | `push_subs`, `push_cfg` | Abonnements aux notifications et clés VAPID (lues seulement par la fonction « rappels »). |
+| `meeting_alerts`, `meeting_sent` | Réunions : changements à annoncer (remplie par trigger) et rappels déjà envoyés. |
 | `intern_link` | Jeton secret du lien des internes. |
 
 ## Fonctions SQL principales (appelées par `sb.rpc(...)`)
@@ -40,6 +41,7 @@ Un compte n'a accès à rien tant que l'administrateur ne l'a pas activé (`prof
 - Propositions du secrétariat : `propose_change`, `respond_change`, `cancel_change`, `comment_change`.
 - Fermetures : `set_closure` (secrétariat), `decide_closure` (chef de service), `set_bloc_note`.
 - Alertes : `create_alert`, `set_alert_done`, `delete_alert`.
+- Réunions : trigger `log_meeting` (changements faits par un autre que l'intéressé), `meeting_due` (alertes et rappels à envoyer maintenant ; réservée à la fonction « rappels »).
 - Chat : `edit_chat`, `chat_name`.
 - Lien des internes : `rotate_intern_link`, `get_intern_link` (administrateur), `intern_view(jeton)` (anonyme, renvoie seulement les jours de la ligne Interne et les présents).
 
@@ -53,12 +55,12 @@ Le détail est dans les scripts SQL, commentés.
 - `supabase/migrations/archives/` : anciennes versions remplacées par `01_…-echanges-tout.sql`,
   gardées pour l'historique ; ne pas les exécuter.
 
-Une base vierge se reconstruit avec `schema-initial.sql` puis les migrations 01 à 14 : c'est vérifié
+Une base vierge se reconstruit avec `schema-initial.sql` puis les migrations 01 à 15 : c'est vérifié
 par `tests/base-vierge.sh` sur un PostgreSQL local.
 
 ### Ajouter une évolution de la base
 
-1. Écrire `supabase/migrations/15_AAAA-MM-JJ-objet.sql`, relançable sans risque, avec les `grant`
+1. Écrire `supabase/migrations/16_AAAA-MM-JJ-objet.sql`, relançable sans risque, avec les `grant`
    nécessaires (les nouveaux projets Supabase exigent des `grant` explicites, y compris pour `service_role`).
 2. Le tester avec `tests/base-vierge.sh`.
 3. L'exécuter dans Supabase : **SQL Editor › New query**, coller, **Run**.
@@ -72,7 +74,8 @@ par `tests/base-vierge.sh` sur un PostgreSQL local.
 
 - appelée par l'appli (`fnCall(action, …)`) : test, rappel immédiat, planning transmis ou définitif,
   proposition du secrétariat, discussion, chat, alerte du chef, fermeture, échange ;
-- appelée chaque jour à 17 h UTC par `pg_cron` (migration 02) : rappels de saisie J-7, J-3, J-1, J, J+1, J+3.
+- appelée chaque jour à 17 h UTC par `pg_cron` (migration 02) : rappels de saisie J-7, J-3, J-1, J, J+1, J+3 ;
+- appelée toutes les 5 minutes par `pg_cron` (migration 15, action `reu`) : alertes et rappels de réunion.
 
 Les clés VAPID sont créées par la fonction au premier appel et gardées dans `push_cfg`.
 

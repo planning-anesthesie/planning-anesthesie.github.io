@@ -133,6 +133,7 @@ function renderEditors() {
   $('autoRS').checked = !!S.autoRS;
   $('minH').value = S.minH;
   $('startD').value = S.start || '';
+  renderReu();
   $('dayH').value = S.dayH;
 }
 const twoTap = (b, msg) => {

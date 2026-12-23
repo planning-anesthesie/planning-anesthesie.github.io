@@ -5,7 +5,7 @@
 Prérequis : Python 3. GitHub Pages publie la racine de la branche `main` de ce dépôt.
 
 1. Modifier `src/`.
-2. Incrémenter la version : `APPV` dans `src/js/23-lancement.js` (affichée dans Réglages) et
+2. Incrémenter la version : `APPV` dans `src/js/24-lancement.js` (affichée dans Réglages) et
    `VERSION` dans `src/sw.js` (force la mise à jour du cache des appareils).
 3. `python3 outils/build.py` : régénère `index.html`, `internes.html`, `sw.js`… à la racine.
 4. Vérifier (voir [../tests/README.md](../tests/README.md)).

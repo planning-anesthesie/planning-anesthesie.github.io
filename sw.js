@@ -1,5 +1,5 @@
 // Cache hors ligne : l'appli s'ouvre sans réseau. Changer VERSION à chaque mise à jour des fichiers.
-const VERSION = 'planning-service-v81';
+const VERSION = 'planning-service-v82';
 const FILES = [
   './',
   './index.html',
@@ -76,13 +76,16 @@ self.addEventListener('push', e => {
         ? 'chat'
         : /#modifs/.test(d.url || '')
           ? 'modifs'
-          : 'rappel';
+          : /#reunion/.test(d.url || '')
+            ? 'reunion'
+            : 'rappel';
   // une seule alerte par catégorie sur l'appareil : les précédentes non lues sont regroupées (« 3 nouveaux… »)
   e.waitUntil(
     self.registration.getNotifications().then(old => {
       let n = 1;
+      // réunions : jamais regroupées, chacune a son jour et son heure
       for (const o of old)
-        if ((o.data && o.data.cat) === cat) {
+        if (cat !== 'reunion' && (o.data && o.data.cat) === cat) {
           n += o.data.n || 1;
           o.close();
         }
@@ -122,6 +125,7 @@ self.addEventListener('notificationclick', e => {
           if (/echanges/.test(u)) c.postMessage('echanges');
           else if (/#chat/.test(u)) c.postMessage('chat');
           else if (/#modifs/.test(u)) c.postMessage('modifs');
+          else if (/#reunion-/.test(u)) c.postMessage(u.split('#')[1]);
           return c.focus();
         }
       return clients.openWindow((e.notification.data && e.notification.data.url) || './');

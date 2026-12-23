@@ -495,7 +495,7 @@ function renderMe() {
   $('agenda').innerHTML =
     chgBanner() +
     finBanner() +
-    (me.id === U.me ? dlBanner() : '') +
+    (me.id === U.me ? meetBanner() + dlBanner() : '') +
     (mv === 'm' ? monthView(me.id) : weekView(me.id));
   mselPaint();
   let mons;
