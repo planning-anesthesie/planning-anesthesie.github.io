@@ -34,7 +34,7 @@ function chgBanner() {
   const L = chgTodo();
   return L.map(
     r =>
-      `<div class="dlb chg"><div><b>📝 Modification proposée pour ${whoTag(r.doc_id)}</b><small>${esc(r.by_name || 'Le secrétariat')} propose le ${esc(fDay(r.day))} : ${esc(lblv(r.old_post))} → <b>${esc(lblv(r.new_post))}</b>${r.note ? ' · ' + esc(noteTxt(r.note)) : ''}</small></div><div class="acts"><button class="tb" data-chm="${r.id}">💬 Discuter${(r.msgs || []).length ? ' (' + r.msgs.length + ')' : ''}</button><button class="tb pri" data-chok="${r.id}">Accepter</button><button class="tb" data-chko="${r.id}">Refuser</button></div>${cmLast(r)}</div>`
+      `<div class="dlb chg"><div><b>${pic('note')} Modification proposée pour ${whoTag(r.doc_id)}</b><small>${esc(r.by_name || 'Le secrétariat')} propose le ${esc(fDay(r.day))} : ${esc(lblv(r.old_post))} → <b>${esc(lblv(r.new_post))}</b>${r.note ? ' · ' + esc(noteTxt(r.note)) : ''}</small></div><div class="acts"><button class="tb" data-chm="${r.id}">${pic('message')} Discuter${(r.msgs || []).length ? ' (' + r.msgs.length + ')' : ''}</button><button class="tb pri" data-chok="${r.id}">Accepter</button><button class="tb" data-chko="${r.id}">Refuser</button></div>${cmLast(r)}</div>`
   ).join('');
 }
 async function chgRespond(id, ok) {
@@ -209,7 +209,7 @@ function whoTag(d) {
 function cmLast(r) {
   const m = (r.msgs || []).slice(-1)[0];
   return m
-    ? `<small style="display:block;width:100%;margin-top:4px">💬 <b>${esc(m.name || '')}</b> : ${esc(m.t)}</small>`
+    ? `<small style="display:block;width:100%;margin-top:4px">${pic('message')} <b>${esc(m.name || '')}</b> : ${esc(m.t)}</small>`
     : '';
 }
 function cmPaint() {
@@ -283,9 +283,9 @@ function chgSecList() {
   const L = CHG.filter(r => r.created_by === prof?.id).slice(0, 8);
   if (!L.length) return '';
   const st = {
-    proposed: '⏳ en attente',
-    accepted: '✅ acceptée',
-    refused: '❌ refusée',
+    proposed: 'en attente',
+    accepted: 'acceptée',
+    refused: 'refusée',
     cancelled: 'annulée',
     stale: 'périmée (planning modifié entre-temps)'
   };
@@ -318,7 +318,7 @@ function chgLive() {
         Date.now() - Date.parse(lm.at) < 6e4 &&
         (r.doc_id === U.me || r.created_by === prof?.id || canAdmin || isSec)
       )
-        sync('💬 ' + (lm.name || '') + ' : ' + lm.t);
+        sync((lm.name || '') + ' : ' + lm.t);
       if (
         r &&
         pl.eventType === 'INSERT' &&
@@ -327,7 +327,7 @@ function chgLive() {
         (r.doc_id === U.me || canAdmin) &&
         !isSec
       )
-        sync('📝 Modification proposée par le secrétariat : voir Mon planning');
+        sync('Modification proposée par le secrétariat : voir Mon planning');
     })
     .subscribe();
 }

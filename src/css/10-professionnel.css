@@ -1,0 +1,636 @@
+/*
+ * 10-professionnel.css — Habillages « Marine » et « Ardoise » : mise en forme sobre et dense.
+ * L'attribut data-pro est posé sur <html> par applySkin() (11-mon-planning.js).
+ * Principes : filets fins à la place des ombres, angles de 6 à 8 px, une seule couleur d'action,
+ * les couleurs vives réservées aux postes et aux alertes.
+ * Les fichiers sont assemblés dans l'ordre des numéros : une règle plus loin l'emporte
+ * sur une règle équivalente plus haut (cascade CSS). Garder cet ordre.
+ */
+/* Pictogrammes au trait (tous les habillages) */
+.pi {
+  width: 1.15em;
+  height: 1.15em;
+  vertical-align: -0.2em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Couleurs */
+:root[data-skin='marine'] {
+  --band: #17324d;
+  --acc: #1f5aa6;
+}
+:root[data-skin='ardoise'] {
+  --band: #33404d;
+  --acc: #345f8c;
+}
+:root[data-pro] {
+  color-scheme: light;
+  --tm: 62%;
+  --bg: #f3f5f8;
+  --card: #ffffff;
+  --soft: #edf0f4;
+  --line: #d6dde5;
+  --ink: #17232f;
+  --mut: #566472;
+  --blue: var(--acc);
+  --ok: #1f7a52;
+  --red: #b42335;
+  --shadow: none;
+}
+
+/* Bandeau : uniquement derrière le titre, sur toute la largeur */
+[data-pro] body {
+  background: linear-gradient(var(--band), var(--band)) top/100% calc(34px + env(safe-area-inset-top))
+    no-repeat var(--bg);
+  letter-spacing: 0;
+}
+[data-pro] :is(#sync, .mehead, #tabTeam > header, #tabSet > h1, #tabChat > h1) {
+  background: var(--band);
+  box-shadow: 0 0 0 100vmax var(--band);
+  clip-path: inset(-1px -100vmax 0);
+  color: #fff;
+}
+[data-pro] #sync {
+  margin: 0;
+  padding-bottom: 6px;
+  color: rgb(255 255 255/0.8);
+}
+[data-pro] :is(#tabSet, #tabChat) > h1 {
+  margin: 0 0 14px !important;
+  padding: 4px 0 14px;
+}
+[data-pro] :is(.mehead, #tabTeam > header) {
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+}
+[data-pro] h1,
+[data-pro] h2 {
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+[data-pro] :is(h1, #tabTeam h1, .mt h1) {
+  font-size: 21px;
+}
+[data-pro] #mTitle {
+  font-size: 19px !important;
+}
+[data-pro] h2 {
+  font-size: 17px;
+}
+[data-pro] #tabTeam header h1 small {
+  color: rgb(255 255 255/0.75);
+  font-size: 13px;
+}
+[data-pro] :is(.mehead, #tabTeam header) :is(.ib, .tb) {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgb(255 255 255/0.32);
+}
+[data-pro] #gMulti[aria-pressed='true'] {
+  background: #fff !important;
+  color: var(--band) !important;
+}
+[data-pro] .who {
+  background: none;
+  color: rgb(255 255 255/0.85);
+  padding: 0 8px;
+  margin-top: 2px;
+  font-weight: 500;
+}
+[data-pro] #tabTeam header .seg {
+  background: rgb(255 255 255/0.14);
+}
+[data-pro] #tabTeam header .seg button {
+  color: #fff;
+}
+[data-pro] #tabTeam header .seg button[aria-pressed='true'] {
+  background: #fff;
+  color: var(--band);
+}
+
+/* Surfaces : filet fin, angles nets, pas d'ombre */
+[data-pro]
+  :is(
+    .board,
+    .st,
+    details,
+    .teamlink,
+    .sums,
+    .sumc,
+    .vwa,
+    .vwb,
+    .vwd,
+    .calm,
+    .det,
+    .tile,
+    .wfc,
+    .dlb,
+    .hero,
+    .kpi,
+    .grp2,
+    .alerts li,
+    .swi,
+    .dchip
+  ) {
+  background-color: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: none;
+}
+[data-pro] :is(.dlb, .wfc) small b {
+  display: inline;
+}
+[data-pro] .swi details {
+  background: none;
+}
+[data-pro] details details.sub {
+  background: var(--soft);
+  border-radius: 6px !important;
+}
+[data-pro] summary {
+  font-weight: 600;
+}
+[data-pro] #tabChat > section {
+  background: var(--card) !important;
+  border: 1px solid var(--line);
+  border-radius: 8px !important;
+}
+[data-pro] .teamlink {
+  color: var(--ink);
+  padding: 11px 14px;
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+[data-pro] .teamlink .ico {
+  color: var(--mut);
+  width: 18px;
+}
+[data-pro] #hint {
+  color: var(--mut) !important;
+  background: none !important;
+  border: 0;
+  padding: 0 2px 6px !important;
+  font-size: 13.5px;
+}
+/* Encadrés : le filet porte l'état */
+[data-pro] :is(.dlb, .wfc) b {
+  font-weight: 600;
+}
+[data-pro] :is(.dlb.chg, .dlb.soon, .wfc.sec, .wfc.clzb, .swi.st-proposed) {
+  border-color: #d9b27a;
+  background: #fffaf2;
+}
+[data-pro] .dlb.late {
+  border-color: #dfa3aa;
+}
+[data-pro] .dlb.fin {
+  border-color: #9cc8b3;
+  background: #f4faf7;
+}
+[data-pro] .dlb.reu {
+  border-color: #a9c6dd;
+  background: #f4f9fd;
+}
+[data-pro] .warnc {
+  border: 1px solid #d9b27a;
+  background: #fffaf2;
+  border-radius: 8px;
+}
+[data-pro] .dtag,
+[data-pro] .wfc li .dtag {
+  border: 0;
+  border-radius: 4px;
+  font-weight: 600;
+  padding: 1px 6px;
+}
+[data-pro] .alday,
+[data-pro] .clrow,
+[data-pro] .dlr,
+[data-pro] .clzp,
+[data-pro] .wfc.alb li {
+  border-radius: 6px;
+}
+
+/* Boutons et champs */
+[data-pro] :is(.tb, .ib, .go, .big, .det .ed, .in, textarea, .ed input, .ed select, .auth .go, .drow .rhy) {
+  border-radius: 6px;
+}
+[data-pro] :is(.tb, .ib) {
+  border: 1px solid #c3ccd6;
+  font-weight: 550;
+  font-size: 15px;
+  min-height: 42px;
+}
+[data-pro] .ib {
+  font-size: 19px;
+}
+[data-pro] :is(.tb.pri, .dlb .tb.pri, .swi .tb.ok, #autoFill, .go) {
+  font-weight: 600 !important;
+  border-color: transparent;
+}
+[data-pro] :is(.big, #autoFill) {
+  background: var(--acc) !important;
+  color: #fff !important;
+}
+[data-pro] .det .ed {
+  background: var(--card);
+  border: 1px solid #c3ccd6;
+  color: var(--acc);
+  font-weight: 600;
+}
+[data-pro] .seg {
+  border-radius: 7px;
+  padding: 2px;
+}
+[data-pro] .seg button {
+  border-radius: 5px;
+  box-shadow: none !important;
+}
+[data-pro] .mseg {
+  background: #e2e7ed;
+}
+[data-pro] .seg.mseg button[aria-pressed='true'] {
+  background: var(--card);
+  color: var(--ink);
+}
+[data-pro] .mseg button[aria-pressed='false'] {
+  color: var(--mut);
+}
+[data-pro] .chip {
+  border: 1px solid #c3ccd6;
+  border-radius: 6px;
+  height: 38px;
+  padding: 0 10px;
+  font-size: 14px;
+}
+[data-pro] .chip[aria-pressed='true'] {
+  border-color: var(--acc);
+  box-shadow: inset 0 0 0 1px var(--acc);
+}
+[data-pro] .chip i {
+  border-radius: 3px;
+}
+[data-pro] :is(.okb, .hp, .stp, .itag, .calb span, .det .dh span, .fch, .xch, .cv2.ko, .dlg span) {
+  border-radius: 4px;
+}
+[data-pro] .hp {
+  background: none !important;
+  padding: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+[data-pro] :is(.wvs button, .skins button) {
+  border-radius: 6px;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+[data-pro] .skins i {
+  border-radius: 6px;
+}
+
+/* Barre d'onglets et actions rapides */
+[data-pro] .tabs {
+  background: var(--card);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-top: 1px solid var(--line);
+}
+[data-pro] .tabs button {
+  font-weight: 500;
+  font-size: 11.5px;
+}
+[data-pro] .tabs svg {
+  width: 23px;
+  height: 23px;
+}
+[data-pro] .tabs button[aria-pressed='true'] {
+  color: var(--acc);
+  font-weight: 600;
+  box-shadow: inset 0 2px 0 var(--acc);
+}
+[data-pro] :is(.fab, .fab2) {
+  bottom: calc(62px + env(safe-area-inset-bottom));
+  width: 50%;
+  height: 48px;
+  justify-content: center;
+  border-radius: 0;
+  border-top: 1px solid var(--line);
+  background: var(--card);
+  color: var(--acc);
+  font-weight: 600;
+  box-shadow: none;
+}
+[data-pro] .fab {
+  right: 0;
+  border-left: 1px solid var(--line);
+}
+[data-pro] .fab2 {
+  left: 0;
+}
+[data-pro] #tabMe:has(#mMulti[hidden]) .fab,
+[data-pro] #tabMe:has(#mPer[hidden]) .fab2 {
+  width: 100%;
+}
+[data-pro] :is(.mbar, .ctoast) {
+  border-radius: 8px;
+}
+
+/* Mon planning */
+[data-pro] .sums .bh {
+  font-size: 20px;
+  font-weight: 650;
+  color: var(--ink);
+}
+[data-pro] .sums .hb {
+  gap: 1px;
+  border-radius: 2px;
+}
+[data-pro] .sums .hb u {
+  border-radius: 0;
+}
+[data-pro] .okb {
+  font-weight: 600;
+}
+[data-pro] .vwa .r {
+  min-height: 54px;
+}
+[data-pro] .vwa .dy b {
+  font-size: 17px;
+  font-weight: 600;
+}
+[data-pro] .vwa .r.td .dy b,
+[data-pro] .g2 th.today .dn,
+[data-pro] .vwb .hd .td b {
+  border-radius: 6px;
+}
+[data-pro] .vwa .p {
+  border-radius: 5px;
+  box-shadow: none;
+}
+[data-pro] .vwa .p b {
+  border-radius: 3px;
+  font-weight: 700;
+}
+[data-pro] .vwa .p.free {
+  border: 0;
+  padding-left: 0;
+}
+[data-pro] :is(.vwb .ev, .vwd .ev, .vwb .tg) {
+  border-radius: 3px;
+}
+[data-pro] .vwc .t {
+  border-radius: 8px;
+  min-height: 104px;
+}
+[data-pro] .vwc .t .c {
+  font-size: 20px;
+  font-weight: 650;
+}
+[data-pro] .vwc .t.s,
+[data-pro] .vwc .t.free {
+  border: 1px solid var(--line);
+}
+[data-pro] .dcard {
+  border-radius: 8px;
+  box-shadow: none;
+  background: var(--c) !important;
+}
+[data-pro] .dcard.free {
+  background: var(--card) !important;
+  border: 1px solid var(--line);
+}
+[data-pro] .dcard.today {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+[data-pro] .dcard .tag {
+  background: var(--band);
+  color: #fff;
+  border-radius: 4px;
+}
+[data-pro] :is(.dcard .ic, .det .i2, .dcard .nn, .dcard .xs span) {
+  border-radius: 6px;
+}
+[data-pro] .det .i2 {
+  background: var(--c, var(--soft)) !important;
+}
+[data-pro] .dchip.on {
+  background: var(--acc);
+  color: #fff;
+}
+[data-pro] .dchip.on b {
+  color: rgb(255 255 255/0.85);
+}
+[data-pro] :is(.secl, .tile h4, .det .dh) {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+[data-pro] .det .dh::first-letter {
+  text-transform: uppercase;
+}
+[data-pro] .cc {
+  border-radius: 4px;
+}
+[data-pro] .cc .pl {
+  border-radius: 3px;
+  max-width: none;
+}
+[data-pro] .cc.td {
+  box-shadow: inset 0 0 0 2px var(--acc);
+}
+[data-pro] .wt {
+  border-radius: 4px;
+  background: none;
+}
+[data-pro] .wbars i {
+  border-radius: 2px 2px 0 0;
+}
+[data-pro] .tile .v,
+[data-pro] .sumc .bigh {
+  font-weight: 650;
+}
+
+/* Grille Équipe */
+[data-pro] .g2 .av {
+  display: none;
+}
+[data-pro] .g2 tr.me td.nm {
+  box-shadow: inset 3px 0 0 var(--acc);
+}
+[data-pro] .g2 tbody tr td,
+[data-pro] .g2 tbody tr + tr td {
+  border-top: 1px solid var(--line);
+}
+[data-pro] .g2 tbody tr:last-child td {
+  border-bottom: 0;
+}
+[data-pro] .board {
+  padding: 0;
+}
+[data-pro] .board.prov {
+  border-color: #d9b27a;
+  background-image: none;
+}
+[data-pro] .stp {
+  font-weight: 600;
+}
+[data-pro] .stp.prov {
+  border: 1px solid #d9b27a;
+  background: #fffaf2;
+}
+[data-pro] #stBar .stn {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-weight: 500;
+}
+[data-pro] .c2 {
+  border-radius: 4px;
+  padding: 2px;
+}
+[data-pro] .c2 .cp,
+[data-pro] .c2.duo .cp {
+  border-radius: 3px;
+  font-weight: 650;
+}
+[data-pro] #alBox {
+  margin-top: 12px;
+}
+[data-pro] .c2.warn {
+  padding: 4px;
+  box-shadow: inset 0 0 0 2px var(--red);
+}
+[data-pro] .cell.pend .pdg {
+  top: 0;
+  right: 0;
+  color: #8a4b0a;
+  background: #fffaf2;
+  border-radius: 3px;
+}
+
+@media (max-width: 600px) {
+  [data-pro] .wk .c2:not(.duo) .cp {
+    font-size: 11px;
+  }
+}
+
+/* Fenêtres */
+[data-pro] dialog {
+  border-radius: 10px;
+}
+[data-pro] dialog.sheet {
+  border-radius: 12px 12px 0 0;
+}
+@media (min-width: 700px) {
+  [data-pro] dialog.sheet {
+    border-radius: 10px;
+  }
+  [data-pro] .fab {
+    right: calc(50% - 280px);
+    width: 280px;
+  }
+  [data-pro] .fab2 {
+    left: calc(50% - 280px);
+    width: 280px;
+  }
+  [data-pro] #tabMe:has(#mMulti[hidden]) .fab,
+  [data-pro] #tabMe:has(#mPer[hidden]) .fab2 {
+    width: 560px;
+  }
+}
+[data-pro] dialog::backdrop {
+  background: rgb(15 28 41/0.5);
+  backdrop-filter: none;
+}
+/* Choix du poste : fond blanc, carré de couleur, au lieu de grosses tuiles pastel */
+[data-pro] #dOpts .opt {
+  background: var(--card) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  min-height: 52px;
+  font-weight: 600;
+  position: relative;
+  padding-left: 26px;
+}
+[data-pro] #dOpts .opt::after {
+  content: '';
+  position: absolute;
+  left: 9px;
+  top: 10px;
+  bottom: 10px;
+  width: 7px;
+  border-radius: 2px;
+  background: var(--c, var(--line));
+}
+[data-pro] #dOpts .opt[aria-pressed='true'] {
+  border-color: var(--acc);
+  box-shadow: inset 0 0 0 1px var(--acc);
+}
+
+/* Chat */
+[data-pro] .msg,
+[data-pro] .msg.me {
+  border-radius: 8px;
+  box-shadow: none;
+}
+[data-pro] .msg {
+  border: 1px solid var(--line);
+}
+[data-pro] .msg.me {
+  border-color: transparent;
+}
+[data-pro] .emo button {
+  background: none;
+  font-size: 18px;
+  width: 34px;
+  height: 34px;
+}
+[data-pro] .chatf textarea {
+  border-radius: 6px;
+}
+
+/* Verrouillage */
+[data-pro] #lkPad button {
+  border-radius: 8px;
+  background: rgb(255 255 255/0.1);
+  font-weight: 500;
+}
+
+/* Marine : cases pleines, comme un tableau de service */
+[data-skin='marine'] .c2 .cp {
+  background: var(--c) !important;
+  color: var(--f) !important;
+}
+
+/* Ardoise : fonds très clairs, la couleur n'est portée que par le code du poste */
+[data-skin='ardoise'] :is(.vwa .p, .vwb .ev, .vwd .ev:not(.in), .vwc .t:not(.free, .s), .dcard:not(.free)) {
+  background: color-mix(in srgb, var(--c) 13%, #fff) !important;
+  color: var(--ink) !important;
+  border: 1px solid color-mix(in srgb, var(--c) 32%, #fff);
+  box-shadow: none;
+}
+[data-skin='ardoise'] .vwa .p.free {
+  background: none !important;
+  border: 0;
+  color: var(--mut) !important;
+}
+[data-skin='ardoise'] .vwa .p b,
+[data-skin='ardoise'] .dcard .ic {
+  background: var(--c);
+  color: var(--f);
+}
+[data-skin='ardoise'] .dcard .nn {
+  background: rgb(23 35 47/0.07);
+  color: inherit;
+}
+[data-skin='ardoise'] .c2 .cp {
+  background: color-mix(in srgb, var(--c) 17%, #fff) !important;
+  color: color-mix(in srgb, var(--c) 45%, #17232f) !important;
+}

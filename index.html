@@ -4881,6 +4881,643 @@ table.g2 {
   border-color: #7c3aed;
   color: #5b21b6;
 }
+
+/*
+ * 10-professionnel.css — Habillages « Marine » et « Ardoise » : mise en forme sobre et dense.
+ * L'attribut data-pro est posé sur <html> par applySkin() (11-mon-planning.js).
+ * Principes : filets fins à la place des ombres, angles de 6 à 8 px, une seule couleur d'action,
+ * les couleurs vives réservées aux postes et aux alertes.
+ * Les fichiers sont assemblés dans l'ordre des numéros : une règle plus loin l'emporte
+ * sur une règle équivalente plus haut (cascade CSS). Garder cet ordre.
+ */
+/* Pictogrammes au trait (tous les habillages) */
+.pi {
+  width: 1.15em;
+  height: 1.15em;
+  vertical-align: -0.2em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Couleurs */
+:root[data-skin='marine'] {
+  --band: #17324d;
+  --acc: #1f5aa6;
+}
+:root[data-skin='ardoise'] {
+  --band: #33404d;
+  --acc: #345f8c;
+}
+:root[data-pro] {
+  color-scheme: light;
+  --tm: 62%;
+  --bg: #f3f5f8;
+  --card: #ffffff;
+  --soft: #edf0f4;
+  --line: #d6dde5;
+  --ink: #17232f;
+  --mut: #566472;
+  --blue: var(--acc);
+  --ok: #1f7a52;
+  --red: #b42335;
+  --shadow: none;
+}
+
+/* Bandeau : uniquement derrière le titre, sur toute la largeur */
+[data-pro] body {
+  background: linear-gradient(var(--band), var(--band)) top/100% calc(34px + env(safe-area-inset-top))
+    no-repeat var(--bg);
+  letter-spacing: 0;
+}
+[data-pro] :is(#sync, .mehead, #tabTeam > header, #tabSet > h1, #tabChat > h1) {
+  background: var(--band);
+  box-shadow: 0 0 0 100vmax var(--band);
+  clip-path: inset(-1px -100vmax 0);
+  color: #fff;
+}
+[data-pro] #sync {
+  margin: 0;
+  padding-bottom: 6px;
+  color: rgb(255 255 255/0.8);
+}
+[data-pro] :is(#tabSet, #tabChat) > h1 {
+  margin: 0 0 14px !important;
+  padding: 4px 0 14px;
+}
+[data-pro] :is(.mehead, #tabTeam > header) {
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+}
+[data-pro] h1,
+[data-pro] h2 {
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+[data-pro] :is(h1, #tabTeam h1, .mt h1) {
+  font-size: 21px;
+}
+[data-pro] #mTitle {
+  font-size: 19px !important;
+}
+[data-pro] h2 {
+  font-size: 17px;
+}
+[data-pro] #tabTeam header h1 small {
+  color: rgb(255 255 255/0.75);
+  font-size: 13px;
+}
+[data-pro] :is(.mehead, #tabTeam header) :is(.ib, .tb) {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgb(255 255 255/0.32);
+}
+[data-pro] #gMulti[aria-pressed='true'] {
+  background: #fff !important;
+  color: var(--band) !important;
+}
+[data-pro] .who {
+  background: none;
+  color: rgb(255 255 255/0.85);
+  padding: 0 8px;
+  margin-top: 2px;
+  font-weight: 500;
+}
+[data-pro] #tabTeam header .seg {
+  background: rgb(255 255 255/0.14);
+}
+[data-pro] #tabTeam header .seg button {
+  color: #fff;
+}
+[data-pro] #tabTeam header .seg button[aria-pressed='true'] {
+  background: #fff;
+  color: var(--band);
+}
+
+/* Surfaces : filet fin, angles nets, pas d'ombre */
+[data-pro]
+  :is(
+    .board,
+    .st,
+    details,
+    .teamlink,
+    .sums,
+    .sumc,
+    .vwa,
+    .vwb,
+    .vwd,
+    .calm,
+    .det,
+    .tile,
+    .wfc,
+    .dlb,
+    .hero,
+    .kpi,
+    .grp2,
+    .alerts li,
+    .swi,
+    .dchip
+  ) {
+  background-color: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: none;
+}
+[data-pro] :is(.dlb, .wfc) small b {
+  display: inline;
+}
+[data-pro] .swi details {
+  background: none;
+}
+[data-pro] details details.sub {
+  background: var(--soft);
+  border-radius: 6px !important;
+}
+[data-pro] summary {
+  font-weight: 600;
+}
+[data-pro] #tabChat > section {
+  background: var(--card) !important;
+  border: 1px solid var(--line);
+  border-radius: 8px !important;
+}
+[data-pro] .teamlink {
+  color: var(--ink);
+  padding: 11px 14px;
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+[data-pro] .teamlink .ico {
+  color: var(--mut);
+  width: 18px;
+}
+[data-pro] #hint {
+  color: var(--mut) !important;
+  background: none !important;
+  border: 0;
+  padding: 0 2px 6px !important;
+  font-size: 13.5px;
+}
+/* Encadrés : le filet porte l'état */
+[data-pro] :is(.dlb, .wfc) b {
+  font-weight: 600;
+}
+[data-pro] :is(.dlb.chg, .dlb.soon, .wfc.sec, .wfc.clzb, .swi.st-proposed) {
+  border-color: #d9b27a;
+  background: #fffaf2;
+}
+[data-pro] .dlb.late {
+  border-color: #dfa3aa;
+}
+[data-pro] .dlb.fin {
+  border-color: #9cc8b3;
+  background: #f4faf7;
+}
+[data-pro] .dlb.reu {
+  border-color: #a9c6dd;
+  background: #f4f9fd;
+}
+[data-pro] .warnc {
+  border: 1px solid #d9b27a;
+  background: #fffaf2;
+  border-radius: 8px;
+}
+[data-pro] .dtag,
+[data-pro] .wfc li .dtag {
+  border: 0;
+  border-radius: 4px;
+  font-weight: 600;
+  padding: 1px 6px;
+}
+[data-pro] .alday,
+[data-pro] .clrow,
+[data-pro] .dlr,
+[data-pro] .clzp,
+[data-pro] .wfc.alb li {
+  border-radius: 6px;
+}
+
+/* Boutons et champs */
+[data-pro] :is(.tb, .ib, .go, .big, .det .ed, .in, textarea, .ed input, .ed select, .auth .go, .drow .rhy) {
+  border-radius: 6px;
+}
+[data-pro] :is(.tb, .ib) {
+  border: 1px solid #c3ccd6;
+  font-weight: 550;
+  font-size: 15px;
+  min-height: 42px;
+}
+[data-pro] .ib {
+  font-size: 19px;
+}
+[data-pro] :is(.tb.pri, .dlb .tb.pri, .swi .tb.ok, #autoFill, .go) {
+  font-weight: 600 !important;
+  border-color: transparent;
+}
+[data-pro] :is(.big, #autoFill) {
+  background: var(--acc) !important;
+  color: #fff !important;
+}
+[data-pro] .det .ed {
+  background: var(--card);
+  border: 1px solid #c3ccd6;
+  color: var(--acc);
+  font-weight: 600;
+}
+[data-pro] .seg {
+  border-radius: 7px;
+  padding: 2px;
+}
+[data-pro] .seg button {
+  border-radius: 5px;
+  box-shadow: none !important;
+}
+[data-pro] .mseg {
+  background: #e2e7ed;
+}
+[data-pro] .seg.mseg button[aria-pressed='true'] {
+  background: var(--card);
+  color: var(--ink);
+}
+[data-pro] .mseg button[aria-pressed='false'] {
+  color: var(--mut);
+}
+[data-pro] .chip {
+  border: 1px solid #c3ccd6;
+  border-radius: 6px;
+  height: 38px;
+  padding: 0 10px;
+  font-size: 14px;
+}
+[data-pro] .chip[aria-pressed='true'] {
+  border-color: var(--acc);
+  box-shadow: inset 0 0 0 1px var(--acc);
+}
+[data-pro] .chip i {
+  border-radius: 3px;
+}
+[data-pro] :is(.okb, .hp, .stp, .itag, .calb span, .det .dh span, .fch, .xch, .cv2.ko, .dlg span) {
+  border-radius: 4px;
+}
+[data-pro] .hp {
+  background: none !important;
+  padding: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+[data-pro] :is(.wvs button, .skins button) {
+  border-radius: 6px;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+[data-pro] .skins i {
+  border-radius: 6px;
+}
+
+/* Barre d'onglets et actions rapides */
+[data-pro] .tabs {
+  background: var(--card);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-top: 1px solid var(--line);
+}
+[data-pro] .tabs button {
+  font-weight: 500;
+  font-size: 11.5px;
+}
+[data-pro] .tabs svg {
+  width: 23px;
+  height: 23px;
+}
+[data-pro] .tabs button[aria-pressed='true'] {
+  color: var(--acc);
+  font-weight: 600;
+  box-shadow: inset 0 2px 0 var(--acc);
+}
+[data-pro] :is(.fab, .fab2) {
+  bottom: calc(62px + env(safe-area-inset-bottom));
+  width: 50%;
+  height: 48px;
+  justify-content: center;
+  border-radius: 0;
+  border-top: 1px solid var(--line);
+  background: var(--card);
+  color: var(--acc);
+  font-weight: 600;
+  box-shadow: none;
+}
+[data-pro] .fab {
+  right: 0;
+  border-left: 1px solid var(--line);
+}
+[data-pro] .fab2 {
+  left: 0;
+}
+[data-pro] #tabMe:has(#mMulti[hidden]) .fab,
+[data-pro] #tabMe:has(#mPer[hidden]) .fab2 {
+  width: 100%;
+}
+[data-pro] :is(.mbar, .ctoast) {
+  border-radius: 8px;
+}
+
+/* Mon planning */
+[data-pro] .sums .bh {
+  font-size: 20px;
+  font-weight: 650;
+  color: var(--ink);
+}
+[data-pro] .sums .hb {
+  gap: 1px;
+  border-radius: 2px;
+}
+[data-pro] .sums .hb u {
+  border-radius: 0;
+}
+[data-pro] .okb {
+  font-weight: 600;
+}
+[data-pro] .vwa .r {
+  min-height: 54px;
+}
+[data-pro] .vwa .dy b {
+  font-size: 17px;
+  font-weight: 600;
+}
+[data-pro] .vwa .r.td .dy b,
+[data-pro] .g2 th.today .dn,
+[data-pro] .vwb .hd .td b {
+  border-radius: 6px;
+}
+[data-pro] .vwa .p {
+  border-radius: 5px;
+  box-shadow: none;
+}
+[data-pro] .vwa .p b {
+  border-radius: 3px;
+  font-weight: 700;
+}
+[data-pro] .vwa .p.free {
+  border: 0;
+  padding-left: 0;
+}
+[data-pro] :is(.vwb .ev, .vwd .ev, .vwb .tg) {
+  border-radius: 3px;
+}
+[data-pro] .vwc .t {
+  border-radius: 8px;
+  min-height: 104px;
+}
+[data-pro] .vwc .t .c {
+  font-size: 20px;
+  font-weight: 650;
+}
+[data-pro] .vwc .t.s,
+[data-pro] .vwc .t.free {
+  border: 1px solid var(--line);
+}
+[data-pro] .dcard {
+  border-radius: 8px;
+  box-shadow: none;
+  background: var(--c) !important;
+}
+[data-pro] .dcard.free {
+  background: var(--card) !important;
+  border: 1px solid var(--line);
+}
+[data-pro] .dcard.today {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+[data-pro] .dcard .tag {
+  background: var(--band);
+  color: #fff;
+  border-radius: 4px;
+}
+[data-pro] :is(.dcard .ic, .det .i2, .dcard .nn, .dcard .xs span) {
+  border-radius: 6px;
+}
+[data-pro] .det .i2 {
+  background: var(--c, var(--soft)) !important;
+}
+[data-pro] .dchip.on {
+  background: var(--acc);
+  color: #fff;
+}
+[data-pro] .dchip.on b {
+  color: rgb(255 255 255/0.85);
+}
+[data-pro] :is(.secl, .tile h4, .det .dh) {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+[data-pro] .det .dh::first-letter {
+  text-transform: uppercase;
+}
+[data-pro] .cc {
+  border-radius: 4px;
+}
+[data-pro] .cc .pl {
+  border-radius: 3px;
+  max-width: none;
+}
+[data-pro] .cc.td {
+  box-shadow: inset 0 0 0 2px var(--acc);
+}
+[data-pro] .wt {
+  border-radius: 4px;
+  background: none;
+}
+[data-pro] .wbars i {
+  border-radius: 2px 2px 0 0;
+}
+[data-pro] .tile .v,
+[data-pro] .sumc .bigh {
+  font-weight: 650;
+}
+
+/* Grille Équipe */
+[data-pro] .g2 .av {
+  display: none;
+}
+[data-pro] .g2 tr.me td.nm {
+  box-shadow: inset 3px 0 0 var(--acc);
+}
+[data-pro] .g2 tbody tr td,
+[data-pro] .g2 tbody tr + tr td {
+  border-top: 1px solid var(--line);
+}
+[data-pro] .g2 tbody tr:last-child td {
+  border-bottom: 0;
+}
+[data-pro] .board {
+  padding: 0;
+}
+[data-pro] .board.prov {
+  border-color: #d9b27a;
+  background-image: none;
+}
+[data-pro] .stp {
+  font-weight: 600;
+}
+[data-pro] .stp.prov {
+  border: 1px solid #d9b27a;
+  background: #fffaf2;
+}
+[data-pro] #stBar .stn {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-weight: 500;
+}
+[data-pro] .c2 {
+  border-radius: 4px;
+  padding: 2px;
+}
+[data-pro] .c2 .cp,
+[data-pro] .c2.duo .cp {
+  border-radius: 3px;
+  font-weight: 650;
+}
+[data-pro] #alBox {
+  margin-top: 12px;
+}
+[data-pro] .c2.warn {
+  padding: 4px;
+  box-shadow: inset 0 0 0 2px var(--red);
+}
+[data-pro] .cell.pend .pdg {
+  top: 0;
+  right: 0;
+  color: #8a4b0a;
+  background: #fffaf2;
+  border-radius: 3px;
+}
+
+@media (max-width: 600px) {
+  [data-pro] .wk .c2:not(.duo) .cp {
+    font-size: 11px;
+  }
+}
+
+/* Fenêtres */
+[data-pro] dialog {
+  border-radius: 10px;
+}
+[data-pro] dialog.sheet {
+  border-radius: 12px 12px 0 0;
+}
+@media (min-width: 700px) {
+  [data-pro] dialog.sheet {
+    border-radius: 10px;
+  }
+  [data-pro] .fab {
+    right: calc(50% - 280px);
+    width: 280px;
+  }
+  [data-pro] .fab2 {
+    left: calc(50% - 280px);
+    width: 280px;
+  }
+  [data-pro] #tabMe:has(#mMulti[hidden]) .fab,
+  [data-pro] #tabMe:has(#mPer[hidden]) .fab2 {
+    width: 560px;
+  }
+}
+[data-pro] dialog::backdrop {
+  background: rgb(15 28 41/0.5);
+  backdrop-filter: none;
+}
+/* Choix du poste : fond blanc, carré de couleur, au lieu de grosses tuiles pastel */
+[data-pro] #dOpts .opt {
+  background: var(--card) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  min-height: 52px;
+  font-weight: 600;
+  position: relative;
+  padding-left: 26px;
+}
+[data-pro] #dOpts .opt::after {
+  content: '';
+  position: absolute;
+  left: 9px;
+  top: 10px;
+  bottom: 10px;
+  width: 7px;
+  border-radius: 2px;
+  background: var(--c, var(--line));
+}
+[data-pro] #dOpts .opt[aria-pressed='true'] {
+  border-color: var(--acc);
+  box-shadow: inset 0 0 0 1px var(--acc);
+}
+
+/* Chat */
+[data-pro] .msg,
+[data-pro] .msg.me {
+  border-radius: 8px;
+  box-shadow: none;
+}
+[data-pro] .msg {
+  border: 1px solid var(--line);
+}
+[data-pro] .msg.me {
+  border-color: transparent;
+}
+[data-pro] .emo button {
+  background: none;
+  font-size: 18px;
+  width: 34px;
+  height: 34px;
+}
+[data-pro] .chatf textarea {
+  border-radius: 6px;
+}
+
+/* Verrouillage */
+[data-pro] #lkPad button {
+  border-radius: 8px;
+  background: rgb(255 255 255/0.1);
+  font-weight: 500;
+}
+
+/* Marine : cases pleines, comme un tableau de service */
+[data-skin='marine'] .c2 .cp {
+  background: var(--c) !important;
+  color: var(--f) !important;
+}
+
+/* Ardoise : fonds très clairs, la couleur n'est portée que par le code du poste */
+[data-skin='ardoise'] :is(.vwa .p, .vwb .ev, .vwd .ev:not(.in), .vwc .t:not(.free, .s), .dcard:not(.free)) {
+  background: color-mix(in srgb, var(--c) 13%, #fff) !important;
+  color: var(--ink) !important;
+  border: 1px solid color-mix(in srgb, var(--c) 32%, #fff);
+  box-shadow: none;
+}
+[data-skin='ardoise'] .vwa .p.free {
+  background: none !important;
+  border: 0;
+  color: var(--mut) !important;
+}
+[data-skin='ardoise'] .vwa .p b,
+[data-skin='ardoise'] .dcard .ic {
+  background: var(--c);
+  color: var(--f);
+}
+[data-skin='ardoise'] .dcard .nn {
+  background: rgb(23 35 47/0.07);
+  color: inherit;
+}
+[data-skin='ardoise'] .c2 .cp {
+  background: color-mix(in srgb, var(--c) 17%, #fff) !important;
+  color: color-mix(in srgb, var(--c) 45%, #17232f) !important;
+}
 </style>
   </head>
   <body>
@@ -5053,7 +5690,7 @@ table.g2 {
         </section>
       </div>
       <div class="ctoast" id="chatToast" hidden role="status">
-        <span style="font-size: 22px; flex: 0 0 auto">💬</span
+        <span style="font-size: 22px; flex: 0 0 auto"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg></span
         ><span><b>Nouveau message dans le chat</b><span id="chatToastT"></span></span
         ><button type="button" id="chatToastX" aria-label="Fermer">✕</button>
       </div>
@@ -5091,7 +5728,7 @@ table.g2 {
               title="Joindre une photo ou un PDF"
               style="height: 44px; width: 44px; padding: 0; font-size: 20px"
             >
-              📎</button
+              <svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="m20 11-8 8a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7L9.8 16.6a1.6 1.6 0 0 1-2.3-2.3L15 6.8"/></svg></button
             ><textarea
               id="chatT"
               maxlength="1000"
@@ -5147,7 +5784,11 @@ table.g2 {
             <details class="sub">
               <summary>Apparence</summary>
               <div class="skins" id="skins">
-                <button data-s="vif">
+                <button data-s="marine">
+                  <i style="background: linear-gradient(135deg, #17324d 50%, #1f5aa6 50%)"></i>Marine</button
+                ><button data-s="ardoise">
+                  <i style="background: linear-gradient(135deg, #33404d 50%, #dfe4e9 50%)"></i>Ardoise</button
+                ><button data-s="vif">
                   <i style="background: linear-gradient(135deg, #4f46e5, #c026d3 60%, #f97316)"></i
                   >Couleur</button
                 ><button data-s="lagon">
@@ -6318,9 +6959,45 @@ if (REMOTE) {
   delete S.me;
 }
 const tint = c =>
-  `background:color-mix(in srgb,${c} ${fg(c) === '#ffffff' ? 20 : 38}%,var(--card));color:color-mix(in srgb,${c} ${fg(c) === '#ffffff' ? 'var(--tm)' : '30%'},var(--ink))`;
+  `--c:${c};--f:${fg(c)};background:color-mix(in srgb,${c} ${fg(c) === '#ffffff' ? 20 : 38}%,var(--card));color:color-mix(in srgb,${c} ${fg(c) === '#ffffff' ? 'var(--tm)' : '30%'},var(--ink))`;
 const okc = c => typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c);
 const SKC = {
+  'marine': {
+    'b1': '#1f5aa6',
+    'sspi': '#14766f',
+    'cs': '#6a4c9c',
+    'divld': '#9c3d6b',
+    'gm': '#b02a3c',
+    'gu': '#bd5a1c',
+    'rs': '#dbe1e8',
+    'tnc': '#5a7730',
+    'ind': '#66727f',
+    'reu': '#2a7a9e',
+    'off': '#e6eaef',
+    'ast': '#c08a24',
+    'ca': '#2f8260',
+    'for': '#7863a8',
+    'rec': '#a9cbbb',
+    'cs2': '#9d8bbf'
+  },
+  'ardoise': {
+    'b1': '#3a679b',
+    'sspi': '#397a76',
+    'cs': '#6f6396',
+    'divld': '#8f5c78',
+    'gm': '#9b3f4b',
+    'gu': '#a9683a',
+    'rs': '#a7b0ba',
+    'tnc': '#6c7d4c',
+    'ind': '#77818c',
+    'reu': '#48809a',
+    'off': '#ccd2d9',
+    'ast': '#ab8644',
+    'ca': '#4a8068',
+    'for': '#7d74a3',
+    'rec': '#9dbbae',
+    'cs2': '#a199bb'
+  },
   'pastel': {
     'b1': '#5b84b8',
     'sspi': '#3f9a93',
@@ -6447,6 +7124,22 @@ function savePrefs() {
  *  - isWE(k) : samedi, dimanche ou férié. needOf(poste, k) : besoin en médecins ce jour-là.
  *  - get(k, d) : contenu brut d'une case ; ids(v) : « b1+gm » → ['b1', 'gm'].
  */
+// Pictogrammes au trait de l'interface (pas d'emoji hors du chat) : pic('attente'), pic('note')…
+const PICS = {
+  attente: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  note: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/>',
+  message: '<path d="M4 5h16v11H10l-5 4v-4H4z"/>',
+  batiment: '<path d="M5 20V5h10v15M15 10h4v10M3 20h18M8.5 9h3M8.5 13h3"/>',
+  interdit: '<circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/>',
+  verrou: '<rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  lieu: '<path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 0 0-13 0c0 5 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2"/>',
+  alerte: '<path d="M12 4 2.8 20h18.4z"/><path d="M12 10v4.5M12 17.2v.1"/>',
+  cloche: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5h4"/>',
+  piece: '<path d="m20 11-8 8a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7L9.8 16.6a1.6 1.6 0 0 1-2.3-2.3L15 6.8"/>',
+  fichier: '<path d="M6 3h8l4 4v14H6zM14 3v4h4"/>'
+};
+const pic = n => `<svg class="pi" viewBox="0 0 24 24" aria-hidden="true">${PICS[n]}</svg>`;
+
 const $ = id => document.getElementById(id);
 const esc = s =>
   String(s ?? '').replace(
@@ -6804,8 +7497,8 @@ function stHtml(yms, many) {
       if (!t) return '';
       const lab = ymLab(ym);
       return t === 'def'
-        ? `<span class="stp def">✅ Définitif${many ? ' · ' + esc(lab) : ''}</span>`
-        : `<span class="stp prov">⏳ Provisoire${many ? ' · ' + esc(lab) : ''}</span>`;
+        ? `<span class="stp def">Définitif${many ? ' · ' + esc(lab) : ''}</span>`
+        : `<span class="stp prov">Provisoire${many ? ' · ' + esc(lab) : ''}</span>`;
     })
     .join('');
 }
@@ -6903,7 +7596,7 @@ function render() {
           : pd
             ? '<span class="cp">—</span>'
             : '<span class="dot"></span>') +
-        (pd ? '<span class="pdg" aria-hidden="true">⏳</span>' : '') +
+        (pd ? `<span class="pdg" aria-hidden="true">${pic('attente')}</span>` : '') +
         (sp.length ? '<span class="swg" aria-hidden="true">⇄</span>' : '');
       h += `<td class="${isWE(k) ? 'we' : ''} ${k === TK ? 'today' : ''}"><button class="cell c2${ps.length === 2 ? ' duo' : ps.length > 2 ? ' duo trio' : ''}${w.length ? ' warn' : ''}${pd ? ' pend' : ''}${sp.length ? ' swp' : ''}" data-k="${k}" data-d="${esc(doc.id)}" ${pd ? `title="Proposition du secrétariat en attente · actuellement : ${esc(lblv(pd.old_post))}"` : sp.length ? `title="Échange en attente · ${esc(sp.map(swTxt).join(' ; '))}"` : ''} aria-label="${esc(doc.name)}, ${D(k).getDate()} ${MO[D(k).getMonth()]}${all.length ? ', ' + esc(all.map(x => x.label).join(' + ')) : ', libre'}${doc.intern && iwOf(k, doc.id) ? ', ' + esc(iwOf(k, doc.id)) : ''}${pd ? ', proposition en attente : ' + esc(lblv(pd.new_post)) : ''}${sp.length ? ', échange en attente' : ''}">${body}${xs.length ? `<i class="xd" style="background:${esc(col(xs[0]))}"></i>` : ''}${doc.intern && iwOf(k, doc.id) ? `<span class="iw">${esc(iwOf(k, doc.id))}</span>` : ''}</button></td>`;
     }
@@ -7283,13 +7976,13 @@ function renderClz(k) {
   for (const c of L) {
     const one = c.from === (c.to || c.from);
     if (c.st === 'prop') {
-      h += `<div class="clzp"><b>⏳ Fermeture proposée · ${esc(rnm(c.r))}</b><small>Personne disponible${c.by ? ' · proposée par ' + esc(c.by) : ''} · en attente de validation par le chef de service</small>${isChief ? `<div class="acts"><button class="tb pri" data-clzok="${esc(c.r)}">✓ Valider la fermeture</button><button class="tb" data-clzno="${esc(c.r)}">Refuser</button></div>` : canAdmin && one ? `<div class="acts"><button class="tb" data-clzx="${esc(c.r)}">Retirer la proposition</button></div>` : ''}</div>`;
+      h += `<div class="clzp"><b>${pic('attente')} Fermeture proposée · ${esc(rnm(c.r))}</b><small>Personne disponible${c.by ? ' · proposée par ' + esc(c.by) : ''} · en attente de validation par le chef de service</small>${isChief ? `<div class="acts"><button class="tb pri" data-clzok="${esc(c.r)}">✓ Valider la fermeture</button><button class="tb" data-clzno="${esc(c.r)}">Refuser</button></div>` : canAdmin && one ? `<div class="acts"><button class="tb" data-clzx="${esc(c.r)}">Retirer la proposition</button></div>` : ''}</div>`;
       continue;
     }
     const canX = one && (canAdmin || (isSec && c.kind !== 'staff'));
     h +=
-      `<p class="note clzn"><b>🔒 ${c.r === 'bloc' ? '' : esc(rnm(c.r)) + ' · '}${esc(c.why || 'Fermé')}</b>${one ? '' : ' (du ' + esc(fDay(c.from)) + ' au ' + esc(fDay(c.to)) + ', réglable dans Réglages › Bloc)'}${c.ok_by ? ' · validée par ' + esc(c.ok_by) : ''}</p>` +
-      (c.note ? `<p class="clznote">📍 ${esc(c.note)}</p>` : '') +
+      `<p class="note clzn"><b>${pic('verrou')} ${c.r === 'bloc' ? '' : esc(rnm(c.r)) + ' · '}${esc(c.why || 'Fermé')}</b>${one ? '' : ' (du ' + esc(fDay(c.from)) + ' au ' + esc(fDay(c.to)) + ', réglable dans Réglages › Bloc)'}${c.ok_by ? ' · validée par ' + esc(c.ok_by) : ''}</p>` +
+      (c.note ? `<p class="clznote">${pic('lieu')} ${esc(c.note)}</p>` : '') +
       (adm && one && c.r === 'bloc'
         ? `<div class="clzed"><input class="in" id="clzNote" maxlength="140" autocomplete="off" placeholder="${c.kind === 'inst' ? 'Note : où le bloc est déporté (lieu, salle…)' : 'Note (facultatif)'}" value="${esc(c.note || '')}"><button class="tb" data-clzn="${k}">${c.note ? 'Modifier' : 'Ajouter'} la note</button></div>`
         : '') +
@@ -7302,11 +7995,11 @@ function renderClz(k) {
       rs = (S.rooms || []).filter(r => r.on && !used.has(r.id)),
       opt = (used.has('bloc') ? [] : [{ id: 'bloc', name: 'Tout le bloc' }]).concat(rs);
     if (opt.length)
-      h += `<p class="note" style="margin-bottom:4px"><b>Fermer ce jour</b> : plus de poste à pourvoir ni tiré pour ce qui est fermé.${canAdmin ? ' Une fermeture faute de personnel est proposée au chef de service, qui la valide.' : ''}</p>${opt.length > 1 ? `<div class="clzed"><select class="in" id="clzR" aria-label="Bloc ou salle à fermer">${opt.map(r => `<option value="${esc(r.id)}">${esc(r.name)}</option>`).join('')}</select></div>` : `<input type="hidden" id="clzR" value="${esc(opt[0].id)}">`}<div class="acts" style="margin:0 0 8px"><button class="tb" data-clz="inst">🏛 Fermeture institutionnelle</button>${canAdmin ? '<button class="tb" data-clz="staff">🚫 Proposer (faute de personnel)</button>' : ''}</div>`;
+      h += `<p class="note" style="margin-bottom:4px"><b>Fermer ce jour</b> : plus de poste à pourvoir ni tiré pour ce qui est fermé.${canAdmin ? ' Une fermeture faute de personnel est proposée au chef de service, qui la valide.' : ''}</p>${opt.length > 1 ? `<div class="clzed"><select class="in" id="clzR" aria-label="Bloc ou salle à fermer">${opt.map(r => `<option value="${esc(r.id)}">${esc(r.name)}</option>`).join('')}</select></div>` : `<input type="hidden" id="clzR" value="${esc(opt[0].id)}">`}<div class="acts" style="margin:0 0 8px"><button class="tb" data-clz="inst">${pic('batiment')} Fermeture institutionnelle</button>${canAdmin ? `<button class="tb" data-clz="staff">${pic('interdit')} Proposer (faute de personnel)</button>` : ''}</div>`;
   }
   if (alOK() && ALS)
     for (const a of ALS.filter(a => a.day === k && a.status === 'open'))
-      h += `<p class="alday">⚠️ <b>Alerte du chef de service :</b> ${esc(a.msg)}</p>`;
+      h += `<p class="alday">${pic('alerte')} <b>Alerte du chef de service :</b> ${esc(a.msg)}</p>`;
   $('dClz').innerHTML = h;
 }
 const srvErr = (err, fn) =>
@@ -7450,7 +8143,7 @@ function renderPdBox() {
     .map(r => ({
       k: r.day,
       t: 'sec',
-      h: `<div class="m">📝 <span class="dtag">${esc(fDay(r.day))}</span> ${esc(DOC(r.doc_id)?.name || '?')} : ${esc(lblv(r.old_post))} → <b>${esc(lblv(r.new_post))}</b></div><small>Proposé par ${esc(r.by_name || 'le secrétariat')} · en attente de réponse du médecin</small>`
+      h: `<div class="m">${pic('note')} <span class="dtag">${esc(fDay(r.day))}</span> ${esc(DOC(r.doc_id)?.name || '?')} : ${esc(lblv(r.old_post))} → <b>${esc(lblv(r.new_post))}</b></div><small>Proposé par ${esc(r.by_name || 'le secrétariat')} · en attente de réponse du médecin</small>`
     }));
   const ss = swList()
     .filter(x => x.status === 'proposed' && (x.day_a >= TK || (x.day_b || '') >= TK))
@@ -7466,7 +8159,7 @@ function renderPdBox() {
     return;
   }
   el.hidden = false;
-  el.innerHTML = `<div class="wfc alb pdb"><b>Changements en attente · ${L.length}</b><p class="note" style="margin:4px 0 0">Pas encore appliqués au planning. Dans la grille : <span class="lg pd">⏳ secrétariat</span> <span class="lg sw">⇄ échange</span></p><ul>${L.map(o => `<li class="${o.t}">${o.h}<div class="acts"><button class="tb" data-pdd="${o.k}">Voir le jour</button></div></li>`).join('')}</ul></div>`;
+  el.innerHTML = `<div class="wfc alb pdb"><b>Changements en attente · ${L.length}</b><p class="note" style="margin:4px 0 0">Pas encore appliqués au planning. Dans la grille : <span class="lg pd">${pic('attente')} secrétariat</span> <span class="lg sw">⇄ échange</span></p><ul>${L.map(o => `<li class="${o.t}">${o.h}<div class="acts"><button class="tb" data-pdd="${o.k}">Voir le jour</button></div></li>`).join('')}</ul></div>`;
 }
 $('pdBox').addEventListener('click', e => {
   const b = e.target.closest('[data-pdd]');
@@ -7487,7 +8180,7 @@ function renderClzBox() {
     return;
   }
   el.hidden = false;
-  el.innerHTML = `<div class="wfc alb clzb" id="fermetures"><b>Fermetures à valider · ${L.length}</b><p class="note" style="margin:4px 0 0">${isChief ? 'Proposées par le référent faute de personnel. Ouvrez le jour pour valider ou refuser.' : 'En attente de validation par le chef de service.'}</p><ul>${L.map(c => `<li><div class="m">⏳ <span class="dtag">${esc(fDay(c.from))}</span> ${esc(rnm(c.r))} : personne disponible</div><small>${c.by ? 'Proposée par ' + esc(c.by) : 'Proposée'}</small><div class="acts"><button class="tb${isChief ? ' pri' : ''}" data-clzd="${c.from}">${isChief ? 'Valider ou refuser' : 'Voir le jour'}</button></div></li>`).join('')}</ul></div>`;
+  el.innerHTML = `<div class="wfc alb clzb" id="fermetures"><b>Fermetures à valider · ${L.length}</b><p class="note" style="margin:4px 0 0">${isChief ? 'Proposées par le référent faute de personnel. Ouvrez le jour pour valider ou refuser.' : 'En attente de validation par le chef de service.'}</p><ul>${L.map(c => `<li><div class="m">${pic('attente')} <span class="dtag">${esc(fDay(c.from))}</span> ${esc(rnm(c.r))} : personne disponible</div><small>${c.by ? 'Proposée par ' + esc(c.by) : 'Proposée'}</small><div class="acts"><button class="tb${isChief ? ' pri' : ''}" data-clzd="${c.from}">${isChief ? 'Valider ou refuser' : 'Voir le jour'}</button></div></li>`).join('')}</ul></div>`;
 }
 $('clzBox').addEventListener('click', e => {
   const b = e.target.closest('[data-clzd]');
@@ -7526,7 +8219,7 @@ function renderAl() {
   const open = ALS.filter(a => a.status === 'open'),
     old = ALS.filter(a => a.status !== 'open').slice(0, 10);
   const li =
-    a => `<li class="${a.status === 'open' ? '' : 'done'}"><div class="m">${a.status === 'open' ? '⚠️ ' : '✓ '}${a.day ? '<span class="dtag">' + esc(fDay(a.day)) + '</span> ' : ''}${esc(a.msg)}</div><small>${esc(a.by_name || 'Chef de service')} · ${esc(new Date(a.created_at).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))}${a.status === 'done' ? ' · traitée' + (a.done_name ? ' par ' + esc(a.done_name) : '') + (a.done_at ? ' le ' + esc(new Date(a.done_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })) : '') : ' · en attente'}</small>
+    a => `<li class="${a.status === 'open' ? '' : 'done'}"><div class="m">${a.status === 'open' ? pic('alerte') + ' ' : '✓ '}${a.day ? '<span class="dtag">' + esc(fDay(a.day)) + '</span> ' : ''}${esc(a.msg)}</div><small>${esc(a.by_name || 'Chef de service')} · ${esc(new Date(a.created_at).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))}${a.status === 'done' ? ' · traitée' + (a.done_name ? ' par ' + esc(a.done_name) : '') + (a.done_at ? ' le ' + esc(new Date(a.done_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })) : '') : ' · en attente'}</small>
     <div class="acts">${canAdmin ? `<button class="tb" data-ald="${a.id}" data-v="${a.status === 'open' ? 1 : 0}">${a.status === 'open' ? 'Marquer traitée' : 'Rouvrir'}</button>` : ''}${canAdmin || (a.status === 'open' && a.created_by === prof?.id) ? `<button class="tb" data-alx="${a.id}">Supprimer</button>` : ''}</div></li>`;
   el.innerHTML = `<div class="wfc alb" id="alertes"><b>${isChief ? 'Alertes au référent' : 'Alertes du chef de service'}${open.length ? ' · ' + open.length + ' en attente' : ''}</b>
   ${isChief ? `<textarea id="alMsg" maxlength="300" placeholder="Ex. TTA dépassé pour un collègue, intérimaires non placés, salle sans anesthésiste…"></textarea><div class="row2"><label class="note" for="alDay" style="margin:0">Jour concerné (facultatif)</label><input class="in" type="date" id="alDay"><button class="tb" id="alGo" style="background:var(--blue);color:#fff;border-color:transparent;font-weight:700">Envoyer au référent</button></div>` : ''}
@@ -8803,7 +9496,7 @@ const tOf = (p, k, d) =>
       : p.t || '';
 const grad = c => {
   const lt = fg(c) !== '#ffffff';
-  return `background:linear-gradient(135deg,${c},color-mix(in srgb,${c} 78%,${lt ? '#ffffff' : '#000000'}));color:${lt ? '#122630' : '#ffffff'}`;
+  return `--c:${c};--f:${lt ? '#122630' : '#ffffff'};background:linear-gradient(135deg,${c},color-mix(in srgb,${c} 78%,${lt ? '#ffffff' : '#000000'}));color:${lt ? '#122630' : '#ffffff'}`;
 };
 const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
 const MOS = [
@@ -8883,7 +9576,7 @@ function calB(days) {
     ? `<div class="calb">${v.map(n => `<span class="vch">${esc(n)}${S.zone && S.zone !== '-' ? ' · zone ' + esc(S.zone) : ''}</span>`).join('')}${f.map(k => `<span class="fch">Férié · ${esc(ferName(k))} (${DW[D(k).getDay()]}. ${D(k).getDate()})</span>`).join('')}</div>`
     : '';
 }
-const tn = c => `--c:${esc(c)};background:${esc(c)};color:${fg(c)}`;
+const tn = c => `--c:${esc(c)};--f:${fg(c)};background:${esc(c)};color:${fg(c)}`;
 const pT = v => {
   const m = String(v || '').match(/(\d{1,2})[:h](\d{2})?\s*[–-]\s*(\d{1,2})[:h]?(\d{2})?/);
   if (!m) return null;
@@ -9167,7 +9860,6 @@ function renderMe() {
     const yms =
       mv === 'm' ? [meM] : [...new Set(Array.from({ length: 7 }, (_, i) => addD(meW, i).slice(0, 7)))];
     $('mSt').innerHTML = stHtml(yms, yms.length > 1)
-      .replace(/✅ |⏳ /g, '')
       .replace(/ 20\d\d</g, '<');
   }
   if (mv === 'm') {
@@ -9235,9 +9927,11 @@ function renderMe() {
 function applySkin() {
   const k = U.skin || 'lagon';
   document.documentElement.dataset.skin = k;
+  // habillages « professionnels » : mise en forme commune dans 10-professionnel.css
+  document.documentElement.toggleAttribute('data-pro', k === 'marine' || k === 'ardoise');
   for (const b of $('skins').children) b.setAttribute('aria-pressed', b.dataset.s === k);
   const m = document.querySelector('meta[name=theme-color]');
-  const TC = { vif: '#4338ca', lagon: '#0284c7', soleil: '#f43f5e', jade: '#065f46' };
+  const TC = { vif: '#4338ca', lagon: '#0284c7', soleil: '#f43f5e', jade: '#065f46', marine: '#17324d', ardoise: '#33404d' };
   if (m && TC[k]) m.content = TC[k];
   if (typeof render === 'function' && S) {
     try {
@@ -9728,7 +10422,7 @@ function finBanner() {
     .sort()
     .map(
       ([y, at]) =>
-        `<div class="dlb fin"><div><b>✅ Planning définitif de ${esc(ymLab(y))} disponible</b><small>Publié le ${esc(D(at.slice(0, 10)).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }))} par l'administrateur.</small></div><div class="acts"><button class="tb pri" data-fingo="${esc(y)}">Voir</button><button class="tb" data-finok="${esc(y)}">OK</button></div></div>`
+        `<div class="dlb fin"><div><b>Planning définitif de ${esc(ymLab(y))} disponible</b><small>Publié le ${esc(D(at.slice(0, 10)).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }))} par l'administrateur.</small></div><div class="acts"><button class="tb pri" data-fingo="${esc(y)}">Voir</button><button class="tb" data-finok="${esc(y)}">OK</button></div></div>`
     )
     .join('');
 }
@@ -10897,7 +11591,7 @@ function chgBanner() {
   const L = chgTodo();
   return L.map(
     r =>
-      `<div class="dlb chg"><div><b>📝 Modification proposée pour ${whoTag(r.doc_id)}</b><small>${esc(r.by_name || 'Le secrétariat')} propose le ${esc(fDay(r.day))} : ${esc(lblv(r.old_post))} → <b>${esc(lblv(r.new_post))}</b>${r.note ? ' · ' + esc(noteTxt(r.note)) : ''}</small></div><div class="acts"><button class="tb" data-chm="${r.id}">💬 Discuter${(r.msgs || []).length ? ' (' + r.msgs.length + ')' : ''}</button><button class="tb pri" data-chok="${r.id}">Accepter</button><button class="tb" data-chko="${r.id}">Refuser</button></div>${cmLast(r)}</div>`
+      `<div class="dlb chg"><div><b>${pic('note')} Modification proposée pour ${whoTag(r.doc_id)}</b><small>${esc(r.by_name || 'Le secrétariat')} propose le ${esc(fDay(r.day))} : ${esc(lblv(r.old_post))} → <b>${esc(lblv(r.new_post))}</b>${r.note ? ' · ' + esc(noteTxt(r.note)) : ''}</small></div><div class="acts"><button class="tb" data-chm="${r.id}">${pic('message')} Discuter${(r.msgs || []).length ? ' (' + r.msgs.length + ')' : ''}</button><button class="tb pri" data-chok="${r.id}">Accepter</button><button class="tb" data-chko="${r.id}">Refuser</button></div>${cmLast(r)}</div>`
   ).join('');
 }
 async function chgRespond(id, ok) {
@@ -11072,7 +11766,7 @@ function whoTag(d) {
 function cmLast(r) {
   const m = (r.msgs || []).slice(-1)[0];
   return m
-    ? `<small style="display:block;width:100%;margin-top:4px">💬 <b>${esc(m.name || '')}</b> : ${esc(m.t)}</small>`
+    ? `<small style="display:block;width:100%;margin-top:4px">${pic('message')} <b>${esc(m.name || '')}</b> : ${esc(m.t)}</small>`
     : '';
 }
 function cmPaint() {
@@ -11146,9 +11840,9 @@ function chgSecList() {
   const L = CHG.filter(r => r.created_by === prof?.id).slice(0, 8);
   if (!L.length) return '';
   const st = {
-    proposed: '⏳ en attente',
-    accepted: '✅ acceptée',
-    refused: '❌ refusée',
+    proposed: 'en attente',
+    accepted: 'acceptée',
+    refused: 'refusée',
     cancelled: 'annulée',
     stale: 'périmée (planning modifié entre-temps)'
   };
@@ -11181,7 +11875,7 @@ function chgLive() {
         Date.now() - Date.parse(lm.at) < 6e4 &&
         (r.doc_id === U.me || r.created_by === prof?.id || canAdmin || isSec)
       )
-        sync('💬 ' + (lm.name || '') + ' : ' + lm.t);
+        sync((lm.name || '') + ' : ' + lm.t);
       if (
         r &&
         pl.eventType === 'INSERT' &&
@@ -11190,7 +11884,7 @@ function chgLive() {
         (r.doc_id === U.me || canAdmin) &&
         !isSec
       )
-        sync('📝 Modification proposée par le secrétariat : voir Mon planning');
+        sync('Modification proposée par le secrétariat : voir Mon planning');
     })
     .subscribe();
 }
@@ -11220,7 +11914,7 @@ function attFill() {
       .then(u => {
         el.innerHTML = img
           ? `<a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="${esc(n)}"></a>`
-          : `<a href="${u}" target="_blank" rel="noopener" download="${esc(n)}">📄 ${esc(n)}</a>`;
+          : `<a href="${u}" target="_blank" rel="noopener" download="${esc(n)}">${pic('fichier')} ${esc(n)}</a>`;
       })
       .catch(() => {
         el.textContent = '📎 ' + n + ' (indisponible)';
@@ -11254,7 +11948,7 @@ $('chatPick').onchange = async e => {
   }
   chatAtt = f;
   $('chatFile').innerHTML =
-    `📎 <b>${esc(f.name)}</b> (${Math.max(1, Math.round(f.size / 1024))} Ko)<button type="button" class="tb" id="chatFileX" style="height:30px">Retirer</button>`;
+    `${pic('piece')} <b>${esc(f.name)}</b> (${Math.max(1, Math.round(f.size / 1024))} Ko)<button type="button" class="tb" id="chatFileX" style="height:30px">Retirer</button>`;
   $('chatFile').hidden = false;
   $('chatFileX').onclick = () => {
     chatAtt = null;
@@ -12115,7 +12809,7 @@ function reuHint(k, d) {
     eve && 'la veille à ' + hLab(S.reu.h),
     mn && (t ? mnLab(mn) + ' avant' : 'le matin même à ' + hLab(S.reu.hm))
   ].filter(Boolean);
-  return `<p class="note" style="margin:6px 0 0">🔔 ${
+  return `<p class="note" style="margin:6px 0 0">${pic('cloche')} ${
     L.length ? 'Rappel ' + L.join(', puis ') + '.' : 'Aucun rappel (voir Réglages).'
   }${mn && !t ? ' Indiquez l’heure de début pour être prévenu juste avant.' : ''}</p>`;
 }

@@ -23,7 +23,7 @@ function attFill() {
       .then(u => {
         el.innerHTML = img
           ? `<a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="${esc(n)}"></a>`
-          : `<a href="${u}" target="_blank" rel="noopener" download="${esc(n)}">📄 ${esc(n)}</a>`;
+          : `<a href="${u}" target="_blank" rel="noopener" download="${esc(n)}">${pic('fichier')} ${esc(n)}</a>`;
       })
       .catch(() => {
         el.textContent = '📎 ' + n + ' (indisponible)';
@@ -57,7 +57,7 @@ $('chatPick').onchange = async e => {
   }
   chatAtt = f;
   $('chatFile').innerHTML =
-    `📎 <b>${esc(f.name)}</b> (${Math.max(1, Math.round(f.size / 1024))} Ko)<button type="button" class="tb" id="chatFileX" style="height:30px">Retirer</button>`;
+    `${pic('piece')} <b>${esc(f.name)}</b> (${Math.max(1, Math.round(f.size / 1024))} Ko)<button type="button" class="tb" id="chatFileX" style="height:30px">Retirer</button>`;
   $('chatFile').hidden = false;
   $('chatFileX').onclick = () => {
     chatAtt = null;

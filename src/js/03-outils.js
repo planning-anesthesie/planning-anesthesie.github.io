@@ -7,6 +7,22 @@
  *  - isWE(k) : samedi, dimanche ou férié. needOf(poste, k) : besoin en médecins ce jour-là.
  *  - get(k, d) : contenu brut d'une case ; ids(v) : « b1+gm » → ['b1', 'gm'].
  */
+// Pictogrammes au trait de l'interface (pas d'emoji hors du chat) : pic('attente'), pic('note')…
+const PICS = {
+  attente: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  note: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/>',
+  message: '<path d="M4 5h16v11H10l-5 4v-4H4z"/>',
+  batiment: '<path d="M5 20V5h10v15M15 10h4v10M3 20h18M8.5 9h3M8.5 13h3"/>',
+  interdit: '<circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/>',
+  verrou: '<rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  lieu: '<path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 0 0-13 0c0 5 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2"/>',
+  alerte: '<path d="M12 4 2.8 20h18.4z"/><path d="M12 10v4.5M12 17.2v.1"/>',
+  cloche: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5h4"/>',
+  piece: '<path d="m20 11-8 8a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7L9.8 16.6a1.6 1.6 0 0 1-2.3-2.3L15 6.8"/>',
+  fichier: '<path d="M6 3h8l4 4v14H6zM14 3v4h4"/>'
+};
+const pic = n => `<svg class="pi" viewBox="0 0 24 24" aria-hidden="true">${PICS[n]}</svg>`;
+
 const $ = id => document.getElementById(id);
 const esc = s =>
   String(s ?? '').replace(

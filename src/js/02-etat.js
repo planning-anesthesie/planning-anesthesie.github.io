@@ -345,9 +345,45 @@ if (REMOTE) {
   delete S.me;
 }
 const tint = c =>
-  `background:color-mix(in srgb,${c} ${fg(c) === '#ffffff' ? 20 : 38}%,var(--card));color:color-mix(in srgb,${c} ${fg(c) === '#ffffff' ? 'var(--tm)' : '30%'},var(--ink))`;
+  `--c:${c};--f:${fg(c)};background:color-mix(in srgb,${c} ${fg(c) === '#ffffff' ? 20 : 38}%,var(--card));color:color-mix(in srgb,${c} ${fg(c) === '#ffffff' ? 'var(--tm)' : '30%'},var(--ink))`;
 const okc = c => typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c);
 const SKC = {
+  'marine': {
+    'b1': '#1f5aa6',
+    'sspi': '#14766f',
+    'cs': '#6a4c9c',
+    'divld': '#9c3d6b',
+    'gm': '#b02a3c',
+    'gu': '#bd5a1c',
+    'rs': '#dbe1e8',
+    'tnc': '#5a7730',
+    'ind': '#66727f',
+    'reu': '#2a7a9e',
+    'off': '#e6eaef',
+    'ast': '#c08a24',
+    'ca': '#2f8260',
+    'for': '#7863a8',
+    'rec': '#a9cbbb',
+    'cs2': '#9d8bbf'
+  },
+  'ardoise': {
+    'b1': '#3a679b',
+    'sspi': '#397a76',
+    'cs': '#6f6396',
+    'divld': '#8f5c78',
+    'gm': '#9b3f4b',
+    'gu': '#a9683a',
+    'rs': '#a7b0ba',
+    'tnc': '#6c7d4c',
+    'ind': '#77818c',
+    'reu': '#48809a',
+    'off': '#ccd2d9',
+    'ast': '#ab8644',
+    'ca': '#4a8068',
+    'for': '#7d74a3',
+    'rec': '#9dbbae',
+    'cs2': '#a199bb'
+  },
   'pastel': {
     'b1': '#5b84b8',
     'sspi': '#3f9a93',

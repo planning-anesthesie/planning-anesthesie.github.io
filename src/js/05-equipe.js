@@ -15,8 +15,8 @@ function stHtml(yms, many) {
       if (!t) return '';
       const lab = ymLab(ym);
       return t === 'def'
-        ? `<span class="stp def">✅ Définitif${many ? ' · ' + esc(lab) : ''}</span>`
-        : `<span class="stp prov">⏳ Provisoire${many ? ' · ' + esc(lab) : ''}</span>`;
+        ? `<span class="stp def">Définitif${many ? ' · ' + esc(lab) : ''}</span>`
+        : `<span class="stp prov">Provisoire${many ? ' · ' + esc(lab) : ''}</span>`;
     })
     .join('');
 }
@@ -114,7 +114,7 @@ function render() {
           : pd
             ? '<span class="cp">—</span>'
             : '<span class="dot"></span>') +
-        (pd ? '<span class="pdg" aria-hidden="true">⏳</span>' : '') +
+        (pd ? `<span class="pdg" aria-hidden="true">${pic('attente')}</span>` : '') +
         (sp.length ? '<span class="swg" aria-hidden="true">⇄</span>' : '');
       h += `<td class="${isWE(k) ? 'we' : ''} ${k === TK ? 'today' : ''}"><button class="cell c2${ps.length === 2 ? ' duo' : ps.length > 2 ? ' duo trio' : ''}${w.length ? ' warn' : ''}${pd ? ' pend' : ''}${sp.length ? ' swp' : ''}" data-k="${k}" data-d="${esc(doc.id)}" ${pd ? `title="Proposition du secrétariat en attente · actuellement : ${esc(lblv(pd.old_post))}"` : sp.length ? `title="Échange en attente · ${esc(sp.map(swTxt).join(' ; '))}"` : ''} aria-label="${esc(doc.name)}, ${D(k).getDate()} ${MO[D(k).getMonth()]}${all.length ? ', ' + esc(all.map(x => x.label).join(' + ')) : ', libre'}${doc.intern && iwOf(k, doc.id) ? ', ' + esc(iwOf(k, doc.id)) : ''}${pd ? ', proposition en attente : ' + esc(lblv(pd.new_post)) : ''}${sp.length ? ', échange en attente' : ''}">${body}${xs.length ? `<i class="xd" style="background:${esc(col(xs[0]))}"></i>` : ''}${doc.intern && iwOf(k, doc.id) ? `<span class="iw">${esc(iwOf(k, doc.id))}</span>` : ''}</button></td>`;
     }

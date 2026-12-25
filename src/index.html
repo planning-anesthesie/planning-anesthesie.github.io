@@ -189,7 +189,7 @@
         </section>
       </div>
       <div class="ctoast" id="chatToast" hidden role="status">
-        <span style="font-size: 22px; flex: 0 0 auto">💬</span
+        <span style="font-size: 22px; flex: 0 0 auto"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg></span
         ><span><b>Nouveau message dans le chat</b><span id="chatToastT"></span></span
         ><button type="button" id="chatToastX" aria-label="Fermer">✕</button>
       </div>
@@ -227,7 +227,7 @@
               title="Joindre une photo ou un PDF"
               style="height: 44px; width: 44px; padding: 0; font-size: 20px"
             >
-              📎</button
+              <svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="m20 11-8 8a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7L9.8 16.6a1.6 1.6 0 0 1-2.3-2.3L15 6.8"/></svg></button
             ><textarea
               id="chatT"
               maxlength="1000"
@@ -283,7 +283,11 @@
             <details class="sub">
               <summary>Apparence</summary>
               <div class="skins" id="skins">
-                <button data-s="vif">
+                <button data-s="marine">
+                  <i style="background: linear-gradient(135deg, #17324d 50%, #1f5aa6 50%)"></i>Marine</button
+                ><button data-s="ardoise">
+                  <i style="background: linear-gradient(135deg, #33404d 50%, #dfe4e9 50%)"></i>Ardoise</button
+                ><button data-s="vif">
                   <i style="background: linear-gradient(135deg, #4f46e5, #c026d3 60%, #f97316)"></i
                   >Couleur</button
                 ><button data-s="lagon">

@@ -87,7 +87,7 @@ const tOf = (p, k, d) =>
       : p.t || '';
 const grad = c => {
   const lt = fg(c) !== '#ffffff';
-  return `background:linear-gradient(135deg,${c},color-mix(in srgb,${c} 78%,${lt ? '#ffffff' : '#000000'}));color:${lt ? '#122630' : '#ffffff'}`;
+  return `--c:${c};--f:${lt ? '#122630' : '#ffffff'};background:linear-gradient(135deg,${c},color-mix(in srgb,${c} 78%,${lt ? '#ffffff' : '#000000'}));color:${lt ? '#122630' : '#ffffff'}`;
 };
 const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
 const MOS = [
@@ -167,7 +167,7 @@ function calB(days) {
     ? `<div class="calb">${v.map(n => `<span class="vch">${esc(n)}${S.zone && S.zone !== '-' ? ' · zone ' + esc(S.zone) : ''}</span>`).join('')}${f.map(k => `<span class="fch">Férié · ${esc(ferName(k))} (${DW[D(k).getDay()]}. ${D(k).getDate()})</span>`).join('')}</div>`
     : '';
 }
-const tn = c => `--c:${esc(c)};background:${esc(c)};color:${fg(c)}`;
+const tn = c => `--c:${esc(c)};--f:${fg(c)};background:${esc(c)};color:${fg(c)}`;
 const pT = v => {
   const m = String(v || '').match(/(\d{1,2})[:h](\d{2})?\s*[–-]\s*(\d{1,2})[:h]?(\d{2})?/);
   if (!m) return null;
@@ -451,7 +451,6 @@ function renderMe() {
     const yms =
       mv === 'm' ? [meM] : [...new Set(Array.from({ length: 7 }, (_, i) => addD(meW, i).slice(0, 7)))];
     $('mSt').innerHTML = stHtml(yms, yms.length > 1)
-      .replace(/✅ |⏳ /g, '')
       .replace(/ 20\d\d</g, '<');
   }
   if (mv === 'm') {
@@ -519,9 +518,11 @@ function renderMe() {
 function applySkin() {
   const k = U.skin || 'lagon';
   document.documentElement.dataset.skin = k;
+  // habillages « professionnels » : mise en forme commune dans 10-professionnel.css
+  document.documentElement.toggleAttribute('data-pro', k === 'marine' || k === 'ardoise');
   for (const b of $('skins').children) b.setAttribute('aria-pressed', b.dataset.s === k);
   const m = document.querySelector('meta[name=theme-color]');
-  const TC = { vif: '#4338ca', lagon: '#0284c7', soleil: '#f43f5e', jade: '#065f46' };
+  const TC = { vif: '#4338ca', lagon: '#0284c7', soleil: '#f43f5e', jade: '#065f46', marine: '#17324d', ardoise: '#33404d' };
   if (m && TC[k]) m.content = TC[k];
   if (typeof render === 'function' && S) {
     try {
