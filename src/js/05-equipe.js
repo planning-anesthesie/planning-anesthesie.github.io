@@ -350,7 +350,7 @@ function cellOpts() {
     btn = p => {
       const taken = S.docs.filter(x => x.id !== d && !x.intern && ids(get(k, x.id)).includes(p.id)).length,
         need = needOf(p, k);
-      return `<button class="opt" data-p="${esc(p.id)}" aria-pressed="${ids(cur_).includes(p.id)}" style="${ids(cur_).includes(p.id) ? `background:${esc(col(p))};color:${fg(col(p))}` : tint(esc(col(p)))}"><span><b>${esc(p.code)}</b>${need ? ` <small>(${taken}/${need})</small>` : ''}<small style="display:block;font-weight:400;font-size:12px;line-height:1.2">${esc(p.label)}</small></span></button>`;
+      return `<button class="opt" data-p="${esc(p.id)}" aria-pressed="${ids(cur_).includes(p.id)}" style="${ids(cur_).includes(p.id) ? `--c:${esc(col(p))};background:${esc(col(p))};color:${fg(col(p))}` : tint(esc(col(p)))}"><span><b>${esc(p.code)}</b>${need ? ` <small>(${taken}/${need})</small>` : ''}<small style="display:block;font-weight:400;font-size:12px;line-height:1.2">${esc(p.label)}</small></span></button>`;
     };
   const mine = S.posts.filter(p => !p.auto && !offDay(p, k)),
     auto = S.posts.filter(p => p.auto && !offDay(p, k)),

@@ -437,6 +437,22 @@ function monthView(d) {
   const det = `<div class="det"><div class="dh">${dd.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}${meSel === TK ? " · aujourd'hui" : ''}${isFer(meSel) ? ` <span class="fch">${esc(ferName(meSel))}</span>` : ''}${vacOf(meSel) ? ` <span class="vch">${esc(vacShort(vacOf(meSel)))}</span>` : ''}</div>${ps.length ? ps.map(p => `<div class="r"><span class="i2" style="${grad(col(p))}">${icoOf(p)}</span><span><b>${esc(lbl(p, meSel, d))}</b><small>${esc([tOf(p, meSel, d), ...roomsOf(p, meSel)].filter(Boolean).join(' · ')) || '&nbsp;'}</small></span><span>${hrs(p, meSel) ? hrs(p, meSel) + ' h' : ''}</span></div>`).join('') : '<div class="r"><span class="i2" style="background:var(--soft);color:var(--mut)">' + icoOf(null) + '</span><span><b>Libre</b></span><span></span></div>'}${warnsFor(meSel, d).length ? `<p class="note" style="color:var(--red);margin:6px 0 0">${esc(warnsFor(meSel, d).join(' ; '))}</p>` : ''}${canEdit ? `<button class="ed" data-k="${meSel}">Modifier ce jour</button>` : ''}</div>`;
   return calB(mdays) + `<div class="calm">${g}</div>` + det + tiles;
 }
+// Habillage professionnel : les bannières sont regroupées dans une liste « À traiter »,
+// repliée sur téléphone (le planning d'abord), ouverte à côté du planning sur ordinateur.
+let todoOpen = null;
+function todoBox(html) {
+  const n = html.split('<div class="dlb').length - 1;
+  if (!n || (U.skin || 'marine') !== 'marine') return html;
+  const open = todoOpen === null ? matchMedia('(min-width: 1000px)').matches : todoOpen;
+  return `<details class="todo"${open ? ' open' : ''}><summary><span><b>${n}</b> ${n > 1 ? 'points' : 'point'} à traiter</span></summary>${html}</details>`;
+}
+$('agenda').addEventListener(
+  'toggle',
+  e => {
+    if (e.target.matches('.todo')) todoOpen = e.target.open;
+  },
+  true
+);
 function renderMe() {
   const me = DOC(U.me),
     mv = U.mv === 'm' ? 'm' : 'w';
@@ -492,10 +508,8 @@ function renderMe() {
   $('mPer').hidden = !mayEdit(me.id);
   $('mWho').disabled = REMOTE && !canAdmin && !isSec;
   $('agenda').innerHTML =
-    chgBanner() +
-    finBanner() +
-    (me.id === U.me ? meetBanner() + dlBanner() : '') +
-    (mv === 'm' ? monthView(me.id) : weekView(me.id));
+    todoBox(chgBanner() + finBanner() + (me.id === U.me ? meetBanner() + dlBanner() : '')) +
+    `<div class="mem">${mv === 'm' ? monthView(me.id) : weekView(me.id)}</div>`;
   mselPaint();
   let mons;
   if (mv === 'm') {
@@ -516,13 +530,13 @@ function renderMe() {
     .join('');
 }
 function applySkin() {
-  const k = U.skin || 'lagon';
+  const k = U.skin || 'marine';
   document.documentElement.dataset.skin = k;
   // habillages « professionnels » : mise en forme commune dans 10-professionnel.css
-  document.documentElement.toggleAttribute('data-pro', k === 'marine' || k === 'ardoise');
+  document.documentElement.toggleAttribute('data-pro', k === 'marine');
   for (const b of $('skins').children) b.setAttribute('aria-pressed', b.dataset.s === k);
   const m = document.querySelector('meta[name=theme-color]');
-  const TC = { vif: '#4338ca', lagon: '#0284c7', soleil: '#f43f5e', jade: '#065f46', marine: '#17324d', ardoise: '#33404d' };
+  const TC = { vif: '#4338ca', lagon: '#0284c7', soleil: '#f43f5e', jade: '#065f46', marine: '#17324d' };
   if (m && TC[k]) m.content = TC[k];
   if (typeof render === 'function' && S) {
     try {

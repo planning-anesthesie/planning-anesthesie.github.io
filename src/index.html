@@ -135,6 +135,7 @@
             Imprimer
           </button>
         </header>
+        <div class="eqm">
         <div class="pal" id="pal" role="toolbar" aria-label="Pinceaux"></div>
         <p class="hint" id="hint"></p>
         <div id="stBar"></div>
@@ -151,6 +152,8 @@
           ><span class="note" id="fillMsg"></span>
         </div>
         <p class="ex" id="exLine" hidden>Équipe et planning d'exemple, à remplacer dans Réglages, Équipe.</p>
+        </div>
+        <div class="eqs">
         <div id="pdBox" hidden></div>
         <div id="clzBox" hidden></div>
         <div id="alBox" hidden></div>
@@ -160,8 +163,9 @@
           <h2>Alertes de la période</h2>
           <ul class="alerts" id="alerts"></ul>
         </section>
+        </div>
 
-        <section>
+        <section class="eqc">
           <div
             style="
               display: flex;
@@ -285,8 +289,6 @@
               <div class="skins" id="skins">
                 <button data-s="marine">
                   <i style="background: linear-gradient(135deg, #17324d 50%, #1f5aa6 50%)"></i>Marine</button
-                ><button data-s="ardoise">
-                  <i style="background: linear-gradient(135deg, #33404d 50%, #dfe4e9 50%)"></i>Ardoise</button
                 ><button data-s="vif">
                   <i style="background: linear-gradient(135deg, #4f46e5, #c026d3 60%, #f97316)"></i
                   >Couleur</button

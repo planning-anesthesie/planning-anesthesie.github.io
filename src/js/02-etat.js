@@ -366,24 +366,6 @@ const SKC = {
     'rec': '#a9cbbb',
     'cs2': '#9d8bbf'
   },
-  'ardoise': {
-    'b1': '#3a679b',
-    'sspi': '#397a76',
-    'cs': '#6f6396',
-    'divld': '#8f5c78',
-    'gm': '#9b3f4b',
-    'gu': '#a9683a',
-    'rs': '#a7b0ba',
-    'tnc': '#6c7d4c',
-    'ind': '#77818c',
-    'reu': '#48809a',
-    'off': '#ccd2d9',
-    'ast': '#ab8644',
-    'ca': '#4a8068',
-    'for': '#7d74a3',
-    'rec': '#9dbbae',
-    'cs2': '#a199bb'
-  },
   'pastel': {
     'b1': '#5b84b8',
     'sspi': '#3f9a93',
@@ -460,8 +442,8 @@ const SKC = {
 const col = p =>
   okc(U.colors && U.colors[p.id])
     ? U.colors[p.id]
-    : okc(SKC[U.skin || 'lagon']?.[p.id])
-      ? SKC[U.skin || 'lagon'][p.id]
+    : okc(SKC[U.skin || 'marine']?.[p.id])
+      ? SKC[U.skin || 'marine'][p.id]
       : okc(p.color)
         ? p.color
         : '#888888';
