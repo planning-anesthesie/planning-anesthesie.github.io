@@ -686,7 +686,7 @@ textarea {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: var(--band, #0b77b8);
+  background: var(--band, #17375e);
   color: #fff;
   display: flex;
   align-items: center;
@@ -2989,22 +2989,22 @@ table.g2 {
 :root[data-skin='lagon'] {
   color-scheme: light;
   --tm: 62%;
-  --bg: #eaf6fb;
+  --bg: #eef3f9;
   --card: #ffffff;
-  --soft: #e0f2fe;
-  --line: #d6ebf5;
+  --soft: #e3ebf5;
+  --line: #d5e0ec;
   --ink: #0b2533;
   --mut: #4f6b7a;
-  --acc: #0284c7;
-  --blue: #0284c7;
+  --acc: #1e4e8c;
+  --blue: #1e4e8c;
   --ok: #0f9f6e;
   --red: #e11d48;
-  --shadow: 0 1px 2px rgb(15 23 42/0.05), 0 8px 24px rgb(2 132 199/0.12);
+  --shadow: 0 1px 2px rgb(15 23 42/0.05), 0 8px 24px rgb(23 55 94/0.12);
 }
 :root[data-skin='lagon'] body {
   background:
-    linear-gradient(135deg, #0284c7 0%, #0891b2 55%, #14b8a6 100%) top/100% 250px no-repeat,
-    linear-gradient(180deg, #eaf6fb, #effbf8) fixed;
+    linear-gradient(135deg, #1e4e8c 0%, #1e4e8c 55%, #2f6aa8 100%) top/100% 250px no-repeat,
+    linear-gradient(180deg, #eef3f9, #f2f5fa) fixed;
 }
 :root[data-skin='lagon'] .mehead h1,
 :root[data-skin='lagon'] #tabTeam header h1,
@@ -3039,10 +3039,10 @@ table.g2 {
 :root[data-skin='lagon'] .mseg button[aria-pressed='true'],
 :root[data-skin='lagon'] #tabTeam header .seg button[aria-pressed='true'] {
   background: #fff;
-  color: #075985;
+  color: #17375e;
 }
 :root[data-skin='lagon'] .dchip {
-  box-shadow: 0 4px 14px rgb(2 132 199/0.12);
+  box-shadow: 0 4px 14px rgb(23 55 94/0.12);
 }
 :root[data-skin='lagon'] .dchip.on {
   background: linear-gradient(135deg, #f59e0b, #f97316);
@@ -3052,21 +3052,21 @@ table.g2 {
   color: rgb(255 255 255/0.85);
 }
 :root[data-skin='lagon'] .sumc {
-  background: linear-gradient(135deg, #ffffff 0%, #e0f7fa 100%);
+  background: linear-gradient(135deg, #ffffff 0%, #eaf1f9 100%);
 }
 :root[data-skin='lagon'] .sumc .bigh {
-  background: linear-gradient(90deg, #0284c7, #14b8a6);
+  background: linear-gradient(90deg, #1e4e8c, #2f6aa8);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 :root[data-skin='lagon'] .secl,
 :root[data-skin='lagon'] summary {
-  color: #075985;
+  color: #17375e;
 }
 :root[data-skin='lagon'] .teamlink {
   background: #fff;
-  color: #075985;
+  color: #17375e;
 }
 :root[data-skin='lagon'] .fab,
 :root[data-skin='lagon'] .dcard .tag {
@@ -3080,10 +3080,10 @@ table.g2 {
   background: rgb(255 255 255/0.9);
 }
 :root[data-skin='lagon'] .tabs button[aria-pressed='true'] {
-  color: #075985;
+  color: #17375e;
 }
 :root[data-skin='lagon'] .tabs button[aria-pressed='true'] svg {
-  background: linear-gradient(135deg, #0284c7, #14b8a6);
+  background: linear-gradient(135deg, #1e4e8c, #2f6aa8);
   color: #fff;
   border-radius: 12px;
   padding: 3px;
@@ -3091,7 +3091,7 @@ table.g2 {
   height: 30px;
 }
 :root[data-skin='lagon'] details {
-  border-left: 5px solid #7dd3fc;
+  border-left: 5px solid #8fb0d6;
 }
 :root[data-skin='lagon'] details:nth-of-type(3n + 2) {
   border-left-color: #5eead4;
@@ -3100,14 +3100,14 @@ table.g2 {
   border-left-color: #fcd34d;
 }
 :root[data-skin='lagon'] .tile:first-child {
-  background: linear-gradient(135deg, #fff, #e0f7fa);
+  background: linear-gradient(135deg, #fff, #eaf1f9);
 }
 :root[data-skin='lagon'] .tile:last-child {
   background: linear-gradient(135deg, #fff, #fff7ed);
 }
 :root[data-skin='lagon'] .big,
 :root[data-skin='lagon'] #autoFill {
-  background: linear-gradient(135deg, #0284c7, #0891b2) !important;
+  background: linear-gradient(135deg, #1e4e8c, #1e4e8c) !important;
   color: #fff !important;
 }
 :root[data-skin='lagon'] .cc.td {
@@ -4040,7 +4040,7 @@ table.g2 {
   --band: #4338ca;
 }
 :root[data-skin='lagon'] {
-  --band: #0277b6;
+  --band: #17375e;
 }
 :root[data-skin='soleil'] {
   --band: #e11d48;
@@ -4786,6 +4786,10 @@ table.g2 {
 .wfc.clzb li {
   display: block;
 }
+/* Semaine / Mois sur le bandeau bleu foncé : le choix inactif reste lisible */
+:root[data-skin='lagon'] .mseg button[aria-pressed='false'] {
+  color: #fff;
+}
 
 /*
  * 09-quadrillage.css — Quadrillage et lignes de séparation de la grille Équipe.
@@ -4880,1316 +4884,6 @@ table.g2 {
 .pdb .lg.sw {
   border-color: #7c3aed;
   color: #5b21b6;
-}
-
-/*
- * 10-professionnel.css — Habillage « Marine » : mise en forme sobre et dense.
- * L'attribut data-pro est posé sur <html> par applySkin() (11-mon-planning.js).
- * Principes : filets fins à la place des ombres, angles de 6 à 8 px, une seule couleur d'action,
- * les couleurs vives réservées aux postes et aux alertes.
- * Les fichiers sont assemblés dans l'ordre des numéros : une règle plus loin l'emporte
- * sur une règle équivalente plus haut (cascade CSS). Garder cet ordre.
- */
-/* Pictogrammes au trait (tous les habillages) */
-.pi {
-  width: 1.15em;
-  height: 1.15em;
-  vertical-align: -0.2em;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.9;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* Couleurs */
-:root[data-skin='marine'] {
-  --band: #17324d;
-  --acc: #1f5aa6;
-}
-:root[data-pro] {
-  color-scheme: light;
-  --tm: 62%;
-  --bg: #f3f5f8;
-  --card: #ffffff;
-  --soft: #edf0f4;
-  --line: #d6dde5;
-  --ink: #17232f;
-  --mut: #566472;
-  --blue: var(--acc);
-  --ok: #1f7a52;
-  --red: #b42335;
-  --shadow: none;
-}
-
-/* Bandeau : uniquement derrière le titre, sur toute la largeur */
-[data-pro] body {
-  background: linear-gradient(var(--band), var(--band)) top/100% calc(34px + env(safe-area-inset-top))
-    no-repeat var(--bg);
-  letter-spacing: 0;
-}
-[data-pro] :is(#sync, .mehead, #tabTeam > header, #tabSet > h1, #tabChat > h1) {
-  background: var(--band);
-  box-shadow: 0 0 0 100vmax var(--band);
-  clip-path: inset(-1px -100vmax 0);
-  color: #fff;
-}
-[data-pro] #sync {
-  margin: 0;
-  padding-bottom: 6px;
-  color: rgb(255 255 255/0.8);
-}
-[data-pro] :is(#tabSet, #tabChat) > h1 {
-  margin: 0 0 14px !important;
-  padding: 4px 0 14px;
-}
-[data-pro] :is(.mehead, #tabTeam > header) {
-  margin-bottom: 12px;
-  padding-bottom: 12px;
-}
-[data-pro] h1,
-[data-pro] h2 {
-  font-weight: 650;
-  letter-spacing: -0.015em;
-}
-[data-pro] :is(h1, #tabTeam h1, .mt h1) {
-  font-size: 21px;
-}
-[data-pro] #mTitle {
-  font-size: 19px !important;
-}
-[data-pro] h2 {
-  font-size: 17px;
-}
-[data-pro] #tabTeam header h1 small {
-  color: rgb(255 255 255/0.75);
-  font-size: 13px;
-}
-[data-pro] :is(.mehead, #tabTeam header) :is(.ib, .tb) {
-  background: transparent;
-  color: #fff;
-  border: 1px solid rgb(255 255 255/0.32);
-}
-[data-pro] #gMulti[aria-pressed='true'] {
-  background: #fff !important;
-  color: var(--band) !important;
-}
-[data-pro] .who {
-  background: none;
-  color: rgb(255 255 255/0.85);
-  padding: 0 8px;
-  margin-top: 2px;
-  font-weight: 500;
-}
-[data-pro] #tabTeam header .seg {
-  background: rgb(255 255 255/0.14);
-}
-[data-pro] #tabTeam header .seg button {
-  color: #fff;
-}
-[data-pro] #tabTeam header .seg button[aria-pressed='true'] {
-  background: #fff;
-  color: var(--band);
-}
-
-/* Surfaces : filet fin, angles nets, pas d'ombre */
-[data-pro]
-  :is(
-    .board,
-    .st,
-    details,
-    .teamlink,
-    .sums,
-    .sumc,
-    .vwa,
-    .vwb,
-    .vwd,
-    .calm,
-    .det,
-    .tile,
-    .wfc,
-    .dlb,
-    .hero,
-    .kpi,
-    .grp2,
-    .alerts li,
-    .swi,
-    .dchip
-  ) {
-  background-color: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  box-shadow: none;
-}
-[data-pro] :is(.dlb, .wfc) small b {
-  display: inline;
-}
-[data-pro] .swi details {
-  background: none;
-}
-[data-pro] details details.sub {
-  background: var(--soft);
-  border-radius: 6px !important;
-}
-[data-pro] summary {
-  font-weight: 600;
-}
-[data-pro] #tabChat > section {
-  background: var(--card) !important;
-  border: 1px solid var(--line);
-  border-radius: 8px !important;
-}
-[data-pro] .teamlink {
-  color: var(--ink);
-  padding: 11px 14px;
-  margin-bottom: 8px;
-  font-size: 15px;
-}
-[data-pro] .teamlink .ico {
-  color: var(--mut);
-  width: 18px;
-}
-[data-pro] #hint {
-  color: var(--mut) !important;
-  background: none !important;
-  border: 0;
-  padding: 0 2px 6px !important;
-  font-size: 13.5px;
-}
-/* Encadrés : le filet porte l'état */
-[data-pro] :is(.dlb, .wfc) b {
-  font-weight: 600;
-}
-[data-pro] :is(.dlb.chg, .dlb.soon, .wfc.sec, .wfc.clzb, .swi.st-proposed) {
-  border-color: #d9b27a;
-  background: #fffaf2;
-}
-[data-pro] .dlb.late {
-  border-color: #dfa3aa;
-}
-[data-pro] .dlb.fin {
-  border-color: #9cc8b3;
-  background: #f4faf7;
-}
-[data-pro] .dlb.reu {
-  border-color: #a9c6dd;
-  background: #f4f9fd;
-}
-[data-pro] .warnc {
-  border: 1px solid #d9b27a;
-  background: #fffaf2;
-  border-radius: 8px;
-}
-[data-pro] .dtag,
-[data-pro] .wfc li .dtag {
-  border: 0;
-  border-radius: 4px;
-  font-weight: 600;
-  padding: 1px 6px;
-}
-[data-pro] .alday,
-[data-pro] .clrow,
-[data-pro] .dlr,
-[data-pro] .clzp,
-[data-pro] .wfc.alb li {
-  border-radius: 6px;
-}
-
-/* Boutons et champs */
-[data-pro] :is(.tb, .ib, .go, .big, .det .ed, .in, textarea, .ed input, .ed select, .auth .go, .drow .rhy) {
-  border-radius: 6px;
-}
-[data-pro] :is(.tb, .ib) {
-  border: 1px solid #c3ccd6;
-  font-weight: 550;
-  font-size: 15px;
-  min-height: 42px;
-}
-[data-pro] .ib {
-  font-size: 19px;
-}
-[data-pro] :is(.tb.pri, .dlb .tb.pri, .swi .tb.ok, #autoFill, .go) {
-  font-weight: 600 !important;
-  border-color: transparent;
-}
-[data-pro] :is(.big, #autoFill) {
-  background: var(--acc) !important;
-  color: #fff !important;
-}
-[data-pro] .det .ed {
-  background: var(--card);
-  border: 1px solid #c3ccd6;
-  color: var(--acc);
-  font-weight: 600;
-}
-[data-pro] .seg {
-  border-radius: 7px;
-  padding: 2px;
-}
-[data-pro] .seg button {
-  border-radius: 5px;
-  box-shadow: none !important;
-}
-[data-pro] .mseg {
-  background: #e2e7ed;
-}
-[data-pro] .seg.mseg button[aria-pressed='true'] {
-  background: var(--card);
-  color: var(--ink);
-}
-[data-pro] .mseg button[aria-pressed='false'] {
-  color: var(--mut);
-}
-[data-pro] .chip {
-  border: 1px solid #c3ccd6;
-  border-radius: 6px;
-  height: 38px;
-  padding: 0 10px;
-  font-size: 14px;
-}
-[data-pro] .chip[aria-pressed='true'] {
-  border-color: var(--acc);
-  box-shadow: inset 0 0 0 1px var(--acc);
-}
-[data-pro] .chip i {
-  border-radius: 3px;
-}
-[data-pro] :is(.okb, .hp, .stp, .itag, .calb span, .det .dh span, .fch, .xch, .cv2.ko, .dlg span) {
-  border-radius: 4px;
-}
-[data-pro] .hp {
-  background: none !important;
-  padding: 0;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-[data-pro] :is(.wvs button, .skins button) {
-  border-radius: 6px;
-  background: var(--card);
-  border: 1px solid var(--line);
-}
-[data-pro] .skins i {
-  border-radius: 6px;
-}
-
-/* Barre d'onglets et actions rapides */
-[data-pro] .tabs {
-  background: var(--card);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  border-top: 1px solid var(--line);
-}
-[data-pro] .tabs button {
-  font-weight: 500;
-  font-size: 11.5px;
-}
-[data-pro] .tabs svg {
-  width: 23px;
-  height: 23px;
-}
-[data-pro] .tabs button[aria-pressed='true'] {
-  color: var(--acc);
-  font-weight: 600;
-  box-shadow: inset 0 2px 0 var(--acc);
-}
-[data-pro] :is(.mbar, .ctoast) {
-  border-radius: 8px;
-}
-
-/* Mon planning */
-[data-pro] .sums .bh {
-  font-size: 20px;
-  font-weight: 650;
-  color: var(--ink);
-}
-[data-pro] .sums .hb {
-  gap: 1px;
-  border-radius: 2px;
-}
-[data-pro] .sums .hb u {
-  border-radius: 0;
-}
-[data-pro] .okb {
-  font-weight: 600;
-}
-[data-pro] .vwa .r {
-  min-height: 54px;
-}
-[data-pro] .vwa .dy b {
-  font-size: 17px;
-  font-weight: 600;
-}
-[data-pro] .vwa .r.td .dy b,
-[data-pro] .g2 th.today .dn,
-[data-pro] .vwb .hd .td b {
-  border-radius: 6px;
-}
-[data-pro] .vwa .p {
-  border-radius: 5px;
-  box-shadow: none;
-}
-[data-pro] .vwa .p b {
-  border-radius: 3px;
-  font-weight: 700;
-}
-[data-pro] .vwa .p.free {
-  border: 0;
-  padding-left: 0;
-}
-[data-pro] :is(.vwb .ev, .vwd .ev, .vwb .tg) {
-  border-radius: 3px;
-}
-[data-pro] .vwc .t {
-  border-radius: 8px;
-  min-height: 104px;
-}
-[data-pro] .vwc .t .c {
-  font-size: 20px;
-  font-weight: 650;
-}
-[data-pro] .vwc .t.s,
-[data-pro] .vwc .t.free {
-  border: 1px solid var(--line);
-}
-[data-pro] .dcard {
-  border-radius: 8px;
-  box-shadow: none;
-  background: var(--c) !important;
-}
-[data-pro] .dcard.free {
-  background: var(--card) !important;
-  border: 1px solid var(--line);
-}
-[data-pro] .dcard.today {
-  outline: 2px solid var(--acc);
-  outline-offset: 2px;
-}
-[data-pro] .dcard .tag {
-  background: var(--band);
-  color: #fff;
-  border-radius: 4px;
-}
-[data-pro] :is(.dcard .ic, .det .i2, .dcard .nn, .dcard .xs span) {
-  border-radius: 6px;
-}
-[data-pro] .det .i2 {
-  background: var(--c, var(--soft)) !important;
-}
-[data-pro] .dchip.on {
-  background: var(--acc);
-  color: #fff;
-}
-[data-pro] .dchip.on b {
-  color: rgb(255 255 255/0.85);
-}
-[data-pro] :is(.secl, .tile h4, .det .dh) {
-  text-transform: none;
-  letter-spacing: 0;
-  font-size: 14px;
-  font-weight: 600;
-}
-[data-pro] .det .dh::first-letter {
-  text-transform: uppercase;
-}
-[data-pro] .cc {
-  border-radius: 4px;
-}
-[data-pro] .cc .pl {
-  border-radius: 3px;
-  max-width: none;
-}
-[data-pro] .cc.td {
-  box-shadow: inset 0 0 0 2px var(--acc);
-}
-[data-pro] .wt {
-  border-radius: 4px;
-  background: none;
-}
-[data-pro] .wbars i {
-  border-radius: 2px 2px 0 0;
-}
-[data-pro] .tile .v,
-[data-pro] .sumc .bigh {
-  font-weight: 650;
-}
-
-/* Grille Équipe */
-[data-pro] .g2 .av {
-  display: none;
-}
-[data-pro] .g2 tr.me td.nm {
-  box-shadow: inset 3px 0 0 var(--acc);
-}
-[data-pro] .g2 tbody tr td,
-[data-pro] .g2 tbody tr + tr td {
-  border-top: 1px solid var(--line);
-}
-[data-pro] .g2 tbody tr:last-child td {
-  border-bottom: 0;
-}
-[data-pro] .board {
-  padding: 0;
-}
-[data-pro] .board.prov {
-  border-color: #d9b27a;
-  background-image: none;
-}
-[data-pro] .stp {
-  font-weight: 600;
-}
-[data-pro] .stp.prov {
-  border: 1px solid #d9b27a;
-  background: #fffaf2;
-}
-[data-pro] #stBar .stn {
-  background: none;
-  border: 0;
-  padding: 0;
-  font-weight: 500;
-}
-[data-pro] .c2 {
-  border-radius: 4px;
-  padding: 2px;
-}
-[data-pro] .c2 .cp,
-[data-pro] .c2.duo .cp {
-  border-radius: 3px;
-  font-weight: 650;
-}
-[data-pro] #alBox {
-  margin-top: 12px;
-}
-[data-pro] .c2.warn {
-  padding: 4px;
-  box-shadow: inset 0 0 0 2px var(--red);
-}
-[data-pro] .cell.pend .pdg {
-  top: 0;
-  right: 0;
-  color: #8a4b0a;
-  background: #fffaf2;
-  border-radius: 3px;
-}
-
-@media (max-width: 600px) {
-  [data-pro] .wk .c2:not(.duo) .cp {
-    font-size: 11px;
-  }
-}
-
-/* Fenêtres */
-[data-pro] dialog {
-  border-radius: 10px;
-}
-[data-pro] dialog.sheet {
-  border-radius: 12px 12px 0 0;
-}
-@media (min-width: 700px) {
-  [data-pro] dialog.sheet {
-    border-radius: 10px;
-  }
-}
-[data-pro] dialog::backdrop {
-  background: rgb(15 28 41/0.5);
-  backdrop-filter: none;
-}
-/* Choix du poste : fond blanc, carré de couleur, au lieu de grosses tuiles pastel */
-[data-pro] #dOpts .opt {
-  background: var(--card) !important;
-  color: var(--ink) !important;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  min-height: 52px;
-  font-weight: 600;
-  position: relative;
-  padding-left: 26px;
-}
-[data-pro] #dOpts .opt::after {
-  content: '';
-  position: absolute;
-  left: 9px;
-  top: 10px;
-  bottom: 10px;
-  width: 7px;
-  border-radius: 2px;
-  background: var(--c, var(--line));
-}
-[data-pro] #dOpts .opt[aria-pressed='true'] {
-  border-color: var(--acc);
-  box-shadow: inset 0 0 0 1px var(--acc);
-}
-
-/* Chat */
-[data-pro] .msg,
-[data-pro] .msg.me {
-  border-radius: 8px;
-  box-shadow: none;
-}
-[data-pro] .msg {
-  border: 1px solid var(--line);
-}
-[data-pro] .msg.me {
-  border-color: transparent;
-}
-[data-pro] .emo button {
-  background: none;
-  font-size: 18px;
-  width: 34px;
-  height: 34px;
-}
-[data-pro] .chatf textarea {
-  border-radius: 6px;
-}
-
-/* Verrouillage */
-[data-pro] #lkPad button {
-  border-radius: 8px;
-  background: rgb(255 255 255/0.1);
-  font-weight: 500;
-}
-
-/* Marine : cases pleines, comme un tableau de service */
-[data-skin='marine'] .c2 .cp {
-  background: var(--c) !important;
-  color: var(--f) !important;
-}
-
-/* =====================================================================
- * Organisation des écrans
- * Téléphone : titre et navigation sur une ligne, outils dessous, le planning d'abord.
- * Ordinateur (≥ 1000 px) : menu à gauche, planning au centre, points à traiter à droite.
- * ===================================================================== */
-
-/* Mon planning : en-tête, outils, planning */
-[data-pro] #tabMe:not([hidden]) {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  max-width: none;
-}
-[data-pro] #tabMe > * {
-  margin: 0;
-}
-[data-pro] #tabMe > :is(.mehead, #mWarn, #mPick, #agenda) {
-  flex: 1 1 100%;
-}
-[data-pro] #mWarn:empty,
-[data-pro] #mTeam {
-  display: none;
-}
-[data-pro] .mehead {
-  padding: 2px 0 10px;
-}
-[data-pro] .mt {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: center;
-  gap: 0 8px;
-}
-[data-pro] .who {
-  min-height: 24px;
-  margin: 0;
-  font-size: 13.5px;
-}
-[data-pro] .mseg {
-  flex: 1 1 100%;
-}
-[data-pro] #tabMe > :is(.fab, .fab2, #mSw) {
-  position: static;
-  flex: 1 1 0;
-  width: auto;
-  height: 40px;
-  padding: 0 8px;
-  justify-content: center;
-  gap: 6px;
-  border: 1px solid #c3ccd6;
-  border-radius: 6px;
-  background: var(--card);
-  color: var(--ink);
-  font-size: 14px;
-  font-weight: 550;
-  white-space: nowrap;
-  box-shadow: none;
-}
-[data-pro] #tabMe > :is(.fab, .fab2, #mSw) {
-  flex: 1 1 auto;
-}
-@media (max-width: 480px) {
-  [data-pro] #tabMe > .fab2 .ico {
-    display: none;
-  }
-}
-[data-pro] .seg {
-  min-width: max-content;
-}
-[data-pro] #tabMe > :is(.fab, .fab2) .ico {
-  width: 17px;
-  height: 17px;
-  color: var(--acc);
-}
-[data-pro] #mSw {
-  font-size: 0 !important;
-}
-[data-pro] #mSw::before {
-  content: 'Échanges';
-  font-size: 14px;
-}
-[data-pro] #mSw .ico {
-  display: none;
-}
-[data-pro] .swb {
-  min-width: 18px;
-  height: 18px;
-  font-size: 11px;
-  padding: 0 5px;
-}
-[data-pro] #tabMe > :is(#mWarn, #mPick, #agenda) {
-  order: 2;
-}
-[data-pro] #agenda {
-  padding-bottom: 16px;
-}
-
-/* À traiter : une liste, pas une pile de cartes */
-[data-pro] .todo {
-  padding: 0;
-  margin: 0 0 10px;
-  overflow: hidden;
-}
-[data-pro] .todo > summary {
-  padding: 0 12px;
-  min-height: 42px;
-  font-size: 14.5px;
-}
-[data-pro] .todo > summary b {
-  display: inline-grid;
-  place-items: center;
-  min-width: 20px;
-  height: 20px;
-  margin-right: 4px;
-  border-radius: 4px;
-  background: var(--red);
-  color: #fff;
-  font-size: 12px;
-}
-[data-pro] .todo .dlb {
-  border: 0;
-  border-top: 1px solid var(--line);
-  border-radius: 0;
-  margin: 0;
-  padding: 10px 12px;
-  background: none;
-}
-[data-pro] .todo .dlb b {
-  font-size: 14px;
-}
-[data-pro] .todo .dlb small {
-  display: block;
-  font-size: 13px;
-  line-height: 1.4;
-}
-[data-pro] .todo .dlb small b {
-  font-size: 13px;
-  color: var(--ink);
-}
-[data-pro] .todo .tb {
-  min-height: 34px;
-  padding: 0 11px;
-  font-size: 13.5px;
-}
-[data-pro] .warnc {
-  padding: 8px 12px;
-  margin: 0;
-  font-size: 13.5px;
-}
-[data-pro] .warnc b {
-  font-size: 13.5px;
-}
-
-/* Semaine : un tableau (jour, poste, horaires) */
-[data-pro] #agenda .sums {
-  border: 0;
-  background: none;
-  padding: 2px;
-  margin-bottom: 8px;
-}
-[data-pro] .vwa .r {
-  min-height: 46px;
-  padding: 0 12px 0 0;
-  gap: 0;
-  align-items: stretch;
-}
-[data-pro] .vwa .dy {
-  width: 62px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  background: var(--soft);
-  border-right: 1px solid var(--line);
-}
-[data-pro] .vwa .dy small {
-  text-transform: none;
-  letter-spacing: 0;
-  font-size: 13px;
-  font-weight: 500;
-}
-[data-pro] .vwa .dy b {
-  width: 24px;
-  height: 24px;
-  font-size: 15px;
-}
-[data-pro] .vwa .r.td .dy b {
-  font-size: 14px;
-}
-[data-pro] .vwa .ps {
-  gap: 0;
-  justify-content: center;
-}
-[data-pro] .vwa .p {
-  background: none !important;
-  color: var(--ink) !important;
-  border-radius: 0;
-  padding: 7px 0 7px 10px;
-  gap: 10px;
-  min-height: 45px;
-}
-[data-pro] .vwa .p + .p {
-  border-top: 1px solid var(--line);
-}
-[data-pro] .vwa .p b {
-  width: 46px;
-  padding: 3px 0;
-  text-align: center;
-  background: var(--c);
-  color: var(--f);
-  letter-spacing: 0;
-}
-[data-pro] .vwa .p em {
-  font-size: 14.5px;
-  font-weight: 550;
-}
-[data-pro] .vwa .p em small {
-  color: var(--mut);
-  opacity: 1;
-}
-[data-pro] .vwa .p u {
-  font-weight: 500;
-  font-size: 13.5px;
-  color: var(--mut);
-}
-[data-pro] .vwa .p.free {
-  color: var(--mut) !important;
-  padding-left: 10px;
-}
-[data-pro] .vwa :is(.wr, .fch) {
-  margin: 4px 0 4px 10px;
-}
-
-/* Mois : cases jointives */
-[data-pro] .calm {
-  padding: 0;
-  overflow: hidden;
-}
-[data-pro] .calm .wd {
-  padding: 7px 0;
-  background: var(--soft);
-  font-weight: 600;
-}
-[data-pro] .calm :is(.wd, .wk) {
-  gap: 0;
-}
-[data-pro] .calm .wk {
-  margin: 0;
-  border-top: 1px solid var(--line);
-}
-[data-pro] .cc {
-  border-radius: 0;
-  border-right: 1px solid var(--line);
-  background: var(--card) !important;
-  padding: 4px 3px;
-}
-[data-pro] .cc:nth-child(n + 6) {
-  background: var(--soft) !important;
-}
-[data-pro] .cc .pl {
-  font-size: 10.5px;
-  font-weight: 650;
-}
-[data-pro] .det .i2 {
-  width: 32px;
-  height: 32px;
-}
-
-/* Équipe : en-tête et grille */
-[data-pro] #tabTeam > header {
-  display: flex;
-  gap: 6px;
-  padding: 2px 0 10px;
-}
-[data-pro] #tabTeam h1 {
-  flex: 1 1 60%;
-  order: 2;
-  text-align: center;
-  font-size: 18px;
-}
-[data-pro] #prev {
-  order: 1;
-}
-[data-pro] #next {
-  order: 3;
-}
-[data-pro] #tabTeam header > :is(.seg, .tb) {
-  order: 4;
-  flex: 1 1 auto;
-}
-[data-pro] #tabTeam header > .tb {
-  min-height: 38px;
-  padding: 0 9px;
-  font-size: 14px;
-}
-[data-pro] #tabTeam header .seg button {
-  height: 34px;
-  padding: 0 9px;
-  font-size: 14px;
-  flex: 1 0 auto;
-}
-[data-pro] .pal {
-  gap: 0;
-  padding: 0;
-  margin-bottom: 6px;
-  border: 1px solid #c3ccd6;
-  border-radius: 6px;
-  background: var(--card);
-}
-[data-pro] .pal .chip {
-  height: 36px;
-  border: 0;
-  border-right: 1px solid var(--line);
-  border-radius: 0;
-  font-size: 13px;
-  font-weight: 600;
-}
-[data-pro] .g2 :is(th, td):not(.nm) {
-  padding: 0;
-}
-[data-pro] .g2 thead th {
-  padding: 5px 0;
-  background: var(--soft);
-}
-[data-pro] .g2 .dn {
-  margin: 0;
-  height: 24px;
-  font-size: 15px;
-}
-[data-pro] .g2 .nmw {
-  height: 42px;
-}
-[data-pro] .c2 {
-  height: 42px;
-  padding: 0;
-  gap: 1px;
-  border-radius: 0;
-}
-[data-pro] :is(.c2, .c2.duo) .cp {
-  border-radius: 0;
-}
-[data-pro] .c2.warn {
-  padding: 0;
-  box-shadow: none;
-}
-[data-pro] .c2.warn::after {
-  top: 2px;
-  right: 2px;
-  z-index: 1;
-  width: 13px;
-  height: 13px;
-  line-height: 13px;
-  border-radius: 2px;
-  background: #fff;
-  font-weight: 800;
-}
-[data-pro] .cell.swp .swg {
-  top: 0;
-  left: 0;
-  border-radius: 0 0 3px 0;
-}
-
-/* Saisie d'un jour : une liste de postes */
-[data-pro] #dOpts .opts {
-  gap: 0;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  overflow: hidden;
-}
-[data-pro] #dOpts .opt {
-  min-height: 46px;
-  border: 0;
-  border-radius: 0;
-  box-shadow: 0 0 0 0.5px var(--line);
-  font-size: 14px;
-  line-height: 1.25;
-}
-[data-pro] #dOpts .opt[aria-pressed='true'] {
-  background: color-mix(in srgb, var(--acc) 9%, #fff) !important;
-  box-shadow: inset 0 0 0 1.5px var(--acc);
-}
-[data-pro] #tabSet > section > details {
-  margin: 0;
-  border-radius: 0;
-  border-bottom-width: 0;
-  padding: 10px 14px;
-}
-[data-pro] #tabSet > section > details:last-of-type {
-  border-bottom-width: 1px;
-}
-
-@media (min-width: 1000px) {
-  [data-pro] body {
-    background: var(--bg);
-  }
-  /* Menu latéral */
-  [data-pro] .tabs {
-    inset: 0 auto 0 0;
-    width: 208px;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    padding: 0 10px;
-    border: 0;
-    background: var(--band);
-  }
-  [data-pro] .tabs::before {
-    content: 'Planning de service';
-    padding: 20px 10px 18px;
-    color: #fff;
-    font-size: 16px;
-    font-weight: 650;
-  }
-  [data-pro] .tabs button {
-    flex-direction: row;
-    justify-content: flex-start;
-    gap: 10px;
-    height: 40px;
-    padding: 0 10px;
-    border-radius: 6px;
-    color: rgb(255 255 255/0.78);
-    font-size: 14.5px;
-  }
-  [data-pro] .tabs button:hover {
-    background: rgb(255 255 255/0.07);
-  }
-  [data-pro] .tabs button[aria-pressed='true'] {
-    background: rgb(255 255 255/0.14);
-    color: #fff;
-    box-shadow: none;
-  }
-  [data-pro] .tabs svg {
-    width: 19px;
-    height: 19px;
-  }
-  [data-pro] .tabs .dot {
-    position: static;
-    margin-left: auto;
-    border: 0;
-  }
-  [data-pro] .wrap {
-    max-width: 1720px;
-    margin: 0;
-    padding: 16px 28px 32px 236px;
-  }
-  /* En-têtes sans bandeau : le menu porte déjà la couleur */
-  [data-pro] :is(#sync, .mehead, #tabTeam > header, #tabSet > h1, #tabChat > h1) {
-    background: none;
-    box-shadow: none;
-    clip-path: none;
-    color: var(--ink);
-  }
-  [data-pro] #sync {
-    color: var(--mut);
-  }
-  [data-pro] :is(#tabTeam h1, #tabTeam header h1 small, .who, #mTitle) {
-    color: var(--ink);
-  }
-  [data-pro] :is(#tabTeam header h1 small, .who) {
-    color: var(--mut);
-  }
-  [data-pro] :is(.mehead, #tabTeam header) :is(.ib, .tb) {
-    background: var(--card);
-    color: var(--ink);
-    border-color: #c3ccd6;
-  }
-  [data-pro] #gMulti[aria-pressed='true'] {
-    background: var(--acc) !important;
-    color: #fff !important;
-  }
-  [data-pro] :is(#tabTeam header .seg, .mseg) {
-    background: #e2e7ed;
-  }
-  [data-pro] #tabTeam header .seg button {
-    color: var(--mut);
-  }
-  [data-pro] #tabTeam header .seg button[aria-pressed='true'] {
-    color: var(--ink);
-  }
-  [data-pro] :is(.ib, .tb) {
-    min-height: 36px;
-    height: 36px;
-    font-size: 14px;
-  }
-  [data-pro] .ib {
-    width: 36px;
-    min-width: 36px;
-  }
-
-  /* Équipe */
-  [data-pro] #tabTeam:not([hidden]) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 320px;
-    grid-template-rows: auto auto 1fr;
-    gap: 0 20px;
-    align-items: start;
-  }
-  [data-pro] #tabTeam > header {
-    grid-column: 1/-1;
-    flex-wrap: nowrap;
-    padding: 0;
-    margin-bottom: 12px;
-  }
-  [data-pro] #tabTeam h1 {
-    order: 4;
-    flex: 1 1 auto;
-    text-align: left;
-    margin-left: 10px;
-    font-size: 21px;
-  }
-  [data-pro] #tabTeam h1 small {
-    display: inline;
-    margin-left: 6px;
-    font-size: 15px !important;
-  }
-  [data-pro] #tabTeam header > :is(.seg, .tb) {
-    flex: none;
-    order: 5;
-    padding-inline: 12px;
-  }
-  [data-pro] #tabTeam header > .seg {
-    padding: 2px;
-  }
-  [data-pro] #tabTeam header > #today {
-    order: 2;
-  }
-  [data-pro] .eqs {
-    grid-column: 2;
-    grid-row: 2/4;
-  }
-  [data-pro] .eqs > div,
-  [data-pro] .eqs > section {
-    margin: 0 0 12px !important;
-  }
-  [data-pro] .eqs .wfc {
-    margin: 0;
-    font-size: 13.5px;
-  }
-  [data-pro] .eqs .wfc b {
-    font-size: 14.5px;
-  }
-  [data-pro] .eqs h2 {
-    font-size: 14.5px;
-  }
-  [data-pro] .eqs .alerts {
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    background: var(--card);
-    gap: 0;
-    max-height: 420px;
-    overflow: auto;
-  }
-  [data-pro] .eqs .alerts li {
-    border: 0;
-    border-bottom: 1px solid var(--line);
-    border-radius: 0;
-    font-size: 13.5px;
-    padding: 8px 12px;
-  }
-  [data-pro] .eqc {
-    grid-column: 1;
-    margin-top: 20px;
-  }
-  [data-pro] .s :is(th, td) {
-    padding: 6px 8px;
-    font-size: 14px;
-  }
-  [data-pro] .g2 :is(th, td).nm {
-    width: 232px;
-    min-width: 232px;
-    max-width: 232px;
-    padding-left: 12px;
-  }
-  [data-pro] .g2 .nmw {
-    height: 38px;
-  }
-  [data-pro] .g2 .nt {
-    flex: 1;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-  [data-pro] .g2 .nt .hp {
-    font-size: 12.5px;
-  }
-  [data-pro] .g2 .c2 {
-    height: 38px;
-  }
-  [data-pro] .g2 .c2 .cp {
-    font-size: 12.5px;
-  }
-  [data-pro] .g2 .c2.duo {
-    flex-direction: row;
-  }
-  [data-pro] .g2 .c2.duo .cp {
-    height: 100%;
-    font-size: 11.5px;
-  }
-  [data-pro] .g2.mo .c2 {
-    width: 100%;
-    min-width: 34px;
-  }
-  [data-pro] .g2.mo .c2 .cp,
-  [data-pro] .g2.mo .c2.duo .cp {
-    font-size: 10px;
-  }
-  [data-pro] .g2.mo .c2.duo {
-    flex-direction: column;
-  }
-  [data-pro] .g2 thead th button {
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    height: 28px;
-  }
-  [data-pro] .g2.mo thead th button {
-    flex-direction: column;
-    height: auto;
-  }
-  [data-pro] .g2 .dw {
-    font-size: 13px;
-  }
-
-  /* Mon planning */
-  [data-pro] #tabMe#tabMe > .mehead {
-    flex: 1 1 auto;
-    display: flex;
-    padding: 0;
-    margin: 0 0 4px;
-  }
-  [data-pro] .mehead .mt {
-    order: 3;
-    margin-left: 10px;
-    justify-content: flex-start;
-  }
-  [data-pro] #mTitle {
-    font-size: 21px !important;
-  }
-  [data-pro] #tabMe > .mseg {
-    flex: none;
-  }
-  [data-pro] .mseg button {
-    height: 32px;
-    padding: 0 14px;
-    font-size: 14px;
-  }
-  [data-pro] #tabMe > :is(.fab, .fab2, #mSw) {
-    flex: none;
-    height: 36px;
-    padding: 0 12px;
-  }
-  [data-pro] #agenda {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 320px;
-    gap: 20px;
-    align-items: start;
-  }
-  [data-pro] #agenda > .mem {
-    grid-column: 1;
-    grid-row: 1;
-  }
-  [data-pro] #agenda:not(:has(.todo)) {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  [data-pro] .todo {
-    grid-column: 2;
-    margin: 0;
-  }
-  [data-pro] .vwa .dy {
-    width: 92px;
-  }
-  [data-pro] .vwa .p b {
-    width: 56px;
-  }
-  [data-pro] .vwa .p em small {
-    display: inline;
-    margin-left: 10px;
-    font-size: 13.5px;
-  }
-  [data-pro] .vwa .p u {
-    width: 150px;
-  }
-  [data-pro] .cc {
-    height: 74px;
-    align-items: stretch;
-  }
-  [data-pro] .cc .nb {
-    text-align: left;
-    padding-left: 3px;
-  }
-
-  /* Réglages, Chat */
-  [data-pro] .det .ed {
-    min-height: 36px;
-    width: auto;
-    padding: 0 14px;
-    display: block;
-  }
-  [data-pro] :is(#tabSet, #tabChat) {
-    max-width: 860px;
-  }
-  [data-pro] .chatf {
-    bottom: 0;
-  }
-  /* Fenêtres : panneau à droite, le planning reste visible */
-  [data-pro] dialog:is(.sheet, #dDay) {
-    margin: 0 0 0 auto;
-    width: 440px;
-    height: 100vh;
-    max-height: 100vh;
-    border-radius: 0;
-    border-left: 1px solid var(--line);
-    padding: 20px;
-  }
-  [data-pro] dialog.sheet::before {
-    content: none;
-  }
-  [data-pro] dialog::backdrop {
-    background: rgb(15 28 41/0.18);
-  }
-  [data-pro] #dOpts .opts {
-    grid-template-columns: 1fr;
-  }
-  [data-pro] #dOpts .opt {
-    min-height: 34px;
-    padding-block: 4px;
-  }
-  [data-pro] :is(.mbar, .ctoast) {
-    left: 236px;
-    right: 28px;
-    bottom: 20px;
-    transform: none;
-  }
 }
 </style>
   </head>
@@ -6309,7 +5003,6 @@ table.g2 {
             Imprimer
           </button>
         </header>
-        <div class="eqm">
         <div class="pal" id="pal" role="toolbar" aria-label="Pinceaux"></div>
         <p class="hint" id="hint"></p>
         <div id="stBar"></div>
@@ -6326,8 +5019,6 @@ table.g2 {
           ><span class="note" id="fillMsg"></span>
         </div>
         <p class="ex" id="exLine" hidden>Équipe et planning d'exemple, à remplacer dans Réglages, Équipe.</p>
-        </div>
-        <div class="eqs">
         <div id="pdBox" hidden></div>
         <div id="clzBox" hidden></div>
         <div id="alBox" hidden></div>
@@ -6337,9 +5028,8 @@ table.g2 {
           <h2>Alertes de la période</h2>
           <ul class="alerts" id="alerts"></ul>
         </section>
-        </div>
 
-        <section class="eqc">
+        <section>
           <div
             style="
               display: flex;
@@ -6367,7 +5057,7 @@ table.g2 {
         </section>
       </div>
       <div class="ctoast" id="chatToast" hidden role="status">
-        <span style="font-size: 22px; flex: 0 0 auto"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg></span
+        <span style="font-size: 22px; flex: 0 0 auto">💬</span
         ><span><b>Nouveau message dans le chat</b><span id="chatToastT"></span></span
         ><button type="button" id="chatToastX" aria-label="Fermer">✕</button>
       </div>
@@ -6405,7 +5095,7 @@ table.g2 {
               title="Joindre une photo ou un PDF"
               style="height: 44px; width: 44px; padding: 0; font-size: 20px"
             >
-              <svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="m20 11-8 8a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7L9.8 16.6a1.6 1.6 0 0 1-2.3-2.3L15 6.8"/></svg></button
+              📎</button
             ><textarea
               id="chatT"
               maxlength="1000"
@@ -6461,14 +5151,12 @@ table.g2 {
             <details class="sub">
               <summary>Apparence</summary>
               <div class="skins" id="skins">
-                <button data-s="marine">
-                  <i style="background: linear-gradient(135deg, #17324d 50%, #1f5aa6 50%)"></i>Marine</button
-                ><button data-s="vif">
+                <button data-s="vif">
                   <i style="background: linear-gradient(135deg, #4f46e5, #c026d3 60%, #f97316)"></i
                   >Couleur</button
                 ><button data-s="lagon">
-                  <i style="background: linear-gradient(135deg, #0284c7, #14b8a6 60%, #f59e0b)"></i
-                  >Lagon</button
+                  <i style="background: linear-gradient(135deg, #17375e, #1e4e8c 60%, #f59e0b)"></i
+                  >Bleu foncé</button
                 ><button data-s="soleil">
                   <i style="background: linear-gradient(135deg, #f43f5e, #fb923c 60%, #6366f1)"></i
                   >Soleil</button
@@ -7634,27 +6322,9 @@ if (REMOTE) {
   delete S.me;
 }
 const tint = c =>
-  `--c:${c};--f:${fg(c)};background:color-mix(in srgb,${c} ${fg(c) === '#ffffff' ? 20 : 38}%,var(--card));color:color-mix(in srgb,${c} ${fg(c) === '#ffffff' ? 'var(--tm)' : '30%'},var(--ink))`;
+  `background:color-mix(in srgb,${c} ${fg(c) === '#ffffff' ? 20 : 38}%,var(--card));color:color-mix(in srgb,${c} ${fg(c) === '#ffffff' ? 'var(--tm)' : '30%'},var(--ink))`;
 const okc = c => typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c);
 const SKC = {
-  'marine': {
-    'b1': '#1f5aa6',
-    'sspi': '#14766f',
-    'cs': '#6a4c9c',
-    'divld': '#9c3d6b',
-    'gm': '#b02a3c',
-    'gu': '#bd5a1c',
-    'rs': '#dbe1e8',
-    'tnc': '#5a7730',
-    'ind': '#66727f',
-    'reu': '#2a7a9e',
-    'off': '#e6eaef',
-    'ast': '#c08a24',
-    'ca': '#2f8260',
-    'for': '#7863a8',
-    'rec': '#a9cbbb',
-    'cs2': '#9d8bbf'
-  },
   'pastel': {
     'b1': '#5b84b8',
     'sspi': '#3f9a93',
@@ -7731,8 +6401,8 @@ const SKC = {
 const col = p =>
   okc(U.colors && U.colors[p.id])
     ? U.colors[p.id]
-    : okc(SKC[U.skin || 'marine']?.[p.id])
-      ? SKC[U.skin || 'marine'][p.id]
+    : okc(SKC[U.skin || 'lagon']?.[p.id])
+      ? SKC[U.skin || 'lagon'][p.id]
       : okc(p.color)
         ? p.color
         : '#888888';
@@ -7781,22 +6451,6 @@ function savePrefs() {
  *  - isWE(k) : samedi, dimanche ou férié. needOf(poste, k) : besoin en médecins ce jour-là.
  *  - get(k, d) : contenu brut d'une case ; ids(v) : « b1+gm » → ['b1', 'gm'].
  */
-// Pictogrammes au trait de l'interface (pas d'emoji hors du chat) : pic('attente'), pic('note')…
-const PICS = {
-  attente: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
-  note: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/>',
-  message: '<path d="M4 5h16v11H10l-5 4v-4H4z"/>',
-  batiment: '<path d="M5 20V5h10v15M15 10h4v10M3 20h18M8.5 9h3M8.5 13h3"/>',
-  interdit: '<circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/>',
-  verrou: '<rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
-  lieu: '<path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 0 0-13 0c0 5 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2"/>',
-  alerte: '<path d="M12 4 2.8 20h18.4z"/><path d="M12 10v4.5M12 17.2v.1"/>',
-  cloche: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5h4"/>',
-  piece: '<path d="m20 11-8 8a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7L9.8 16.6a1.6 1.6 0 0 1-2.3-2.3L15 6.8"/>',
-  fichier: '<path d="M6 3h8l4 4v14H6zM14 3v4h4"/>'
-};
-const pic = n => `<svg class="pi" viewBox="0 0 24 24" aria-hidden="true">${PICS[n]}</svg>`;
-
 const $ = id => document.getElementById(id);
 const esc = s =>
   String(s ?? '').replace(
@@ -8154,8 +6808,8 @@ function stHtml(yms, many) {
       if (!t) return '';
       const lab = ymLab(ym);
       return t === 'def'
-        ? `<span class="stp def">Définitif${many ? ' · ' + esc(lab) : ''}</span>`
-        : `<span class="stp prov">Provisoire${many ? ' · ' + esc(lab) : ''}</span>`;
+        ? `<span class="stp def">✅ Définitif${many ? ' · ' + esc(lab) : ''}</span>`
+        : `<span class="stp prov">⏳ Provisoire${many ? ' · ' + esc(lab) : ''}</span>`;
     })
     .join('');
 }
@@ -8253,7 +6907,7 @@ function render() {
           : pd
             ? '<span class="cp">—</span>'
             : '<span class="dot"></span>') +
-        (pd ? `<span class="pdg" aria-hidden="true">${pic('attente')}</span>` : '') +
+        (pd ? '<span class="pdg" aria-hidden="true">⏳</span>' : '') +
         (sp.length ? '<span class="swg" aria-hidden="true">⇄</span>' : '');
       h += `<td class="${isWE(k) ? 'we' : ''} ${k === TK ? 'today' : ''}"><button class="cell c2${ps.length === 2 ? ' duo' : ps.length > 2 ? ' duo trio' : ''}${w.length ? ' warn' : ''}${pd ? ' pend' : ''}${sp.length ? ' swp' : ''}" data-k="${k}" data-d="${esc(doc.id)}" ${pd ? `title="Proposition du secrétariat en attente · actuellement : ${esc(lblv(pd.old_post))}"` : sp.length ? `title="Échange en attente · ${esc(sp.map(swTxt).join(' ; '))}"` : ''} aria-label="${esc(doc.name)}, ${D(k).getDate()} ${MO[D(k).getMonth()]}${all.length ? ', ' + esc(all.map(x => x.label).join(' + ')) : ', libre'}${doc.intern && iwOf(k, doc.id) ? ', ' + esc(iwOf(k, doc.id)) : ''}${pd ? ', proposition en attente : ' + esc(lblv(pd.new_post)) : ''}${sp.length ? ', échange en attente' : ''}">${body}${xs.length ? `<i class="xd" style="background:${esc(col(xs[0]))}"></i>` : ''}${doc.intern && iwOf(k, doc.id) ? `<span class="iw">${esc(iwOf(k, doc.id))}</span>` : ''}</button></td>`;
     }
@@ -8489,7 +7143,7 @@ function cellOpts() {
     btn = p => {
       const taken = S.docs.filter(x => x.id !== d && !x.intern && ids(get(k, x.id)).includes(p.id)).length,
         need = needOf(p, k);
-      return `<button class="opt" data-p="${esc(p.id)}" aria-pressed="${ids(cur_).includes(p.id)}" style="${ids(cur_).includes(p.id) ? `--c:${esc(col(p))};background:${esc(col(p))};color:${fg(col(p))}` : tint(esc(col(p)))}"><span><b>${esc(p.code)}</b>${need ? ` <small>(${taken}/${need})</small>` : ''}<small style="display:block;font-weight:400;font-size:12px;line-height:1.2">${esc(p.label)}</small></span></button>`;
+      return `<button class="opt" data-p="${esc(p.id)}" aria-pressed="${ids(cur_).includes(p.id)}" style="${ids(cur_).includes(p.id) ? `background:${esc(col(p))};color:${fg(col(p))}` : tint(esc(col(p)))}"><span><b>${esc(p.code)}</b>${need ? ` <small>(${taken}/${need})</small>` : ''}<small style="display:block;font-weight:400;font-size:12px;line-height:1.2">${esc(p.label)}</small></span></button>`;
     };
   const mine = S.posts.filter(p => !p.auto && !offDay(p, k)),
     auto = S.posts.filter(p => p.auto && !offDay(p, k)),
@@ -8633,13 +7287,13 @@ function renderClz(k) {
   for (const c of L) {
     const one = c.from === (c.to || c.from);
     if (c.st === 'prop') {
-      h += `<div class="clzp"><b>${pic('attente')} Fermeture proposée · ${esc(rnm(c.r))}</b><small>Personne disponible${c.by ? ' · proposée par ' + esc(c.by) : ''} · en attente de validation par le chef de service</small>${isChief ? `<div class="acts"><button class="tb pri" data-clzok="${esc(c.r)}">✓ Valider la fermeture</button><button class="tb" data-clzno="${esc(c.r)}">Refuser</button></div>` : canAdmin && one ? `<div class="acts"><button class="tb" data-clzx="${esc(c.r)}">Retirer la proposition</button></div>` : ''}</div>`;
+      h += `<div class="clzp"><b>⏳ Fermeture proposée · ${esc(rnm(c.r))}</b><small>Personne disponible${c.by ? ' · proposée par ' + esc(c.by) : ''} · en attente de validation par le chef de service</small>${isChief ? `<div class="acts"><button class="tb pri" data-clzok="${esc(c.r)}">✓ Valider la fermeture</button><button class="tb" data-clzno="${esc(c.r)}">Refuser</button></div>` : canAdmin && one ? `<div class="acts"><button class="tb" data-clzx="${esc(c.r)}">Retirer la proposition</button></div>` : ''}</div>`;
       continue;
     }
     const canX = one && (canAdmin || (isSec && c.kind !== 'staff'));
     h +=
-      `<p class="note clzn"><b>${pic('verrou')} ${c.r === 'bloc' ? '' : esc(rnm(c.r)) + ' · '}${esc(c.why || 'Fermé')}</b>${one ? '' : ' (du ' + esc(fDay(c.from)) + ' au ' + esc(fDay(c.to)) + ', réglable dans Réglages › Bloc)'}${c.ok_by ? ' · validée par ' + esc(c.ok_by) : ''}</p>` +
-      (c.note ? `<p class="clznote">${pic('lieu')} ${esc(c.note)}</p>` : '') +
+      `<p class="note clzn"><b>🔒 ${c.r === 'bloc' ? '' : esc(rnm(c.r)) + ' · '}${esc(c.why || 'Fermé')}</b>${one ? '' : ' (du ' + esc(fDay(c.from)) + ' au ' + esc(fDay(c.to)) + ', réglable dans Réglages › Bloc)'}${c.ok_by ? ' · validée par ' + esc(c.ok_by) : ''}</p>` +
+      (c.note ? `<p class="clznote">📍 ${esc(c.note)}</p>` : '') +
       (adm && one && c.r === 'bloc'
         ? `<div class="clzed"><input class="in" id="clzNote" maxlength="140" autocomplete="off" placeholder="${c.kind === 'inst' ? 'Note : où le bloc est déporté (lieu, salle…)' : 'Note (facultatif)'}" value="${esc(c.note || '')}"><button class="tb" data-clzn="${k}">${c.note ? 'Modifier' : 'Ajouter'} la note</button></div>`
         : '') +
@@ -8652,11 +7306,11 @@ function renderClz(k) {
       rs = (S.rooms || []).filter(r => r.on && !used.has(r.id)),
       opt = (used.has('bloc') ? [] : [{ id: 'bloc', name: 'Tout le bloc' }]).concat(rs);
     if (opt.length)
-      h += `<p class="note" style="margin-bottom:4px"><b>Fermer ce jour</b> : plus de poste à pourvoir ni tiré pour ce qui est fermé.${canAdmin ? ' Une fermeture faute de personnel est proposée au chef de service, qui la valide.' : ''}</p>${opt.length > 1 ? `<div class="clzed"><select class="in" id="clzR" aria-label="Bloc ou salle à fermer">${opt.map(r => `<option value="${esc(r.id)}">${esc(r.name)}</option>`).join('')}</select></div>` : `<input type="hidden" id="clzR" value="${esc(opt[0].id)}">`}<div class="acts" style="margin:0 0 8px"><button class="tb" data-clz="inst">${pic('batiment')} Fermeture institutionnelle</button>${canAdmin ? `<button class="tb" data-clz="staff">${pic('interdit')} Proposer (faute de personnel)</button>` : ''}</div>`;
+      h += `<p class="note" style="margin-bottom:4px"><b>Fermer ce jour</b> : plus de poste à pourvoir ni tiré pour ce qui est fermé.${canAdmin ? ' Une fermeture faute de personnel est proposée au chef de service, qui la valide.' : ''}</p>${opt.length > 1 ? `<div class="clzed"><select class="in" id="clzR" aria-label="Bloc ou salle à fermer">${opt.map(r => `<option value="${esc(r.id)}">${esc(r.name)}</option>`).join('')}</select></div>` : `<input type="hidden" id="clzR" value="${esc(opt[0].id)}">`}<div class="acts" style="margin:0 0 8px"><button class="tb" data-clz="inst">🏛 Fermeture institutionnelle</button>${canAdmin ? '<button class="tb" data-clz="staff">🚫 Proposer (faute de personnel)</button>' : ''}</div>`;
   }
   if (alOK() && ALS)
     for (const a of ALS.filter(a => a.day === k && a.status === 'open'))
-      h += `<p class="alday">${pic('alerte')} <b>Alerte du chef de service :</b> ${esc(a.msg)}</p>`;
+      h += `<p class="alday">⚠️ <b>Alerte du chef de service :</b> ${esc(a.msg)}</p>`;
   $('dClz').innerHTML = h;
 }
 const srvErr = (err, fn) =>
@@ -8800,7 +7454,7 @@ function renderPdBox() {
     .map(r => ({
       k: r.day,
       t: 'sec',
-      h: `<div class="m">${pic('note')} <span class="dtag">${esc(fDay(r.day))}</span> ${esc(DOC(r.doc_id)?.name || '?')} : ${esc(lblv(r.old_post))} → <b>${esc(lblv(r.new_post))}</b></div><small>Proposé par ${esc(r.by_name || 'le secrétariat')} · en attente de réponse du médecin</small>`
+      h: `<div class="m">📝 <span class="dtag">${esc(fDay(r.day))}</span> ${esc(DOC(r.doc_id)?.name || '?')} : ${esc(lblv(r.old_post))} → <b>${esc(lblv(r.new_post))}</b></div><small>Proposé par ${esc(r.by_name || 'le secrétariat')} · en attente de réponse du médecin</small>`
     }));
   const ss = swList()
     .filter(x => x.status === 'proposed' && (x.day_a >= TK || (x.day_b || '') >= TK))
@@ -8816,7 +7470,7 @@ function renderPdBox() {
     return;
   }
   el.hidden = false;
-  el.innerHTML = `<div class="wfc alb pdb"><b>Changements en attente · ${L.length}</b><p class="note" style="margin:4px 0 0">Pas encore appliqués au planning. Dans la grille : <span class="lg pd">${pic('attente')} secrétariat</span> <span class="lg sw">⇄ échange</span></p><ul>${L.map(o => `<li class="${o.t}">${o.h}<div class="acts"><button class="tb" data-pdd="${o.k}">Voir le jour</button></div></li>`).join('')}</ul></div>`;
+  el.innerHTML = `<div class="wfc alb pdb"><b>Changements en attente · ${L.length}</b><p class="note" style="margin:4px 0 0">Pas encore appliqués au planning. Dans la grille : <span class="lg pd">⏳ secrétariat</span> <span class="lg sw">⇄ échange</span></p><ul>${L.map(o => `<li class="${o.t}">${o.h}<div class="acts"><button class="tb" data-pdd="${o.k}">Voir le jour</button></div></li>`).join('')}</ul></div>`;
 }
 $('pdBox').addEventListener('click', e => {
   const b = e.target.closest('[data-pdd]');
@@ -8837,7 +7491,7 @@ function renderClzBox() {
     return;
   }
   el.hidden = false;
-  el.innerHTML = `<div class="wfc alb clzb" id="fermetures"><b>Fermetures à valider · ${L.length}</b><p class="note" style="margin:4px 0 0">${isChief ? 'Proposées par le référent faute de personnel. Ouvrez le jour pour valider ou refuser.' : 'En attente de validation par le chef de service.'}</p><ul>${L.map(c => `<li><div class="m">${pic('attente')} <span class="dtag">${esc(fDay(c.from))}</span> ${esc(rnm(c.r))} : personne disponible</div><small>${c.by ? 'Proposée par ' + esc(c.by) : 'Proposée'}</small><div class="acts"><button class="tb${isChief ? ' pri' : ''}" data-clzd="${c.from}">${isChief ? 'Valider ou refuser' : 'Voir le jour'}</button></div></li>`).join('')}</ul></div>`;
+  el.innerHTML = `<div class="wfc alb clzb" id="fermetures"><b>Fermetures à valider · ${L.length}</b><p class="note" style="margin:4px 0 0">${isChief ? 'Proposées par le référent faute de personnel. Ouvrez le jour pour valider ou refuser.' : 'En attente de validation par le chef de service.'}</p><ul>${L.map(c => `<li><div class="m">⏳ <span class="dtag">${esc(fDay(c.from))}</span> ${esc(rnm(c.r))} : personne disponible</div><small>${c.by ? 'Proposée par ' + esc(c.by) : 'Proposée'}</small><div class="acts"><button class="tb${isChief ? ' pri' : ''}" data-clzd="${c.from}">${isChief ? 'Valider ou refuser' : 'Voir le jour'}</button></div></li>`).join('')}</ul></div>`;
 }
 $('clzBox').addEventListener('click', e => {
   const b = e.target.closest('[data-clzd]');
@@ -8876,7 +7530,7 @@ function renderAl() {
   const open = ALS.filter(a => a.status === 'open'),
     old = ALS.filter(a => a.status !== 'open').slice(0, 10);
   const li =
-    a => `<li class="${a.status === 'open' ? '' : 'done'}"><div class="m">${a.status === 'open' ? pic('alerte') + ' ' : '✓ '}${a.day ? '<span class="dtag">' + esc(fDay(a.day)) + '</span> ' : ''}${esc(a.msg)}</div><small>${esc(a.by_name || 'Chef de service')} · ${esc(new Date(a.created_at).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))}${a.status === 'done' ? ' · traitée' + (a.done_name ? ' par ' + esc(a.done_name) : '') + (a.done_at ? ' le ' + esc(new Date(a.done_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })) : '') : ' · en attente'}</small>
+    a => `<li class="${a.status === 'open' ? '' : 'done'}"><div class="m">${a.status === 'open' ? '⚠️ ' : '✓ '}${a.day ? '<span class="dtag">' + esc(fDay(a.day)) + '</span> ' : ''}${esc(a.msg)}</div><small>${esc(a.by_name || 'Chef de service')} · ${esc(new Date(a.created_at).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))}${a.status === 'done' ? ' · traitée' + (a.done_name ? ' par ' + esc(a.done_name) : '') + (a.done_at ? ' le ' + esc(new Date(a.done_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })) : '') : ' · en attente'}</small>
     <div class="acts">${canAdmin ? `<button class="tb" data-ald="${a.id}" data-v="${a.status === 'open' ? 1 : 0}">${a.status === 'open' ? 'Marquer traitée' : 'Rouvrir'}</button>` : ''}${canAdmin || (a.status === 'open' && a.created_by === prof?.id) ? `<button class="tb" data-alx="${a.id}">Supprimer</button>` : ''}</div></li>`;
   el.innerHTML = `<div class="wfc alb" id="alertes"><b>${isChief ? 'Alertes au référent' : 'Alertes du chef de service'}${open.length ? ' · ' + open.length + ' en attente' : ''}</b>
   ${isChief ? `<textarea id="alMsg" maxlength="300" placeholder="Ex. TTA dépassé pour un collègue, intérimaires non placés, salle sans anesthésiste…"></textarea><div class="row2"><label class="note" for="alDay" style="margin:0">Jour concerné (facultatif)</label><input class="in" type="date" id="alDay"><button class="tb" id="alGo" style="background:var(--blue);color:#fff;border-color:transparent;font-weight:700">Envoyer au référent</button></div>` : ''}
@@ -10153,7 +8807,7 @@ const tOf = (p, k, d) =>
       : p.t || '';
 const grad = c => {
   const lt = fg(c) !== '#ffffff';
-  return `--c:${c};--f:${lt ? '#122630' : '#ffffff'};background:linear-gradient(135deg,${c},color-mix(in srgb,${c} 78%,${lt ? '#ffffff' : '#000000'}));color:${lt ? '#122630' : '#ffffff'}`;
+  return `background:linear-gradient(135deg,${c},color-mix(in srgb,${c} 78%,${lt ? '#ffffff' : '#000000'}));color:${lt ? '#122630' : '#ffffff'}`;
 };
 const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
 const MOS = [
@@ -10233,7 +8887,7 @@ function calB(days) {
     ? `<div class="calb">${v.map(n => `<span class="vch">${esc(n)}${S.zone && S.zone !== '-' ? ' · zone ' + esc(S.zone) : ''}</span>`).join('')}${f.map(k => `<span class="fch">Férié · ${esc(ferName(k))} (${DW[D(k).getDay()]}. ${D(k).getDate()})</span>`).join('')}</div>`
     : '';
 }
-const tn = c => `--c:${esc(c)};--f:${fg(c)};background:${esc(c)};color:${fg(c)}`;
+const tn = c => `--c:${esc(c)};background:${esc(c)};color:${fg(c)}`;
 const pT = v => {
   const m = String(v || '').match(/(\d{1,2})[:h](\d{2})?\s*[–-]\s*(\d{1,2})[:h]?(\d{2})?/);
   if (!m) return null;
@@ -10503,22 +9157,6 @@ function monthView(d) {
   const det = `<div class="det"><div class="dh">${dd.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}${meSel === TK ? " · aujourd'hui" : ''}${isFer(meSel) ? ` <span class="fch">${esc(ferName(meSel))}</span>` : ''}${vacOf(meSel) ? ` <span class="vch">${esc(vacShort(vacOf(meSel)))}</span>` : ''}</div>${ps.length ? ps.map(p => `<div class="r"><span class="i2" style="${grad(col(p))}">${icoOf(p)}</span><span><b>${esc(lbl(p, meSel, d))}</b><small>${esc([tOf(p, meSel, d), ...roomsOf(p, meSel)].filter(Boolean).join(' · ')) || '&nbsp;'}</small></span><span>${hrs(p, meSel) ? hrs(p, meSel) + ' h' : ''}</span></div>`).join('') : '<div class="r"><span class="i2" style="background:var(--soft);color:var(--mut)">' + icoOf(null) + '</span><span><b>Libre</b></span><span></span></div>'}${warnsFor(meSel, d).length ? `<p class="note" style="color:var(--red);margin:6px 0 0">${esc(warnsFor(meSel, d).join(' ; '))}</p>` : ''}${canEdit ? `<button class="ed" data-k="${meSel}">Modifier ce jour</button>` : ''}</div>`;
   return calB(mdays) + `<div class="calm">${g}</div>` + det + tiles;
 }
-// Habillage professionnel : les bannières sont regroupées dans une liste « À traiter »,
-// repliée sur téléphone (le planning d'abord), ouverte à côté du planning sur ordinateur.
-let todoOpen = null;
-function todoBox(html) {
-  const n = html.split('<div class="dlb').length - 1;
-  if (!n || (U.skin || 'marine') !== 'marine') return html;
-  const open = todoOpen === null ? matchMedia('(min-width: 1000px)').matches : todoOpen;
-  return `<details class="todo"${open ? ' open' : ''}><summary><span><b>${n}</b> ${n > 1 ? 'points' : 'point'} à traiter</span></summary>${html}</details>`;
-}
-$('agenda').addEventListener(
-  'toggle',
-  e => {
-    if (e.target.matches('.todo')) todoOpen = e.target.open;
-  },
-  true
-);
 function renderMe() {
   const me = DOC(U.me),
     mv = U.mv === 'm' ? 'm' : 'w';
@@ -10533,6 +9171,7 @@ function renderMe() {
     const yms =
       mv === 'm' ? [meM] : [...new Set(Array.from({ length: 7 }, (_, i) => addD(meW, i).slice(0, 7)))];
     $('mSt').innerHTML = stHtml(yms, yms.length > 1)
+      .replace(/✅ |⏳ /g, '')
       .replace(/ 20\d\d</g, '<');
   }
   if (mv === 'm') {
@@ -10574,8 +9213,10 @@ function renderMe() {
   $('mPer').hidden = !mayEdit(me.id);
   $('mWho').disabled = REMOTE && !canAdmin && !isSec;
   $('agenda').innerHTML =
-    todoBox(chgBanner() + finBanner() + (me.id === U.me ? meetBanner() + dlBanner() : '')) +
-    `<div class="mem">${mv === 'm' ? monthView(me.id) : weekView(me.id)}</div>`;
+    chgBanner() +
+    finBanner() +
+    (me.id === U.me ? meetBanner() + dlBanner() : '') +
+    (mv === 'm' ? monthView(me.id) : weekView(me.id));
   mselPaint();
   let mons;
   if (mv === 'm') {
@@ -10596,13 +9237,11 @@ function renderMe() {
     .join('');
 }
 function applySkin() {
-  const k = U.skin || 'marine';
+  const k = U.skin || 'lagon';
   document.documentElement.dataset.skin = k;
-  // habillages « professionnels » : mise en forme commune dans 10-professionnel.css
-  document.documentElement.toggleAttribute('data-pro', k === 'marine');
   for (const b of $('skins').children) b.setAttribute('aria-pressed', b.dataset.s === k);
   const m = document.querySelector('meta[name=theme-color]');
-  const TC = { vif: '#4338ca', lagon: '#0284c7', soleil: '#f43f5e', jade: '#065f46', marine: '#17324d' };
+  const TC = { vif: '#4338ca', lagon: '#17375e', soleil: '#f43f5e', jade: '#065f46' };
   if (m && TC[k]) m.content = TC[k];
   if (typeof render === 'function' && S) {
     try {
@@ -11093,7 +9732,7 @@ function finBanner() {
     .sort()
     .map(
       ([y, at]) =>
-        `<div class="dlb fin"><div><b>Planning définitif de ${esc(ymLab(y))} disponible</b><small>Publié le ${esc(D(at.slice(0, 10)).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }))} par l'administrateur.</small></div><div class="acts"><button class="tb pri" data-fingo="${esc(y)}">Voir</button><button class="tb" data-finok="${esc(y)}">OK</button></div></div>`
+        `<div class="dlb fin"><div><b>✅ Planning définitif de ${esc(ymLab(y))} disponible</b><small>Publié le ${esc(D(at.slice(0, 10)).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }))} par l'administrateur.</small></div><div class="acts"><button class="tb pri" data-fingo="${esc(y)}">Voir</button><button class="tb" data-finok="${esc(y)}">OK</button></div></div>`
     )
     .join('');
 }
@@ -12262,7 +10901,7 @@ function chgBanner() {
   const L = chgTodo();
   return L.map(
     r =>
-      `<div class="dlb chg"><div><b>${pic('note')} Modification proposée pour ${whoTag(r.doc_id)}</b><small>${esc(r.by_name || 'Le secrétariat')} propose le ${esc(fDay(r.day))} : ${esc(lblv(r.old_post))} → <b>${esc(lblv(r.new_post))}</b>${r.note ? ' · ' + esc(noteTxt(r.note)) : ''}</small></div><div class="acts"><button class="tb" data-chm="${r.id}">${pic('message')} Discuter${(r.msgs || []).length ? ' (' + r.msgs.length + ')' : ''}</button><button class="tb pri" data-chok="${r.id}">Accepter</button><button class="tb" data-chko="${r.id}">Refuser</button></div>${cmLast(r)}</div>`
+      `<div class="dlb chg"><div><b>📝 Modification proposée pour ${whoTag(r.doc_id)}</b><small>${esc(r.by_name || 'Le secrétariat')} propose le ${esc(fDay(r.day))} : ${esc(lblv(r.old_post))} → <b>${esc(lblv(r.new_post))}</b>${r.note ? ' · ' + esc(noteTxt(r.note)) : ''}</small></div><div class="acts"><button class="tb" data-chm="${r.id}">💬 Discuter${(r.msgs || []).length ? ' (' + r.msgs.length + ')' : ''}</button><button class="tb pri" data-chok="${r.id}">Accepter</button><button class="tb" data-chko="${r.id}">Refuser</button></div>${cmLast(r)}</div>`
   ).join('');
 }
 async function chgRespond(id, ok) {
@@ -12437,7 +11076,7 @@ function whoTag(d) {
 function cmLast(r) {
   const m = (r.msgs || []).slice(-1)[0];
   return m
-    ? `<small style="display:block;width:100%;margin-top:4px">${pic('message')} <b>${esc(m.name || '')}</b> : ${esc(m.t)}</small>`
+    ? `<small style="display:block;width:100%;margin-top:4px">💬 <b>${esc(m.name || '')}</b> : ${esc(m.t)}</small>`
     : '';
 }
 function cmPaint() {
@@ -12511,9 +11150,9 @@ function chgSecList() {
   const L = CHG.filter(r => r.created_by === prof?.id).slice(0, 8);
   if (!L.length) return '';
   const st = {
-    proposed: 'en attente',
-    accepted: 'acceptée',
-    refused: 'refusée',
+    proposed: '⏳ en attente',
+    accepted: '✅ acceptée',
+    refused: '❌ refusée',
     cancelled: 'annulée',
     stale: 'périmée (planning modifié entre-temps)'
   };
@@ -12546,7 +11185,7 @@ function chgLive() {
         Date.now() - Date.parse(lm.at) < 6e4 &&
         (r.doc_id === U.me || r.created_by === prof?.id || canAdmin || isSec)
       )
-        sync((lm.name || '') + ' : ' + lm.t);
+        sync('💬 ' + (lm.name || '') + ' : ' + lm.t);
       if (
         r &&
         pl.eventType === 'INSERT' &&
@@ -12555,7 +11194,7 @@ function chgLive() {
         (r.doc_id === U.me || canAdmin) &&
         !isSec
       )
-        sync('Modification proposée par le secrétariat : voir Mon planning');
+        sync('📝 Modification proposée par le secrétariat : voir Mon planning');
     })
     .subscribe();
 }
@@ -12585,7 +11224,7 @@ function attFill() {
       .then(u => {
         el.innerHTML = img
           ? `<a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="${esc(n)}"></a>`
-          : `<a href="${u}" target="_blank" rel="noopener" download="${esc(n)}">${pic('fichier')} ${esc(n)}</a>`;
+          : `<a href="${u}" target="_blank" rel="noopener" download="${esc(n)}">📄 ${esc(n)}</a>`;
       })
       .catch(() => {
         el.textContent = '📎 ' + n + ' (indisponible)';
@@ -12619,7 +11258,7 @@ $('chatPick').onchange = async e => {
   }
   chatAtt = f;
   $('chatFile').innerHTML =
-    `${pic('piece')} <b>${esc(f.name)}</b> (${Math.max(1, Math.round(f.size / 1024))} Ko)<button type="button" class="tb" id="chatFileX" style="height:30px">Retirer</button>`;
+    `📎 <b>${esc(f.name)}</b> (${Math.max(1, Math.round(f.size / 1024))} Ko)<button type="button" class="tb" id="chatFileX" style="height:30px">Retirer</button>`;
   $('chatFile').hidden = false;
   $('chatFileX').onclick = () => {
     chatAtt = null;
@@ -13480,7 +12119,7 @@ function reuHint(k, d) {
     eve && 'la veille à ' + hLab(S.reu.h),
     mn && (t ? mnLab(mn) + ' avant' : 'le matin même à ' + hLab(S.reu.hm))
   ].filter(Boolean);
-  return `<p class="note" style="margin:6px 0 0">${pic('cloche')} ${
+  return `<p class="note" style="margin:6px 0 0">🔔 ${
     L.length ? 'Rappel ' + L.join(', puis ') + '.' : 'Aucun rappel (voir Réglages).'
   }${mn && !t ? ' Indiquez l’heure de début pour être prévenu juste avant.' : ''}</p>`;
 }
@@ -13544,7 +12183,7 @@ for (const [id, k] of [
  *  avec VERSION dans src/sw.js), enregistrement du service worker (hors ligne et notifications).
  */
 boot();
-const APPV = '2027.64 (22 déc.)';
+const APPV = '2027.65 (25 déc.)';
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   try {
     const had = !!navigator.serviceWorker.controller;

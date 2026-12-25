@@ -33,13 +33,13 @@ function renderClz(k) {
   for (const c of L) {
     const one = c.from === (c.to || c.from);
     if (c.st === 'prop') {
-      h += `<div class="clzp"><b>${pic('attente')} Fermeture proposée · ${esc(rnm(c.r))}</b><small>Personne disponible${c.by ? ' · proposée par ' + esc(c.by) : ''} · en attente de validation par le chef de service</small>${isChief ? `<div class="acts"><button class="tb pri" data-clzok="${esc(c.r)}">✓ Valider la fermeture</button><button class="tb" data-clzno="${esc(c.r)}">Refuser</button></div>` : canAdmin && one ? `<div class="acts"><button class="tb" data-clzx="${esc(c.r)}">Retirer la proposition</button></div>` : ''}</div>`;
+      h += `<div class="clzp"><b>⏳ Fermeture proposée · ${esc(rnm(c.r))}</b><small>Personne disponible${c.by ? ' · proposée par ' + esc(c.by) : ''} · en attente de validation par le chef de service</small>${isChief ? `<div class="acts"><button class="tb pri" data-clzok="${esc(c.r)}">✓ Valider la fermeture</button><button class="tb" data-clzno="${esc(c.r)}">Refuser</button></div>` : canAdmin && one ? `<div class="acts"><button class="tb" data-clzx="${esc(c.r)}">Retirer la proposition</button></div>` : ''}</div>`;
       continue;
     }
     const canX = one && (canAdmin || (isSec && c.kind !== 'staff'));
     h +=
-      `<p class="note clzn"><b>${pic('verrou')} ${c.r === 'bloc' ? '' : esc(rnm(c.r)) + ' · '}${esc(c.why || 'Fermé')}</b>${one ? '' : ' (du ' + esc(fDay(c.from)) + ' au ' + esc(fDay(c.to)) + ', réglable dans Réglages › Bloc)'}${c.ok_by ? ' · validée par ' + esc(c.ok_by) : ''}</p>` +
-      (c.note ? `<p class="clznote">${pic('lieu')} ${esc(c.note)}</p>` : '') +
+      `<p class="note clzn"><b>🔒 ${c.r === 'bloc' ? '' : esc(rnm(c.r)) + ' · '}${esc(c.why || 'Fermé')}</b>${one ? '' : ' (du ' + esc(fDay(c.from)) + ' au ' + esc(fDay(c.to)) + ', réglable dans Réglages › Bloc)'}${c.ok_by ? ' · validée par ' + esc(c.ok_by) : ''}</p>` +
+      (c.note ? `<p class="clznote">📍 ${esc(c.note)}</p>` : '') +
       (adm && one && c.r === 'bloc'
         ? `<div class="clzed"><input class="in" id="clzNote" maxlength="140" autocomplete="off" placeholder="${c.kind === 'inst' ? 'Note : où le bloc est déporté (lieu, salle…)' : 'Note (facultatif)'}" value="${esc(c.note || '')}"><button class="tb" data-clzn="${k}">${c.note ? 'Modifier' : 'Ajouter'} la note</button></div>`
         : '') +
@@ -52,11 +52,11 @@ function renderClz(k) {
       rs = (S.rooms || []).filter(r => r.on && !used.has(r.id)),
       opt = (used.has('bloc') ? [] : [{ id: 'bloc', name: 'Tout le bloc' }]).concat(rs);
     if (opt.length)
-      h += `<p class="note" style="margin-bottom:4px"><b>Fermer ce jour</b> : plus de poste à pourvoir ni tiré pour ce qui est fermé.${canAdmin ? ' Une fermeture faute de personnel est proposée au chef de service, qui la valide.' : ''}</p>${opt.length > 1 ? `<div class="clzed"><select class="in" id="clzR" aria-label="Bloc ou salle à fermer">${opt.map(r => `<option value="${esc(r.id)}">${esc(r.name)}</option>`).join('')}</select></div>` : `<input type="hidden" id="clzR" value="${esc(opt[0].id)}">`}<div class="acts" style="margin:0 0 8px"><button class="tb" data-clz="inst">${pic('batiment')} Fermeture institutionnelle</button>${canAdmin ? `<button class="tb" data-clz="staff">${pic('interdit')} Proposer (faute de personnel)</button>` : ''}</div>`;
+      h += `<p class="note" style="margin-bottom:4px"><b>Fermer ce jour</b> : plus de poste à pourvoir ni tiré pour ce qui est fermé.${canAdmin ? ' Une fermeture faute de personnel est proposée au chef de service, qui la valide.' : ''}</p>${opt.length > 1 ? `<div class="clzed"><select class="in" id="clzR" aria-label="Bloc ou salle à fermer">${opt.map(r => `<option value="${esc(r.id)}">${esc(r.name)}</option>`).join('')}</select></div>` : `<input type="hidden" id="clzR" value="${esc(opt[0].id)}">`}<div class="acts" style="margin:0 0 8px"><button class="tb" data-clz="inst">🏛 Fermeture institutionnelle</button>${canAdmin ? '<button class="tb" data-clz="staff">🚫 Proposer (faute de personnel)</button>' : ''}</div>`;
   }
   if (alOK() && ALS)
     for (const a of ALS.filter(a => a.day === k && a.status === 'open'))
-      h += `<p class="alday">${pic('alerte')} <b>Alerte du chef de service :</b> ${esc(a.msg)}</p>`;
+      h += `<p class="alday">⚠️ <b>Alerte du chef de service :</b> ${esc(a.msg)}</p>`;
   $('dClz').innerHTML = h;
 }
 const srvErr = (err, fn) =>
@@ -200,7 +200,7 @@ function renderPdBox() {
     .map(r => ({
       k: r.day,
       t: 'sec',
-      h: `<div class="m">${pic('note')} <span class="dtag">${esc(fDay(r.day))}</span> ${esc(DOC(r.doc_id)?.name || '?')} : ${esc(lblv(r.old_post))} → <b>${esc(lblv(r.new_post))}</b></div><small>Proposé par ${esc(r.by_name || 'le secrétariat')} · en attente de réponse du médecin</small>`
+      h: `<div class="m">📝 <span class="dtag">${esc(fDay(r.day))}</span> ${esc(DOC(r.doc_id)?.name || '?')} : ${esc(lblv(r.old_post))} → <b>${esc(lblv(r.new_post))}</b></div><small>Proposé par ${esc(r.by_name || 'le secrétariat')} · en attente de réponse du médecin</small>`
     }));
   const ss = swList()
     .filter(x => x.status === 'proposed' && (x.day_a >= TK || (x.day_b || '') >= TK))
@@ -216,7 +216,7 @@ function renderPdBox() {
     return;
   }
   el.hidden = false;
-  el.innerHTML = `<div class="wfc alb pdb"><b>Changements en attente · ${L.length}</b><p class="note" style="margin:4px 0 0">Pas encore appliqués au planning. Dans la grille : <span class="lg pd">${pic('attente')} secrétariat</span> <span class="lg sw">⇄ échange</span></p><ul>${L.map(o => `<li class="${o.t}">${o.h}<div class="acts"><button class="tb" data-pdd="${o.k}">Voir le jour</button></div></li>`).join('')}</ul></div>`;
+  el.innerHTML = `<div class="wfc alb pdb"><b>Changements en attente · ${L.length}</b><p class="note" style="margin:4px 0 0">Pas encore appliqués au planning. Dans la grille : <span class="lg pd">⏳ secrétariat</span> <span class="lg sw">⇄ échange</span></p><ul>${L.map(o => `<li class="${o.t}">${o.h}<div class="acts"><button class="tb" data-pdd="${o.k}">Voir le jour</button></div></li>`).join('')}</ul></div>`;
 }
 $('pdBox').addEventListener('click', e => {
   const b = e.target.closest('[data-pdd]');
@@ -237,7 +237,7 @@ function renderClzBox() {
     return;
   }
   el.hidden = false;
-  el.innerHTML = `<div class="wfc alb clzb" id="fermetures"><b>Fermetures à valider · ${L.length}</b><p class="note" style="margin:4px 0 0">${isChief ? 'Proposées par le référent faute de personnel. Ouvrez le jour pour valider ou refuser.' : 'En attente de validation par le chef de service.'}</p><ul>${L.map(c => `<li><div class="m">${pic('attente')} <span class="dtag">${esc(fDay(c.from))}</span> ${esc(rnm(c.r))} : personne disponible</div><small>${c.by ? 'Proposée par ' + esc(c.by) : 'Proposée'}</small><div class="acts"><button class="tb${isChief ? ' pri' : ''}" data-clzd="${c.from}">${isChief ? 'Valider ou refuser' : 'Voir le jour'}</button></div></li>`).join('')}</ul></div>`;
+  el.innerHTML = `<div class="wfc alb clzb" id="fermetures"><b>Fermetures à valider · ${L.length}</b><p class="note" style="margin:4px 0 0">${isChief ? 'Proposées par le référent faute de personnel. Ouvrez le jour pour valider ou refuser.' : 'En attente de validation par le chef de service.'}</p><ul>${L.map(c => `<li><div class="m">⏳ <span class="dtag">${esc(fDay(c.from))}</span> ${esc(rnm(c.r))} : personne disponible</div><small>${c.by ? 'Proposée par ' + esc(c.by) : 'Proposée'}</small><div class="acts"><button class="tb${isChief ? ' pri' : ''}" data-clzd="${c.from}">${isChief ? 'Valider ou refuser' : 'Voir le jour'}</button></div></li>`).join('')}</ul></div>`;
 }
 $('clzBox').addEventListener('click', e => {
   const b = e.target.closest('[data-clzd]');
@@ -276,7 +276,7 @@ function renderAl() {
   const open = ALS.filter(a => a.status === 'open'),
     old = ALS.filter(a => a.status !== 'open').slice(0, 10);
   const li =
-    a => `<li class="${a.status === 'open' ? '' : 'done'}"><div class="m">${a.status === 'open' ? pic('alerte') + ' ' : '✓ '}${a.day ? '<span class="dtag">' + esc(fDay(a.day)) + '</span> ' : ''}${esc(a.msg)}</div><small>${esc(a.by_name || 'Chef de service')} · ${esc(new Date(a.created_at).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))}${a.status === 'done' ? ' · traitée' + (a.done_name ? ' par ' + esc(a.done_name) : '') + (a.done_at ? ' le ' + esc(new Date(a.done_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })) : '') : ' · en attente'}</small>
+    a => `<li class="${a.status === 'open' ? '' : 'done'}"><div class="m">${a.status === 'open' ? '⚠️ ' : '✓ '}${a.day ? '<span class="dtag">' + esc(fDay(a.day)) + '</span> ' : ''}${esc(a.msg)}</div><small>${esc(a.by_name || 'Chef de service')} · ${esc(new Date(a.created_at).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))}${a.status === 'done' ? ' · traitée' + (a.done_name ? ' par ' + esc(a.done_name) : '') + (a.done_at ? ' le ' + esc(new Date(a.done_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })) : '') : ' · en attente'}</small>
     <div class="acts">${canAdmin ? `<button class="tb" data-ald="${a.id}" data-v="${a.status === 'open' ? 1 : 0}">${a.status === 'open' ? 'Marquer traitée' : 'Rouvrir'}</button>` : ''}${canAdmin || (a.status === 'open' && a.created_by === prof?.id) ? `<button class="tb" data-alx="${a.id}">Supprimer</button>` : ''}</div></li>`;
   el.innerHTML = `<div class="wfc alb" id="alertes"><b>${isChief ? 'Alertes au référent' : 'Alertes du chef de service'}${open.length ? ' · ' + open.length + ' en attente' : ''}</b>
   ${isChief ? `<textarea id="alMsg" maxlength="300" placeholder="Ex. TTA dépassé pour un collègue, intérimaires non placés, salle sans anesthésiste…"></textarea><div class="row2"><label class="note" for="alDay" style="margin:0">Jour concerné (facultatif)</label><input class="in" type="date" id="alDay"><button class="tb" id="alGo" style="background:var(--blue);color:#fff;border-color:transparent;font-weight:700">Envoyer au référent</button></div>` : ''}

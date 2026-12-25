@@ -30,7 +30,7 @@ function finBanner() {
     .sort()
     .map(
       ([y, at]) =>
-        `<div class="dlb fin"><div><b>Planning définitif de ${esc(ymLab(y))} disponible</b><small>Publié le ${esc(D(at.slice(0, 10)).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }))} par l'administrateur.</small></div><div class="acts"><button class="tb pri" data-fingo="${esc(y)}">Voir</button><button class="tb" data-finok="${esc(y)}">OK</button></div></div>`
+        `<div class="dlb fin"><div><b>✅ Planning définitif de ${esc(ymLab(y))} disponible</b><small>Publié le ${esc(D(at.slice(0, 10)).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }))} par l'administrateur.</small></div><div class="acts"><button class="tb pri" data-fingo="${esc(y)}">Voir</button><button class="tb" data-finok="${esc(y)}">OK</button></div></div>`
     )
     .join('');
 }

@@ -135,7 +135,6 @@
             Imprimer
           </button>
         </header>
-        <div class="eqm">
         <div class="pal" id="pal" role="toolbar" aria-label="Pinceaux"></div>
         <p class="hint" id="hint"></p>
         <div id="stBar"></div>
@@ -152,8 +151,6 @@
           ><span class="note" id="fillMsg"></span>
         </div>
         <p class="ex" id="exLine" hidden>Équipe et planning d'exemple, à remplacer dans Réglages, Équipe.</p>
-        </div>
-        <div class="eqs">
         <div id="pdBox" hidden></div>
         <div id="clzBox" hidden></div>
         <div id="alBox" hidden></div>
@@ -163,9 +160,8 @@
           <h2>Alertes de la période</h2>
           <ul class="alerts" id="alerts"></ul>
         </section>
-        </div>
 
-        <section class="eqc">
+        <section>
           <div
             style="
               display: flex;
@@ -193,7 +189,7 @@
         </section>
       </div>
       <div class="ctoast" id="chatToast" hidden role="status">
-        <span style="font-size: 22px; flex: 0 0 auto"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg></span
+        <span style="font-size: 22px; flex: 0 0 auto">💬</span
         ><span><b>Nouveau message dans le chat</b><span id="chatToastT"></span></span
         ><button type="button" id="chatToastX" aria-label="Fermer">✕</button>
       </div>
@@ -231,7 +227,7 @@
               title="Joindre une photo ou un PDF"
               style="height: 44px; width: 44px; padding: 0; font-size: 20px"
             >
-              <svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="m20 11-8 8a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7L9.8 16.6a1.6 1.6 0 0 1-2.3-2.3L15 6.8"/></svg></button
+              📎</button
             ><textarea
               id="chatT"
               maxlength="1000"
@@ -287,14 +283,12 @@
             <details class="sub">
               <summary>Apparence</summary>
               <div class="skins" id="skins">
-                <button data-s="marine">
-                  <i style="background: linear-gradient(135deg, #17324d 50%, #1f5aa6 50%)"></i>Marine</button
-                ><button data-s="vif">
+                <button data-s="vif">
                   <i style="background: linear-gradient(135deg, #4f46e5, #c026d3 60%, #f97316)"></i
                   >Couleur</button
                 ><button data-s="lagon">
-                  <i style="background: linear-gradient(135deg, #0284c7, #14b8a6 60%, #f59e0b)"></i
-                  >Lagon</button
+                  <i style="background: linear-gradient(135deg, #17375e, #1e4e8c 60%, #f59e0b)"></i
+                  >Bleu foncé</button
                 ><button data-s="soleil">
                   <i style="background: linear-gradient(135deg, #f43f5e, #fb923c 60%, #6366f1)"></i
                   >Soleil</button

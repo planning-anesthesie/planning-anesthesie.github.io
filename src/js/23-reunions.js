@@ -121,7 +121,7 @@ function reuHint(k, d) {
     eve && 'la veille à ' + hLab(S.reu.h),
     mn && (t ? mnLab(mn) + ' avant' : 'le matin même à ' + hLab(S.reu.hm))
   ].filter(Boolean);
-  return `<p class="note" style="margin:6px 0 0">${pic('cloche')} ${
+  return `<p class="note" style="margin:6px 0 0">🔔 ${
     L.length ? 'Rappel ' + L.join(', puis ') + '.' : 'Aucun rappel (voir Réglages).'
   }${mn && !t ? ' Indiquez l’heure de début pour être prévenu juste avant.' : ''}</p>`;
 }

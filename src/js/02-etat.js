@@ -345,27 +345,9 @@ if (REMOTE) {
   delete S.me;
 }
 const tint = c =>
-  `--c:${c};--f:${fg(c)};background:color-mix(in srgb,${c} ${fg(c) === '#ffffff' ? 20 : 38}%,var(--card));color:color-mix(in srgb,${c} ${fg(c) === '#ffffff' ? 'var(--tm)' : '30%'},var(--ink))`;
+  `background:color-mix(in srgb,${c} ${fg(c) === '#ffffff' ? 20 : 38}%,var(--card));color:color-mix(in srgb,${c} ${fg(c) === '#ffffff' ? 'var(--tm)' : '30%'},var(--ink))`;
 const okc = c => typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c);
 const SKC = {
-  'marine': {
-    'b1': '#1f5aa6',
-    'sspi': '#14766f',
-    'cs': '#6a4c9c',
-    'divld': '#9c3d6b',
-    'gm': '#b02a3c',
-    'gu': '#bd5a1c',
-    'rs': '#dbe1e8',
-    'tnc': '#5a7730',
-    'ind': '#66727f',
-    'reu': '#2a7a9e',
-    'off': '#e6eaef',
-    'ast': '#c08a24',
-    'ca': '#2f8260',
-    'for': '#7863a8',
-    'rec': '#a9cbbb',
-    'cs2': '#9d8bbf'
-  },
   'pastel': {
     'b1': '#5b84b8',
     'sspi': '#3f9a93',
@@ -442,8 +424,8 @@ const SKC = {
 const col = p =>
   okc(U.colors && U.colors[p.id])
     ? U.colors[p.id]
-    : okc(SKC[U.skin || 'marine']?.[p.id])
-      ? SKC[U.skin || 'marine'][p.id]
+    : okc(SKC[U.skin || 'lagon']?.[p.id])
+      ? SKC[U.skin || 'lagon'][p.id]
       : okc(p.color)
         ? p.color
         : '#888888';
