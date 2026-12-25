@@ -664,7 +664,7 @@ textarea {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: var(--band, #0b77b8);
+  background: var(--band, #17375e);
   color: #fff;
   display: flex;
   align-items: center;

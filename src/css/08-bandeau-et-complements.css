@@ -53,7 +53,7 @@
   --band: #4338ca;
 }
 :root[data-skin='lagon'] {
-  --band: #0277b6;
+  --band: #17375e;
 }
 :root[data-skin='soleil'] {
   --band: #e11d48;
@@ -798,4 +798,8 @@
 }
 .wfc.clzb li {
   display: block;
+}
+/* Semaine / Mois sur le bandeau bleu foncé : le choix inactif reste lisible */
+:root[data-skin='lagon'] .mseg button[aria-pressed='false'] {
+  color: #fff;
 }

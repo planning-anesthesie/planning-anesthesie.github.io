@@ -521,7 +521,7 @@ function applySkin() {
   document.documentElement.dataset.skin = k;
   for (const b of $('skins').children) b.setAttribute('aria-pressed', b.dataset.s === k);
   const m = document.querySelector('meta[name=theme-color]');
-  const TC = { vif: '#4338ca', lagon: '#0284c7', soleil: '#f43f5e', jade: '#065f46' };
+  const TC = { vif: '#4338ca', lagon: '#17375e', soleil: '#f43f5e', jade: '#065f46' };
   if (m && TC[k]) m.content = TC[k];
   if (typeof render === 'function' && S) {
     try {

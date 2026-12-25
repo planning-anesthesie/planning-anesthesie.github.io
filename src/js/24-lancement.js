@@ -3,7 +3,7 @@
  *  avec VERSION dans src/sw.js), enregistrement du service worker (hors ligne et notifications).
  */
 boot();
-const APPV = '2027.64 (22 déc.)';
+const APPV = '2027.65 (25 déc.)';
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   try {
     const had = !!navigator.serviceWorker.controller;

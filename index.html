@@ -686,7 +686,7 @@ textarea {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: var(--band, #0b77b8);
+  background: var(--band, #17375e);
   color: #fff;
   display: flex;
   align-items: center;
@@ -2989,22 +2989,22 @@ table.g2 {
 :root[data-skin='lagon'] {
   color-scheme: light;
   --tm: 62%;
-  --bg: #eaf6fb;
+  --bg: #eef3f9;
   --card: #ffffff;
-  --soft: #e0f2fe;
-  --line: #d6ebf5;
+  --soft: #e3ebf5;
+  --line: #d5e0ec;
   --ink: #0b2533;
   --mut: #4f6b7a;
-  --acc: #0284c7;
-  --blue: #0284c7;
+  --acc: #1e4e8c;
+  --blue: #1e4e8c;
   --ok: #0f9f6e;
   --red: #e11d48;
-  --shadow: 0 1px 2px rgb(15 23 42/0.05), 0 8px 24px rgb(2 132 199/0.12);
+  --shadow: 0 1px 2px rgb(15 23 42/0.05), 0 8px 24px rgb(23 55 94/0.12);
 }
 :root[data-skin='lagon'] body {
   background:
-    linear-gradient(135deg, #0284c7 0%, #0891b2 55%, #14b8a6 100%) top/100% 250px no-repeat,
-    linear-gradient(180deg, #eaf6fb, #effbf8) fixed;
+    linear-gradient(135deg, #1e4e8c 0%, #1e4e8c 55%, #2f6aa8 100%) top/100% 250px no-repeat,
+    linear-gradient(180deg, #eef3f9, #f2f5fa) fixed;
 }
 :root[data-skin='lagon'] .mehead h1,
 :root[data-skin='lagon'] #tabTeam header h1,
@@ -3039,10 +3039,10 @@ table.g2 {
 :root[data-skin='lagon'] .mseg button[aria-pressed='true'],
 :root[data-skin='lagon'] #tabTeam header .seg button[aria-pressed='true'] {
   background: #fff;
-  color: #075985;
+  color: #17375e;
 }
 :root[data-skin='lagon'] .dchip {
-  box-shadow: 0 4px 14px rgb(2 132 199/0.12);
+  box-shadow: 0 4px 14px rgb(23 55 94/0.12);
 }
 :root[data-skin='lagon'] .dchip.on {
   background: linear-gradient(135deg, #f59e0b, #f97316);
@@ -3052,21 +3052,21 @@ table.g2 {
   color: rgb(255 255 255/0.85);
 }
 :root[data-skin='lagon'] .sumc {
-  background: linear-gradient(135deg, #ffffff 0%, #e0f7fa 100%);
+  background: linear-gradient(135deg, #ffffff 0%, #eaf1f9 100%);
 }
 :root[data-skin='lagon'] .sumc .bigh {
-  background: linear-gradient(90deg, #0284c7, #14b8a6);
+  background: linear-gradient(90deg, #1e4e8c, #2f6aa8);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 :root[data-skin='lagon'] .secl,
 :root[data-skin='lagon'] summary {
-  color: #075985;
+  color: #17375e;
 }
 :root[data-skin='lagon'] .teamlink {
   background: #fff;
-  color: #075985;
+  color: #17375e;
 }
 :root[data-skin='lagon'] .fab,
 :root[data-skin='lagon'] .dcard .tag {
@@ -3080,10 +3080,10 @@ table.g2 {
   background: rgb(255 255 255/0.9);
 }
 :root[data-skin='lagon'] .tabs button[aria-pressed='true'] {
-  color: #075985;
+  color: #17375e;
 }
 :root[data-skin='lagon'] .tabs button[aria-pressed='true'] svg {
-  background: linear-gradient(135deg, #0284c7, #14b8a6);
+  background: linear-gradient(135deg, #1e4e8c, #2f6aa8);
   color: #fff;
   border-radius: 12px;
   padding: 3px;
@@ -3091,7 +3091,7 @@ table.g2 {
   height: 30px;
 }
 :root[data-skin='lagon'] details {
-  border-left: 5px solid #7dd3fc;
+  border-left: 5px solid #8fb0d6;
 }
 :root[data-skin='lagon'] details:nth-of-type(3n + 2) {
   border-left-color: #5eead4;
@@ -3100,14 +3100,14 @@ table.g2 {
   border-left-color: #fcd34d;
 }
 :root[data-skin='lagon'] .tile:first-child {
-  background: linear-gradient(135deg, #fff, #e0f7fa);
+  background: linear-gradient(135deg, #fff, #eaf1f9);
 }
 :root[data-skin='lagon'] .tile:last-child {
   background: linear-gradient(135deg, #fff, #fff7ed);
 }
 :root[data-skin='lagon'] .big,
 :root[data-skin='lagon'] #autoFill {
-  background: linear-gradient(135deg, #0284c7, #0891b2) !important;
+  background: linear-gradient(135deg, #1e4e8c, #1e4e8c) !important;
   color: #fff !important;
 }
 :root[data-skin='lagon'] .cc.td {
@@ -4040,7 +4040,7 @@ table.g2 {
   --band: #4338ca;
 }
 :root[data-skin='lagon'] {
-  --band: #0277b6;
+  --band: #17375e;
 }
 :root[data-skin='soleil'] {
   --band: #e11d48;
@@ -4786,6 +4786,10 @@ table.g2 {
 .wfc.clzb li {
   display: block;
 }
+/* Semaine / Mois sur le bandeau bleu foncé : le choix inactif reste lisible */
+:root[data-skin='lagon'] .mseg button[aria-pressed='false'] {
+  color: #fff;
+}
 
 /*
  * 09-quadrillage.css — Quadrillage et lignes de séparation de la grille Équipe.
@@ -5151,8 +5155,8 @@ table.g2 {
                   <i style="background: linear-gradient(135deg, #4f46e5, #c026d3 60%, #f97316)"></i
                   >Couleur</button
                 ><button data-s="lagon">
-                  <i style="background: linear-gradient(135deg, #0284c7, #14b8a6 60%, #f59e0b)"></i
-                  >Lagon</button
+                  <i style="background: linear-gradient(135deg, #17375e, #1e4e8c 60%, #f59e0b)"></i
+                  >Bleu foncé</button
                 ><button data-s="soleil">
                   <i style="background: linear-gradient(135deg, #f43f5e, #fb923c 60%, #6366f1)"></i
                   >Soleil</button
@@ -9237,7 +9241,7 @@ function applySkin() {
   document.documentElement.dataset.skin = k;
   for (const b of $('skins').children) b.setAttribute('aria-pressed', b.dataset.s === k);
   const m = document.querySelector('meta[name=theme-color]');
-  const TC = { vif: '#4338ca', lagon: '#0284c7', soleil: '#f43f5e', jade: '#065f46' };
+  const TC = { vif: '#4338ca', lagon: '#17375e', soleil: '#f43f5e', jade: '#065f46' };
   if (m && TC[k]) m.content = TC[k];
   if (typeof render === 'function' && S) {
     try {
@@ -12179,7 +12183,7 @@ for (const [id, k] of [
  *  avec VERSION dans src/sw.js), enregistrement du service worker (hors ligne et notifications).
  */
 boot();
-const APPV = '2027.64 (22 déc.)';
+const APPV = '2027.65 (25 déc.)';
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   try {
     const had = !!navigator.serviceWorker.controller;

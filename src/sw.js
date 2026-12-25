@@ -1,5 +1,5 @@
 // Cache hors ligne : l'appli s'ouvre sans réseau. Changer VERSION à chaque mise à jour des fichiers.
-const VERSION = 'planning-service-v82';
+const VERSION = 'planning-service-v83';
 const FILES = [
   './',
   './index.html',
