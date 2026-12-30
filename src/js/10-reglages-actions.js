@@ -332,6 +332,7 @@ $('txt').onclick = () => {
     false
   );
 };
+$('icsM').value = TK.slice(0, 7);
 $('ics').onclick = () => {
   if (!U.me || !DOC(U.me)) {
     textDialog(
@@ -344,10 +345,12 @@ $('ics').onclick = () => {
     );
     return;
   }
-  const d = D(cur),
-    y = d.getFullYear(),
-    m = d.getMonth(),
-    pre = y + '-' + pad(m + 1) + '-',
+  // mois choisi dans le champ « Mois » (par défaut : le mois affiché)
+  const ym = /^\d{4}-\d{2}$/.test($('icsM').value) ? $('icsM').value : cur.slice(0, 7),
+    y = +ym.slice(0, 4),
+    m = +ym.slice(5, 7) - 1,
+    d = U.me,
+    pre = ym + '-',
     st = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
   const ie = s => String(s).replace(/[\\;,]/g, c => '\\' + c);
   const ev = Object.keys(S.plan)
