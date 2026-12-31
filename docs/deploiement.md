@@ -37,3 +37,5 @@ qu'une page de redirection vers l'adresse actuelle. Rien à y faire lors d'une m
   utilisateur doit réactiver les notifications sur chacun de ses appareils.
 - Une seule base pour tous : une erreur dans un script SQL touche tout le service. Toujours tester
   sur une base vierge avant (`tests/base-vierge.sh`).
+- Si la publication GitHub Pages reste « en file d'attente » (onglet Actions, « pages build and
+  deployment ») sans démarrer, un nouveau commit sur main relance une publication.
